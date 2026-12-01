@@ -43,6 +43,9 @@ class File(TimeModel):
     chamador = models.CharField(max_length=100, null=True, blank=True)
 
     class Meta:
+        # concrete model of the documents app; the table keeps its name
+        app_label = "documents"
+        db_table = "django_resaas_file"
         permissions = ()
 
 

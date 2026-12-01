@@ -2,3 +2,4 @@
 # paths are unchanged); this module makes the app a Django models app, so its
 # content types and permissions are created.
 from django_resaas.saas.models.document import Document, DocumentFile, DocumentType  # noqa: F401
+from django_resaas.saas.models.file import File  # noqa: F401

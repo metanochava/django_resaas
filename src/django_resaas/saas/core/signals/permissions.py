@@ -193,6 +193,10 @@ def create_model_permissions(sender, **kwargs):
         if model._meta.app_label not in allowed_apps:
             continue
 
+        # a proxy shares the permissions of its concrete model (its own were not created)
+        if model._meta.proxy:
+            continue
+
         ct = ContentType.objects.get_for_model(model)
 
         for codename, label in [
