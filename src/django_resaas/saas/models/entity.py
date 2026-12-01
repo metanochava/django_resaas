@@ -177,6 +177,9 @@ class Entity(TimeModel):
     # =========================================================
 
     class Meta:
+        # concrete model of the organizations app; the table keeps its name
+        app_label = "organizations"
+        db_table = "django_resaas_entity"
         permissions = ()
 
     # =========================================================

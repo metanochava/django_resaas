@@ -42,6 +42,8 @@ class Branch(AddressMixin, TimeModel):
     # groups = models.ManyToManyField(Group, blank=True)
 
     class Meta:
+        app_label = "organizations"
+        db_table = "django_resaas_branch"
         permissions = ()
 
     class RESAAS:

@@ -38,6 +38,7 @@ MY_APPS = [
     'django_resaas.notifications',
     'django_resaas.documents',
     'django_resaas.reports',
+    'django_resaas.organizations',
     "dev.demo",
 ]
 

@@ -18,3 +18,5 @@ from .menu import Menu, MenuItem, MenuModule, MenuItemModule
 from .language import Language
 
 from .file_proxy import File as LegacyFile  # noqa: F401  (django_resaas.File, proxy of documents.File)
+
+from .organization_proxies import Entity as LegacyEntity, Branch as LegacyBranch  # noqa: F401  (proxies of organizations.Entity / Branch)
