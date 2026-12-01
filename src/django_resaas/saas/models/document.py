@@ -18,6 +18,12 @@ class DocumentType(TimeModel):
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     name = models.CharField(max_length=200)
     detalhes = models.CharField(max_length=200)
+
+    class Meta:
+        # moved to the documents app (label kept in the table name: no data move)
+        app_label = "documents"
+        db_table = "django_resaas_documenttype"
+
     class RESAAS:
         label_field = "name"
         crud = True
@@ -63,6 +69,8 @@ class Document(TimeModel):
     )
 
     class Meta:
+        app_label = "documents"
+        db_table = "django_resaas_document"
         # a number is unique per type WITHIN an Entity: a global constraint
         # made the "already exists" error reveal another tenant's document
         constraints = [
@@ -96,6 +104,8 @@ class DocumentFile(TimeModel):
     name = models.CharField(max_length=255, blank=True, default="")
 
     class Meta:
+        app_label = "documents"
+        db_table = "django_resaas_documentfile"
         ordering = ["created_at"]
 
     def __str__(self):

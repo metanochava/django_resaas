@@ -55,8 +55,21 @@ def test_people_registered_before_get_their_first_documents_type(bootstrap_tenan
         Document.objects.create(tipo=tipo, numero=numero, content_type=ContentType.objects.get_for_model(Person),
                                 object_id=person.id, entity=tenant["entity"], branch=tenant["branch"])
 
-    fill(apps, None)
-    fill(apps, None)  # idempotent
+    # the historical migration asks for django_resaas.Document; those models now
+    # live in the documents app (same tables), so the registry answers for them
+    class _Registry:
+        MOVED = {"Document", "DocumentType", "DocumentFile"}
+
+        def get_model(self, app_label, name, *args, **kwargs):
+            if app_label == "django_resaas" and name in self.MOVED:
+                app_label = "documents"
+            return apps.get_model(app_label, name, *args, **kwargs)
+
+        def __getattr__(self, attr):
+            return getattr(apps, attr)
+
+    fill(_Registry(), None)
+    fill(_Registry(), None)  # idempotent
 
     assert Person.objects.get(pk=with_docs.pk).identity_document_type_id == bi.id
     assert Person.objects.get(pk=without.pk).identity_document_type_id is None

@@ -257,7 +257,7 @@ def test_file_field_without_config_still_defaults_sensibly_and_is_not_confused_w
     start reporting as an image, and that a genuinely generic FileField
     still gets a usable, permissive default."""
     tenant = bootstrap_tenant("schema-file-field-generic-tenant")
-    schema = _schema(tenant["client"], "django_resaas", "Document")
+    schema = _schema(tenant["client"], "documents", "Document")
 
     arquivo_field = _field(schema, "arquivo")
     assert arquivo_field["type"] == "FileField"

@@ -8,7 +8,7 @@ from django_resaas.saas.core.base.access import ActionPermissionMixin, ExplicitA
 from django_resaas.saas.core.base.permissions import isPermited
 from django_resaas.saas.core.decorators.action import resaas_action
 from django_resaas.saas.core.exceptions import ResaasAPIException
-from django_resaas.saas.data.theme.serializers.theme import ThemeCustomizeSerializer, ThemeSerializer
+from django_resaas.saas.data.theme.serializers.theme import ThemeCustomizeSerializer, ThemeSerializer, ThemeSurfaceSerializer
 from django_resaas.saas.models.entity import Entity
 from django_resaas.saas.models.entity_type import EntityType
 from django_resaas.saas.models.theme import Theme
@@ -44,7 +44,7 @@ class ThemeAPIView(ActionPermissionMixin, ExplicitAccessMixin, viewsets.ModelVie
 
     action_permissions = {"create": "add_theme"}
     # scoped by get_queryset; writes are checked per object below
-    membership_actions = ("list", "retrieve", "update", "partial_update", "destroy", "customize")
+    membership_actions = ("list", "retrieve", "update", "partial_update", "destroy", "customize", "surface")
 
     def get_queryset(self):
         user = self.request.user
@@ -157,3 +157,25 @@ class ThemeAPIView(ActionPermissionMixin, ExplicitAccessMixin, viewsets.ModelVie
             target.save(update_fields=["theme"])
 
         return Response(ThemeSerializer(theme, context={"request": request}).data, status=status.HTTP_201_CREATED)
+
+    # ------------------------------------------------------------ surfaces
+
+    @resaas_action(detail=True, methods=["PUT"], url_path=r"surfaces/(?P<area>[a-z]+)")
+    def surface(self, request, pk=None, area=None):
+        """PUT themes/{id}/surfaces/{area}/ {background...} - the background of
+        one visual area of a theme the caller may change (_can_write, the same
+        rule as the theme itself). Created on the first save, updated after.
+        A template (no owner) is read-only here: customize it first."""
+        theme = self.get_object()
+        if not self._can_write(theme):
+            raise _denied()
+        if area not in dict(ThemeSurface.AREA_CHOICES):
+            raise ResaasAPIException("Unknown visual area.", code="not_found", status_code=404)
+
+        instance = ThemeSurface.objects.filter(theme=theme, area=area).first()
+        serializer = ThemeSurfaceSerializer(instance, data=request.data, partial=True)
+        serializer.is_valid(raise_exception=True)
+        serializer.save(theme=theme, area=area)
+
+        status_code = status.HTTP_200_OK if instance else status.HTTP_201_CREATED
+        return Response(serializer.data, status=status_code)

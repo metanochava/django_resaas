@@ -16,6 +16,7 @@ from rest_framework.decorators import action
 from rest_framework.response import Response
 
 from django_resaas.saas.core.base.access import ActionPermissionMixin, ExplicitAccessMixin
+from django_resaas.saas.core.utils.pagination import ResaasPagination
 from django_resaas.saas.core.exceptions import ConflictError
 from django_resaas.saas.core.services.menu_validator import MenuValidator
 from django_resaas.saas.core.services.resource_registry import ResourceRegistry
@@ -31,6 +32,7 @@ MENU_PERMISSIONS = {
     "destroy": "delete_menu",
     "validate_menus": "view_menu",
     "resources": "view_menu",
+    "permission_codes": "view_menu",
 }
 
 MENU_ITEM_PERMISSIONS = {
@@ -45,6 +47,9 @@ MENU_ITEM_PERMISSIONS = {
 
 class MenuAPIView(ActionPermissionMixin, ExplicitAccessMixin, viewsets.ModelViewSet):
     action_permissions = MENU_PERMISSIONS
+    # page_size=0 returns every menu (the editor lists them all); DRF's default
+    # would treat 0 as the default size of 10
+    pagination_class = ResaasPagination
     serializer_class = MenuSerializer
     queryset = Menu.objects.all()
     lookup_field = "id"
@@ -61,6 +66,14 @@ class MenuAPIView(ActionPermissionMixin, ExplicitAccessMixin, viewsets.ModelView
     def validate_menus(self, request, *args, **kwargs):
         issues = [asdict(issue) for issue in MenuValidator.validate()]
         return Response(issues)
+
+    @action(detail=False, methods=["get"], url_path="permissions")
+    def permission_codes(self, request, *args, **kwargs):
+        """The permission codenames that exist, for the menu editor's choice list."""
+        from django.contrib.auth.models import Permission
+
+        codes = sorted(set(Permission.objects.values_list("codename", flat=True)))
+        return Response(codes)
 
     @action(detail=False, methods=["get"], url_path="resources")
     def resources(self, request, *args, **kwargs):
@@ -79,6 +92,7 @@ class MenuAPIView(ActionPermissionMixin, ExplicitAccessMixin, viewsets.ModelView
 
 class MenuItemAPIView(ActionPermissionMixin, ExplicitAccessMixin, viewsets.ModelViewSet):
     action_permissions = MENU_ITEM_PERMISSIONS
+    pagination_class = ResaasPagination
     serializer_class = MenuItemSerializer
     queryset = MenuItem.objects.select_related("menu", "parent", "content_type").all()
     lookup_field = "id"

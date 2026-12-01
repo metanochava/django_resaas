@@ -54,10 +54,10 @@ class Person(AddressMixin,TimeModel):
     # of the person intake form takes it, and it is the document the health
     # PDFs print (medical certificate). A Person is global; the document
     # itself belongs to an Entity (Document.entity).
-    identity_document_type=models.ForeignKey("django_resaas.DocumentType",on_delete=models.SET_NULL,null=True,blank=True,related_name="+")
+    identity_document_type=models.ForeignKey("documents.DocumentType",on_delete=models.SET_NULL,null=True,blank=True,related_name="+")
  
 
-    documents=GenericRelation("django_resaas.Document")
+    documents=GenericRelation("documents.Document")
 
     def save(self,*args,**kwargs):
         self.status = "Active"

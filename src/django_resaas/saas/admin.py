@@ -607,3 +607,13 @@ class PersonContactAdmin(admin.ModelAdmin):
         return all_fields(self.model)
 
     search_fields = ("__all__",)
+
+
+# Menus (database navigation): registered explicitly - the automatic registration
+# only covers the MY_APPS business apps, not the platform app. Read/edit here;
+# the Menu Manager page (/menu_manager) is the day-to-day tool.
+from django_resaas.saas.models.menu import Menu, MenuItem, MenuModule, MenuItemModule  # noqa: E402
+
+for _model in (Menu, MenuItem, MenuModule, MenuItemModule):
+    if _model not in admin.site._registry:
+        admin.site.register(_model, BaseAdmin)

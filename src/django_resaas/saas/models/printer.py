@@ -18,6 +18,8 @@ class Printer(BaseModel):
     active = models.BooleanField(default=True)
 
     class Meta:
+        app_label = "reports"
+        db_table = "django_resaas_printer"
         ordering = ["name"]
         verbose_name = "Printer"
         verbose_name_plural = "Printers"

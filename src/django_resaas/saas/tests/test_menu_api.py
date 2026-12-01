@@ -107,3 +107,32 @@ def test_item_parent_must_belong_to_the_same_menu(bootstrap_tenant):
 
     assert response.status_code == 400
     assert "parent" in response.json()["error"]["details"]
+
+
+def test_menu_modules_are_written_and_read(bootstrap_tenant):
+    from django_resaas.saas.models.app import App
+    from django_resaas.saas.models.menu import MenuModule
+
+    tenant = bootstrap_tenant("menu-api-modules")
+    client = tenant["client"]
+    hr = App.objects.create(name="hr", state="Active")
+    sales = App.objects.create(name="sales", state="Active")
+
+    created = client.post(MENUS, {"code": "mods", "name": "mods", "label": "Mods",
+                                  "app_ids": [str(hr.id), str(sales.id)]}, format="json")
+    assert created.status_code == 201, created.content
+    assert sorted(created.json()["apps"]) == ["hr", "sales"]
+
+    menu_id = created.json()["id"]
+    client.patch(f"{MENUS}{menu_id}/", {"app_ids": [str(hr.id)]}, format="json")
+
+    assert list(MenuModule.objects.filter(menu_id=menu_id).values_list("app__name", flat=True)) == ["hr"]
+
+
+def test_permission_codes_list_for_the_editor(bootstrap_tenant):
+    tenant = bootstrap_tenant("menu-api-permission-codes")
+
+    response = tenant["client"].get(MENUS + "permissions/")
+
+    assert response.status_code == 200
+    assert "list_menu" in response.json()

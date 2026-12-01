@@ -23,6 +23,7 @@ from rest_framework.viewsets import ModelViewSet
 from rest_framework.permissions import IsAdminUser, IsAuthenticated
 from rest_framework.response import Response
 from django_resaas.saas.core.decorators.action import resaas_action
+from django_resaas.saas.core.module_layers import module_layer
 
 # 📦 Local (django_resaas)
 from django_resaas.saas.core.base.views import registerView
@@ -734,7 +735,9 @@ class AppSchemaAPIView(ActionPermissionMixin, ExplicitAccessMixin, ModelViewSet)
 
             result.append({
                 "name": app,
-                "models": len(models)
+                "models": len(models),
+                # core / operational / vertical: groups the Modules page (additive)
+                "layer": module_layer(app),
             })
 
         return all(request, apps= result)

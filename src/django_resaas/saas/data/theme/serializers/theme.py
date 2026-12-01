@@ -4,6 +4,7 @@ from rest_framework import serializers
 
 from django_resaas.saas.core.base.serializers import BaseSerializer
 from django_resaas.saas.models.theme import Theme
+from django_resaas.saas.models.theme_surface import ThemeSurface
 from django_resaas.saas.models.typography import Typography
 
 # a plain CSS colour: #hex, rgb()/rgba(), hsl()/hsla() - the values end up in
@@ -69,3 +70,27 @@ class TypographySerializer(BaseSerializer):
     class Meta:
         model = Typography
         fields = "__all__"
+
+
+# the background fields a client may write (the area and the theme come from the URL)
+SURFACE_FIELDS = (
+    "background_type", "background_color", "background_gradient",
+    "background_opacity", "background_overlay", "background_size",
+    "background_position", "background_repeat", "backdrop_blur",
+)
+
+
+class ThemeSurfaceSerializer(serializers.ModelSerializer):
+    """PUT themes/{id}/surfaces/{area}/: the background of one visual area.
+
+    The area and the theme come from the URL (ThemeAPIView.surface), never from
+    the body. The image is not part of it (an upload is its own step)."""
+
+    class Meta:
+        model = ThemeSurface
+        fields = SURFACE_FIELDS
+
+    def validate_background_color(self, value):
+        if value and not CSS_COLOR.match(value.strip()):
+            raise serializers.ValidationError("Not a colour.")
+        return value.strip() if value else value
