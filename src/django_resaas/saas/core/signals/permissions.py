@@ -13,14 +13,14 @@ from django.dispatch import receiver
 from django_resaas.saas.core.base.field_access import get_field_permissions
 
 # 🔹 Models do sistema
-from django_resaas.saas.models.person import Person
-from django_resaas.saas.models.entity_type import EntityType
-from django_resaas.saas.models.entity import Entity
-from django_resaas.saas.models.theme import Theme
-from django_resaas.saas.models.typography import Typography
-from django_resaas.saas.models.layout_setting import LayoutSetting
-from django_resaas.saas.models.animation_setting import AnimationSetting
-from django_resaas.saas.models.user import User
+from django_resaas.useraccess.models.person import Person
+from django_resaas.organizations.models.entity_type import EntityType
+from django_resaas.organizations.models.entity import Entity
+from django_resaas.settings.models.theme import Theme
+from django_resaas.settings.models.typography import Typography
+from django_resaas.settings.models.layout_setting import LayoutSetting
+from django_resaas.settings.models.animation_setting import AnimationSetting
+from django_resaas.useraccess.models.user import User
 
 
 # ==========================================================
@@ -327,7 +327,7 @@ def criar_user_automaticamente(sender, instance, created, raw=False, **kwargs):
     if not created or raw or instance.user_id:
         return
 
-    from django_resaas.saas.core.services.person_user_service import create_user_for_person
+    from django_resaas.useraccess.services.person_user_service import create_user_for_person
 
     create_user_for_person(instance)
 

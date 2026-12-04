@@ -6,8 +6,8 @@ from django.test import RequestFactory
 
 from django_resaas.saas.core.utils.email_branding import email_brand
 from django_resaas.saas.core.utils.templates import render_email_template
-from django_resaas.saas.models.entity_type import EntityType
-from django_resaas.saas.models.theme import Theme
+from django_resaas.organizations.models.entity_type import EntityType
+from django_resaas.settings.models.theme import Theme
 
 pytestmark = pytest.mark.django_db
 

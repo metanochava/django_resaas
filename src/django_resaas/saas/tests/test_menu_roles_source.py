@@ -3,9 +3,9 @@ is the fallback when there are none), and a direct link keeps its legacy shape."
 import pytest
 
 from django_resaas.saas.core.menus import _sidebar_menu_roles, menu_roles
-from django_resaas.saas.core.services.menu_builder import MenuBuilder
+from django_resaas.menu.services.menu_builder import MenuBuilder
 from django_resaas.saas.models.app import App
-from django_resaas.saas.models.menu import Menu, MenuItem, MenuModule
+from django_resaas.menu.models.menu import Menu, MenuItem, MenuModule
 
 pytestmark = pytest.mark.django_db
 

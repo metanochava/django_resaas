@@ -35,7 +35,7 @@ def test_page_size_zero_returns_everything(bootstrap_tenant):
 
 
 def test_list_filters_by_entitytype_when_explicitly_requested(bootstrap_tenant):
-    from django_resaas.saas.models.entity_type_model import EntityTypeModel
+    from django_resaas.organizations.models.entity_type_model import EntityTypeModel
 
     tenant = bootstrap_tenant("perm-list-filtered")
     entity_type_id = tenant["entity"].entity_type_id

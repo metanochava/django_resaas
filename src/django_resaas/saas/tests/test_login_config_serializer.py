@@ -8,9 +8,9 @@ qualquer listagem de EntityType/Entity (500 em produção).
 """
 import pytest
 
-from django_resaas.saas.models.layout_setting import LayoutSetting
-from django_resaas.saas.models.theme import Theme
-from django_resaas.saas.models.theme_surface import ThemeSurface
+from django_resaas.settings.models.layout_setting import LayoutSetting
+from django_resaas.settings.models.theme import Theme
+from django_resaas.settings.models.theme_surface import ThemeSurface
 
 pytestmark = pytest.mark.django_db
 

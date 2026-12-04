@@ -8,8 +8,8 @@ from django.core.files.uploadedfile import SimpleUploadedFile
 from PIL import Image
 from rest_framework.test import APIClient
 
-from django_resaas.saas.models.entity_type import EntityType
-from django_resaas.saas.models.theme import Theme
+from django_resaas.organizations.models.entity_type import EntityType
+from django_resaas.settings.models.theme import Theme
 
 API = "/api/django_resaas/entitytypes"
 FRONT = "https://farmacia.example.com"

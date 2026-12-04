@@ -5,7 +5,7 @@ import pytest
 
 from django_resaas.saas.core.menus import _database_menus
 from django_resaas.saas.models.app import App
-from django_resaas.saas.models.menu import Menu, MenuItem, MenuItemModule, MenuModule
+from django_resaas.menu.models.menu import Menu, MenuItem, MenuItemModule, MenuModule
 
 pytestmark = pytest.mark.django_db
 

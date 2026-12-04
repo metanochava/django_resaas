@@ -5,9 +5,9 @@ from django.contrib.contenttypes.models import ContentType
 from django.core.management import call_command
 from django.core.management.base import CommandError
 
-from django_resaas.saas.core.services.menu_validator import MAX_DEPTH, MenuValidator
-from django_resaas.saas.models.branch import Branch
-from django_resaas.saas.models.menu import Menu, MenuItem
+from django_resaas.menu.services.menu_validator import MAX_DEPTH, MenuValidator
+from django_resaas.organizations.models.branch import Branch
+from django_resaas.menu.models.menu import Menu, MenuItem
 
 pytestmark = pytest.mark.django_db
 

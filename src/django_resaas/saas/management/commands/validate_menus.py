@@ -1,6 +1,6 @@
 from django.core.management.base import BaseCommand, CommandError
 
-from django_resaas.saas.core.services.menu_validator import MenuValidator
+from django_resaas.menu.services.menu_validator import MenuValidator
 
 
 class Command(BaseCommand):

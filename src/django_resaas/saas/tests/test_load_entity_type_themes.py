@@ -7,8 +7,8 @@ from io import StringIO
 import pytest
 from django.core.management import CommandError, call_command
 
-from django_resaas.saas.models.entity_type import EntityType
-from django_resaas.saas.models.theme import Theme
+from django_resaas.organizations.models.entity_type import EntityType
+from django_resaas.settings.models.theme import Theme
 
 pytestmark = pytest.mark.django_db
 

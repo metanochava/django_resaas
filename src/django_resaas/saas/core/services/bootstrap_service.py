@@ -1,17 +1,17 @@
 from django_resaas.saas.models.group import Group
 from django.db import transaction
 
-from django_resaas.saas.models.entity_type import EntityType
-from django_resaas.saas.models.entity import Entity
-from django_resaas.saas.models.branch import Branch
-from django_resaas.saas.models.entity_user import EntityUser
-from django_resaas.saas.models.branch_user import BranchUser
-from django_resaas.saas.models.branch_user_group import BranchUserGroup
-from django_resaas.saas.models.entity_group import EntityGroup
-from django_resaas.saas.models.branch_group import BranchGroup
+from django_resaas.organizations.models.entity_type import EntityType
+from django_resaas.organizations.models.entity import Entity
+from django_resaas.organizations.models.branch import Branch
+from django_resaas.organizations.models.entity_user import EntityUser
+from django_resaas.organizations.models.branch_user import BranchUser
+from django_resaas.organizations.models.branch_user_group import BranchUserGroup
+from django_resaas.organizations.models.entity_group import EntityGroup
+from django_resaas.organizations.models.branch_group import BranchGroup
 from django_resaas.saas.models.app import App
-from django_resaas.saas.models.entity_type_app import EntityTypeApp
-from django_resaas.saas.models.entity_app import EntityApp
+from django_resaas.organizations.models.entity_type_app import EntityTypeApp
+from django_resaas.organizations.models.entity_app import EntityApp
 
 
 

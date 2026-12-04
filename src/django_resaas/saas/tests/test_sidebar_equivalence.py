@@ -12,7 +12,7 @@ from django.apps import apps
 from django.core.management import call_command
 
 from django_resaas.saas.core.menus import filter_menu_by_permission
-from django_resaas.saas.core.services.menu_builder import MenuBuilder
+from django_resaas.menu.services.menu_builder import MenuBuilder
 
 pytestmark = pytest.mark.django_db
 
@@ -99,7 +99,7 @@ class TestSidebarEquivalence:
         assert mismatched == set(), f"differences for {sorted(mismatched)}"
 
     def test_migration_is_idempotent(self):
-        from django_resaas.saas.models.menu import MenuItem, Menu
+        from django_resaas.menu.models.menu import MenuItem, Menu
 
         before = (Menu.objects.count(), MenuItem.objects.count())
         call_command("migrate_sidebars", "--apply", verbosity=0)
@@ -108,7 +108,7 @@ class TestSidebarEquivalence:
         assert before == after
 
     def test_dry_run_writes_nothing(self):
-        from django_resaas.saas.models.menu import Menu
+        from django_resaas.menu.models.menu import Menu
 
         Menu.objects.all().delete()
         call_command("migrate_sidebars", verbosity=0)

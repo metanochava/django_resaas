@@ -4,9 +4,9 @@ from types import SimpleNamespace
 import pytest
 from django.contrib.contenttypes.models import ContentType
 
-from django_resaas.saas.core.services.menu_permission_service import MenuPermissionService
-from django_resaas.saas.models.branch import Branch
-from django_resaas.saas.models.menu import MenuItem
+from django_resaas.menu.services.menu_permission_service import MenuPermissionService
+from django_resaas.organizations.models.branch import Branch
+from django_resaas.menu.models.menu import MenuItem
 
 
 def _item(**kwargs):

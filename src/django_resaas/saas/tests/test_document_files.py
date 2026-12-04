@@ -6,8 +6,8 @@ import pytest
 from django.contrib.contenttypes.models import ContentType
 from django.core.files.uploadedfile import SimpleUploadedFile
 
-from django_resaas.saas.models.document import Document, DocumentFile, DocumentType
-from django_resaas.saas.models.person import Person
+from django_resaas.documents.models.document import Document, DocumentFile, DocumentType
+from django_resaas.useraccess.models.person import Person
 
 pytestmark = pytest.mark.django_db
 URL = "/api/django_resaas/documents/"
@@ -123,7 +123,7 @@ def test_the_older_single_file_still_works(bootstrap_tenant):
 
 def test_registration_documents_carry_their_files():
     from types import SimpleNamespace
-    from django_resaas.saas.core.services.person_registration_service import documents_with_files
+    from django_resaas.useraccess.services.person_registration_service import documents_with_files
 
     f1, f2, f3 = _file("a.png"), _file("b.png"), _file("c.png")
     request = SimpleNamespace(FILES={"k1": f1, "k2": f2, "old": f3})
@@ -141,7 +141,7 @@ def test_registration_documents_carry_their_files():
 def test_a_document_records_who_issued_it(bootstrap_tenant):
     from django.contrib.auth.models import Permission
     from django_resaas.saas.tests.test_person_add_document import _sync_saas_actions
-    from django_resaas.saas.core.services.person_registration_service import create_documents
+    from django_resaas.useraccess.services.person_registration_service import create_documents
     from types import SimpleNamespace
 
     tenant = bootstrap_tenant("doc-issued-by")

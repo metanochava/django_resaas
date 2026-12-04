@@ -7,7 +7,7 @@ deleted; an item's parent must belong to the same menu.
 """
 import pytest
 
-from django_resaas.saas.models.menu import Menu, MenuItem
+from django_resaas.menu.models.menu import Menu, MenuItem
 from django_resaas.saas.tests.test_permission_api_security import _actor
 
 pytestmark = pytest.mark.django_db
@@ -81,7 +81,7 @@ def test_resources_lists_the_declared_crud_models(bootstrap_tenant):
     response = tenant["client"].get(MENUS + "resources/")
 
     assert response.status_code == 200
-    assert "django_resaas.branch" in {row["key"] for row in response.json()}
+    assert "organizations.branch" in {row["key"] for row in response.json()}
 
 
 def test_framework_menu_cannot_be_deleted(bootstrap_tenant):
@@ -111,7 +111,7 @@ def test_item_parent_must_belong_to_the_same_menu(bootstrap_tenant):
 
 def test_menu_modules_are_written_and_read(bootstrap_tenant):
     from django_resaas.saas.models.app import App
-    from django_resaas.saas.models.menu import MenuModule
+    from django_resaas.menu.models.menu import MenuModule
 
     tenant = bootstrap_tenant("menu-api-modules")
     client = tenant["client"]

@@ -67,7 +67,7 @@ SCHOOL_ENROLMENT = {
     "key": "school.enrolment",
     "title": "Enrolment",
     "mode": "hybrid",
-    "source": {"model": "django_resaas.Person"},
+    "source": {"model": "useraccess.Person"},
     "layout": "tabs",
     "sections": [
         {"key": "student", "label": "Student", "fields": [

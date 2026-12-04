@@ -8,12 +8,12 @@ from django.utils import timezone
 from rest_framework.test import APIClient
 
 from django_resaas.saas.core.services import session_service
-from django_resaas.saas.models.audit_log import AuditLog
-from django_resaas.saas.models.branch import Branch
-from django_resaas.saas.models.branch_user import BranchUser
-from django_resaas.saas.models.entity_user import EntityUser
-from django_resaas.saas.models.user import User
-from django_resaas.saas.models.user_login import UserLogin
+from django_resaas.organizations.models.audit_log import AuditLog
+from django_resaas.organizations.models.branch import Branch
+from django_resaas.organizations.models.branch_user import BranchUser
+from django_resaas.organizations.models.entity_user import EntityUser
+from django_resaas.useraccess.models.user import User
+from django_resaas.useraccess.models.user_login import UserLogin
 
 pytestmark = pytest.mark.django_db
 
@@ -21,7 +21,7 @@ CHROME_MAC = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36
 FIREFOX_WIN = "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:127.0) Gecko/20100101 Firefox/127.0"
 IPHONE = "Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1"
 
-PERMISSION_CHECK = "django_resaas.saas.data.user.views.user.isPermited"
+PERMISSION_CHECK = "django_resaas.saas.views.user.isPermited"
 
 
 def _account(username="ana"):
@@ -181,7 +181,7 @@ class TestSessions:
         user = _account()
         client = _sign_in(user)
 
-        with mock.patch("django_resaas.saas.data.user.views.account_security.session_service.current_session_id", return_value=None):
+        with mock.patch("django_resaas.saas.views.account_security.session_service.current_session_id", return_value=None):
             response = client.post("/api/sessions/terminate_others/")
 
         assert response.status_code == 409 and response.data["error"]["code"] == "current_session_unknown"
@@ -211,7 +211,7 @@ class TestActivity:
     def test_email_and_phone_changes_are_recorded(self, bootstrap_tenant):
         tenant = bootstrap_tenant("acct-contact")
 
-        with mock.patch("django_resaas.saas.data.user.views.profile_contact_otp.verify_registration_otp", return_value=True):
+        with mock.patch("django_resaas.saas.views.profile_contact_otp.verify_registration_otp", return_value=True):
             tenant["client"].post("/api/profile/contact/otp/confirm/", {"channel": "email", "identifier": "new@acct.test", "otp": "123456"}, format="json")
             tenant["client"].post("/api/profile/contact/otp/confirm/", {"channel": "mobile", "identifier": "+258841111111", "otp": "123456"}, format="json")
 
@@ -308,8 +308,8 @@ class TestLegacyUserActionsAreNotOpen:
     def test_user_entitys_follow_the_entity_type_of_the_host(self, bootstrap_tenant):
         """Signing in on saude.example.com lists only the Saude Entities;
         a host name that is no EntityType (app.example.com) lists all."""
-        from django_resaas.saas.models.entity import Entity
-        from django_resaas.saas.models.entity_type import EntityType
+        from django_resaas.organizations.models.entity import Entity
+        from django_resaas.organizations.models.entity_type import EntityType
 
         tenant = bootstrap_tenant("legacy-host-type")
         home_type = tenant["entity"].entity_type

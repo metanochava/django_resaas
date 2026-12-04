@@ -6,7 +6,7 @@ from django_resaas.saas.core.base.views import register_view
 from django_resaas.notifications.enums import Category, Channel, Priority
 from django_resaas.notifications.models import NotificationRule
 from django_resaas.saas.core.events.lifecycle import lifecycle_event_catalogue
-from django_resaas.saas.models.entity_app import EntityApp
+from django_resaas.organizations.models.entity_app import EntityApp
 
 
 @register_view("catalog", module="notifications")

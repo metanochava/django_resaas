@@ -69,17 +69,20 @@ def _permissions_for(model_name, resaas):
     return {**default, **{k: v for k, v in declared.items() if v}} if isinstance(declared, dict) else default
 
 
-def _backend_endpoints(Model, module):
-    """Endpoint keys (register_view, VIEW_REGISTRY[module]) of the views whose
-    queryset is this Model. Keys are endpoint names (e.g. "agendas"), not the
+def _backend_endpoints(Model):
+    """Endpoint keys of the views whose queryset is this Model, across every
+    registered module. Views register under their package module (e.g.
+    "django_resaas"), not under the model's app label, so an app label is not
+    a valid module key. Keys are endpoint names (e.g. "agendas"), not the
     frontend route names (list_agenda), so the link is made by the view's model,
     never by guessing the name."""
     endpoints = []
-    for key, view in VIEW_REGISTRY.get(module, {}).items():
-        queryset = getattr(view, "queryset", None)
-        if queryset is not None and getattr(queryset, "model", None) is Model:
-            endpoints.append(key)
-    return sorted(endpoints)
+    for views in VIEW_REGISTRY.values():
+        for key, view in views.items():
+            queryset = getattr(view, "queryset", None)
+            if queryset is not None and getattr(queryset, "model", None) is Model:
+                endpoints.append(key)
+    return sorted(set(endpoints))
 
 
 class ResourceRegistry:
@@ -103,7 +106,7 @@ class ResourceRegistry:
                 module=app_label,
                 routes=_routes_for(model_name, resaas),
                 permissions=_permissions_for(model_name, resaas),
-                endpoints=_backend_endpoints(Model, app_label),
+                endpoints=_backend_endpoints(Model),
             ))
         return sorted(found, key=lambda info: info.key)
 

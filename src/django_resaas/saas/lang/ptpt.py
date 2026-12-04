@@ -1936,4 +1936,6 @@ key_value = {
     "Items": "Itens",
     "All modules": "Todos os módulos",
     "Add inside this group": "Adicionar dentro deste grupo",
+    "Choose the colours and layout of your own workspace.": "Escolha as cores e o layout do seu espaço de trabalho.",
+    "Open theme settings": "Abrir definições de tema",
 }

@@ -8,8 +8,8 @@ User.profile ImageField pattern already used in this codebase.
 import pytest
 from django.core.files.uploadedfile import SimpleUploadedFile
 
-from django_resaas.saas.data.person.serializers.person import PersonSerializer
-from django_resaas.saas.models.person import Person
+from django_resaas.useraccess.serializers.person import PersonSerializer
+from django_resaas.useraccess.models.person import Person
 
 pytestmark = pytest.mark.django_db
 

@@ -16,8 +16,11 @@ MODULE_LAYERS = {
     "django_resaas.notifications": CORE,
     "django_resaas.documents": CORE,
     "django_resaas.reports": CORE,
+    "django_resaas.useraccess": CORE,
+    "django_resaas.settings": CORE,
+    "django_resaas.menu": CORE,
     "hr": CORE,
-    "workflow": CORE,
+    "django_resaas.workflow": CORE,
     # horizontal operations, reusable by any vertical
     "catalog": OPERATIONAL,
     "inventory": OPERATIONAL,

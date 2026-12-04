@@ -39,7 +39,7 @@ def username_is_valid(value):
 def username_is_taken(value):
     from django.apps import apps
 
-    User = apps.get_model("django_resaas", "User")
+    User = apps.get_model("useraccess", "User")
     return User.objects.filter(username__iexact=value).exists()
 
 
@@ -54,7 +54,7 @@ class UserName:
     def Create(name):
         from django.apps import apps  # lazy import
 
-        User = apps.get_model('django_resaas', 'User')
+        User = apps.get_model('useraccess', 'User')
 
         try:
             user = User.objects.get(username=name)

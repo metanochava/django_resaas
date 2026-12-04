@@ -8,7 +8,7 @@ import pytest
 from django.contrib.contenttypes.models import ContentType
 from django.db import IntegrityError, transaction
 
-from django_resaas.saas.models import Menu, MenuItem, MenuItemModule, MenuModule
+from django_resaas.menu.models import Menu, MenuItem, MenuItemModule, MenuModule
 from django_resaas.saas.models.app import App
 
 pytestmark = pytest.mark.django_db

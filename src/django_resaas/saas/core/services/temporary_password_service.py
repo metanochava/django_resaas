@@ -27,7 +27,7 @@ from django.utils.crypto import get_random_string
 from django_resaas.saas.core.services import audit_service
 from django_resaas.saas.core.tenant.current import current_entity_id
 from django_resaas.saas.core.utils.secret_box import decrypt_text, encrypt_text
-from django_resaas.saas.models.user_temporary_password import UserTemporaryPassword
+from django_resaas.useraccess.models.user_temporary_password import UserTemporaryPassword
 
 logger = logging.getLogger(__name__)
 

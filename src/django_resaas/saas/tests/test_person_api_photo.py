@@ -3,7 +3,7 @@ shared by every flow that edits a Person (employee, patient, ...)."""
 import pytest
 from django.core.files.uploadedfile import SimpleUploadedFile
 
-from django_resaas.saas.models.person import Person
+from django_resaas.useraccess.models.person import Person
 
 pytestmark = pytest.mark.django_db
 

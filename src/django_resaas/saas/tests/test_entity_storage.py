@@ -6,8 +6,8 @@ at all, so none of this was even possible before.
 """
 import pytest
 
-from django_resaas.saas.models.branch import Branch
-from django_resaas.saas.models.file import File
+from django_resaas.organizations.models.branch import Branch
+from django_resaas.documents.models.file import File
 from django_resaas.saas.core.services.disc_manager import DiskManegarService
 
 pytestmark = pytest.mark.django_db

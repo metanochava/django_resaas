@@ -439,7 +439,7 @@ class TestRealEndpoints:
         assert response.data["error"]["code"] == "not_found"
 
     def test_two_factor_errors_carry_a_stable_code_and_the_contract(self):
-        from django_resaas.saas.models.user import User
+        from django_resaas.useraccess.models.user import User
 
         user = User.objects.create_user(username="tf-contract", email="tf@contract.test", password="Own-Password-1")
         client = APIClient(raise_request_exception=False)

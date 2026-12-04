@@ -7,8 +7,8 @@ import pytest
 from django.contrib.auth import get_user_model
 from django.db import IntegrityError, transaction
 
-from django_resaas.saas.core.services import person_user_service as service
-from django_resaas.saas.models.person import Person
+from django_resaas.useraccess.services import person_user_service as service
+from django_resaas.useraccess.models.person import Person
 
 pytestmark = pytest.mark.django_db
 
@@ -241,7 +241,7 @@ def test_gives_up_after_a_bounded_number_of_collisions(monkeypatch):
 
 @pytest.mark.django_db
 def test_person_payload_exposes_only_the_user_account_summary():
-    from django_resaas.saas.data.person.serializers.person import PersonSerializer
+    from django_resaas.useraccess.serializers.person import PersonSerializer
 
     person = _person("Ana", "Costa")
     person.user.email = "ana@example.com"
@@ -261,7 +261,7 @@ def test_person_payload_exposes_only_the_user_account_summary():
 
 @pytest.mark.django_db
 def test_person_payload_user_data_is_null_without_a_user():
-    from django_resaas.saas.data.person.serializers.person import PersonSerializer
+    from django_resaas.useraccess.serializers.person import PersonSerializer
 
     person = _person("Ana", "Costa")
     Person.objects.filter(pk=person.pk).update(user=None)

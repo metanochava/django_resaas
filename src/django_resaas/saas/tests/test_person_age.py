@@ -7,8 +7,8 @@ serializing ANY Person the moment obj.age resolves to a plain int/None
 import pytest
 from datetime import date
 
-from django_resaas.saas.data.person.serializers.person import PersonSerializer
-from django_resaas.saas.models.person import Person
+from django_resaas.useraccess.serializers.person import PersonSerializer
+from django_resaas.useraccess.models.person import Person
 
 pytestmark = pytest.mark.django_db
 

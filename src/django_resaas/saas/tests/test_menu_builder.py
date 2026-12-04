@@ -5,10 +5,10 @@ import pytest
 from django.db import connection
 from django.test.utils import CaptureQueriesContext
 
-from django_resaas.saas.core.services.menu_builder import MenuBuilder
-from django_resaas.saas.core.services.menu_validator import MAX_DEPTH
+from django_resaas.menu.services.menu_builder import MenuBuilder
+from django_resaas.menu.services.menu_validator import MAX_DEPTH
 from django_resaas.saas.models.app import App
-from django_resaas.saas.models.menu import Menu, MenuItem, MenuModule
+from django_resaas.menu.models.menu import Menu, MenuItem, MenuModule
 
 pytestmark = pytest.mark.django_db
 
@@ -137,7 +137,7 @@ class TestModules:
         assert tree and tree[0]["submenu"][0]["menu"] == "Shared"
 
     def test_item_restricted_to_other_module_is_not_built(self):
-        from django_resaas.saas.models.menu import MenuItemModule
+        from django_resaas.menu.models.menu import MenuItemModule
 
         sales = App.objects.create(name="sales", state="Active")
         menu = _menu("restricted-items")

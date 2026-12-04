@@ -31,8 +31,8 @@ def page_css(paper, height_mm=None):
 def branding(request):
     """The Entity and Branch of the request's context, and the Entity's logo."""
     from django_resaas.saas.core.utils import png_bytes_to_b64
-    from django_resaas.saas.models.branch import Branch
-    from django_resaas.saas.models.entity import Entity
+    from django_resaas.organizations.models.branch import Branch
+    from django_resaas.organizations.models.entity import Entity
 
     entity = Entity.objects.filter(id=getattr(request, "entity_id", None)).first()
     branch = Branch.objects.filter(id=getattr(request, "branch_id", None), entity=entity).first() if entity else None

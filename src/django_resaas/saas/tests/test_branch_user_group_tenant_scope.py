@@ -19,11 +19,11 @@ from django.contrib.auth import get_user_model
 from rest_framework.test import APIClient
 
 from django_resaas.saas.core.tenant.context import ResaasContextService
-from django_resaas.saas.models.branch import Branch
-from django_resaas.saas.models.branch_user import BranchUser
-from django_resaas.saas.models.branch_user_group import BranchUserGroup
-from django_resaas.saas.models.entity_group import EntityGroup
-from django_resaas.saas.models.entity_user import EntityUser
+from django_resaas.organizations.models.branch import Branch
+from django_resaas.organizations.models.branch_user import BranchUser
+from django_resaas.organizations.models.branch_user_group import BranchUserGroup
+from django_resaas.organizations.models.entity_group import EntityGroup
+from django_resaas.organizations.models.entity_user import EntityUser
 from django_resaas.saas.models.group import Group
 
 pytestmark = pytest.mark.django_db

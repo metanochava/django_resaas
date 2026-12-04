@@ -382,12 +382,12 @@ def test_below_platform_level_is_forbidden(notification_tenant):
     from rest_framework.test import APIClient
 
     from django_resaas.saas.core.tenant.context import ResaasContextService
-    from django_resaas.saas.models.branch_user import BranchUser
-    from django_resaas.saas.models.branch_user_group import BranchUserGroup
-    from django_resaas.saas.models.entity_group import EntityGroup
-    from django_resaas.saas.models.entity_user import EntityUser
+    from django_resaas.organizations.models.branch_user import BranchUser
+    from django_resaas.organizations.models.branch_user_group import BranchUserGroup
+    from django_resaas.organizations.models.entity_group import EntityGroup
+    from django_resaas.organizations.models.entity_user import EntityUser
     from django_resaas.saas.models.group import Group
-    from django_resaas.saas.models.user import User
+    from django_resaas.useraccess.models.user import User
 
     platform_row = _platform_sms()
     tenant = notification_tenant
@@ -428,7 +428,7 @@ def test_password_reset_email_uses_the_platform_row(fake_providers, monkeypatch,
     """Pre-session sends (password reset, OTP, welcome) resolve through
     the same chain: platform row first, then the env/settings default."""
     from django_resaas.saas.core.services import password_reset_service
-    from django_resaas.saas.models.user import User
+    from django_resaas.useraccess.models.user import User
 
     settings.CORS_ALLOWED_ORIGINS = ["https://app.platform.test"]
     credential = NotificationProviderCredential(channel=Channel.EMAIL, provider_name="django")

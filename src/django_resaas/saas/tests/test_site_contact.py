@@ -13,7 +13,7 @@ from rest_framework.test import APIClient
 
 from django_resaas.saas.core.events import EventDispatcher
 from django_resaas.saas.core.services.site_service import CONTACT_MESSAGE_RECEIVED
-from django_resaas.saas.models.site_contact_message import SiteContactMessage
+from django_resaas.organizations.models.site_contact_message import SiteContactMessage
 from django_resaas.saas.tests.test_relations_endpoint import _client_with
 
 pytestmark = pytest.mark.django_db

@@ -32,8 +32,8 @@ from django.utils import timezone
 
 from django_resaas.saas.core.services import audit_service
 from django_resaas.saas.core.utils.secret_box import decrypt_text, encrypt_text
-from django_resaas.saas.models.entity_user import EntityUser
-from django_resaas.saas.models.two_factor import UserTwoFactor
+from django_resaas.organizations.models.entity_user import EntityUser
+from django_resaas.useraccess.models.two_factor import UserTwoFactor
 from django_resaas.saas.models.two_factor_policy import TwoFactorPolicy
 
 PURPOSE = "totp-secret"
@@ -146,7 +146,7 @@ def summary_for(user, entity_id=None):
     """The read-only view an administrator gets of someone else's two-factor:
     the policy in force and whether the account has an ACTIVE factor. Never any
     secret, code or recovery-code detail."""
-    from django_resaas.saas.models.entity import Entity
+    from django_resaas.organizations.models.entity import Entity
 
     entity = Entity.objects.filter(pk=entity_id).select_related("entity_type").first() if entity_id else None
     policy = effective_policy(user, entity) if entity is not None else (
@@ -360,7 +360,7 @@ def make_challenge(user, purpose):
 
 def read_challenge(token, purpose):
     """The user a valid, unexpired challenge of `purpose` belongs to."""
-    from django_resaas.saas.models.user import User
+    from django_resaas.useraccess.models.user import User
 
     try:
         payload = signing.loads(str(token or ""), salt=CHALLENGE_SALT, max_age=CHALLENGE_TTL)

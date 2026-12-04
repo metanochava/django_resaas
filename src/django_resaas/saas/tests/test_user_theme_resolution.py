@@ -1,5 +1,5 @@
 """Resolução de aparência User > Entity > EntityType via os FKs
-directos em django_resaas.saas.models.user.User
+directos em django_resaas.useraccess.models.user.User
 (theme/layout_settings/typography/animation_settings) -
 User.get_ui_config()/get_ui_sources().
 
@@ -10,7 +10,7 @@ da EntityType".
 """
 import pytest
 
-from django_resaas.saas.models.theme import Theme
+from django_resaas.settings.models.theme import Theme
 
 pytestmark = pytest.mark.django_db
 

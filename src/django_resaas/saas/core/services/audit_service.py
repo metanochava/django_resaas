@@ -1,7 +1,7 @@
 """One place that writes AuditLog rows (who did what to which record, in which
 entity, from where). Never put secrets in an event - only ids and codes."""
 from django_resaas.saas.core.tenant.current import current_entity_id
-from django_resaas.saas.models.audit_log import AuditLog
+from django_resaas.organizations.models.audit_log import AuditLog
 
 
 def client_ip(request):

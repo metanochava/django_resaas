@@ -25,7 +25,7 @@ def menu_roles():
     code and add permission code. With no database menus (e.g. an installation
     not migrated yet) the sidebar.py declarations are read, as before. Not cached:
     the database is read on each call, so an edit shows at once."""
-    from django_resaas.saas.models.menu import Menu, MenuItem
+    from django_resaas.menu.models.menu import Menu, MenuItem
 
     if not Menu.objects.exists():
         return _sidebar_menu_roles()
@@ -63,7 +63,7 @@ def menu_permissions(request):
     group) may see in a menu: (permissions minus the hidden ones, the
     hidden apps). No superuser bypass - the menu follows the selected
     profile (UserAPIView.menus explains why)."""
-    from django_resaas.saas.models.branch_user_group import BranchUserGroup
+    from django_resaas.organizations.models.branch_user_group import BranchUserGroup
 
     branch_id = getattr(request, "branch_id", None)
     group_id = getattr(request, "group_id", None)
@@ -81,7 +81,7 @@ def menu_permissions(request):
 
 
 def active_app_names(entity_type_id):
-    from django_resaas.saas.models.entity_type_app import EntityTypeApp
+    from django_resaas.organizations.models.entity_type_app import EntityTypeApp
 
     return {str(item.app.name).strip().lower()
             for item in EntityTypeApp.objects.filter(entity_type_id=entity_type_id).select_related("app")
@@ -152,8 +152,8 @@ def _database_menus(menu_perms, hidden_apps):
     (MenuModule). A menu with no module is not used here yet: nothing is
     replaced by an unrestricted menu. With no database menus, nothing is covered
     and build_menus is exactly the sidebar.py path."""
-    from django_resaas.saas.core.services.menu_builder import MenuBuilder
-    from django_resaas.saas.core.services.menu_repository import MenuRepository
+    from django_resaas.menu.services.menu_builder import MenuBuilder
+    from django_resaas.menu.services.menu_repository import MenuRepository
 
     covered = {
         str(link.app.name).strip().lower()

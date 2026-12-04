@@ -2,8 +2,8 @@
 (the person intake form fills the first document's type with it)."""
 import pytest
 
-from django_resaas.saas.models.document import DocumentType
-from django_resaas.saas.models.person import Person
+from django_resaas.documents.models.document import DocumentType
+from django_resaas.useraccess.models.person import Person
 
 pytestmark = pytest.mark.django_db
 
@@ -40,7 +40,7 @@ def test_people_registered_before_get_their_first_documents_type(bootstrap_tenan
     from django.apps import apps
     from django.contrib.contenttypes.models import ContentType
 
-    from django_resaas.saas.models.document import Document
+    from django_resaas.documents.models.document import Document
 
     fill = importlib.import_module(
         "django_resaas.saas.migrations.0017_fill_person_identity_document_type"

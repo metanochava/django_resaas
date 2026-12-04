@@ -7,12 +7,12 @@ import pytest
 from django.core.management import call_command
 
 from django_resaas.saas.core.services import guest_profile_service as service
-from django_resaas.saas.models.branch import Branch
-from django_resaas.saas.models.branch_group import BranchGroup
-from django_resaas.saas.models.branch_user import BranchUser
-from django_resaas.saas.models.branch_user_group import BranchUserGroup
-from django_resaas.saas.models.entity_group import EntityGroup
-from django_resaas.saas.models.user import User
+from django_resaas.organizations.models.branch import Branch
+from django_resaas.organizations.models.branch_group import BranchGroup
+from django_resaas.organizations.models.branch_user import BranchUser
+from django_resaas.organizations.models.branch_user_group import BranchUserGroup
+from django_resaas.organizations.models.entity_group import EntityGroup
+from django_resaas.useraccess.models.user import User
 
 pytestmark = pytest.mark.django_db
 

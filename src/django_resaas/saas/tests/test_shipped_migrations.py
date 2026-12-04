@@ -17,13 +17,13 @@ def test_every_model_change_has_a_shipped_migration():
     """A model changed without its migration fails here (and in CI)."""
     out = StringIO()
 
-    call_command("makemigrations", "django_resaas", "notifications", "documents", "reports", "organizations", check=True, dry_run=True, stdout=out)
+    call_command("makemigrations", "django_resaas", "notifications", "documents", "reports", "organizations", "useraccess", "theme", "menu", check=True, dry_run=True, stdout=out)
 
     assert "No changes detected" in out.getvalue()
 
 
 def test_framework_apps_are_detected_by_package():
-    assert framework_labels() == {"django_resaas", "notifications", "documents", "reports", "organizations"}
+    assert framework_labels() == {"django_resaas", "notifications", "documents", "reports", "organizations", "useraccess", "theme", "menu"}
     # an application's modules (demo here, hr in an application) are not framework apps
     assert "demo" not in framework_labels()
 

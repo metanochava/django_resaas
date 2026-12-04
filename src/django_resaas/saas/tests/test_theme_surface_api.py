@@ -5,13 +5,13 @@ from unittest import mock
 import pytest
 from rest_framework.test import APIClient
 
-from django_resaas.saas.models.theme import Theme
-from django_resaas.saas.models.theme_surface import ThemeSurface
-from django_resaas.saas.models.user import User
+from django_resaas.settings.models.theme import Theme
+from django_resaas.settings.models.theme_surface import ThemeSurface
+from django_resaas.useraccess.models.user import User
 
 pytestmark = pytest.mark.django_db
 
-PERMISSION = "django_resaas.saas.data.theme.views.theme.isPermited"
+PERMISSION = "django_resaas.settings.views.theme.isPermited"
 THEMES = "/api/django_resaas/themes/"
 GLASS = {"background_type": "color", "background_color": "#ffffff", "background_opacity": 0.5, "backdrop_blur": 16}
 

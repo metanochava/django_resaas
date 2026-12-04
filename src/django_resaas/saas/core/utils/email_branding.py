@@ -55,7 +55,7 @@ def _file_url(request, field):
 def _entity_from_request(request):
     if request is None:
         return None
-    from django_resaas.saas.models.entity import Entity
+    from django_resaas.organizations.models.entity import Entity
 
     entity = entity_for_origin(request.META.get("HTTP_ORIGIN", ""))
     if entity is None and getattr(request, "entity_id", None):
@@ -66,7 +66,7 @@ def _entity_from_request(request):
 def _entity_type_from_request(request):
     if request is None:
         return None
-    from django_resaas.saas.models.entity_type import EntityType
+    from django_resaas.organizations.models.entity_type import EntityType
 
     host = site_host(request.META.get("HTTP_ORIGIN", "")).split(":")[0]
     labels = [label for label in host.split(".") if label]

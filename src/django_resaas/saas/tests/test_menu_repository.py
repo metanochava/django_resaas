@@ -3,9 +3,9 @@ import pytest
 from django.db import connection
 from django.test.utils import CaptureQueriesContext
 
-from django_resaas.saas.core.services.menu_repository import MenuRepository
+from django_resaas.menu.services.menu_repository import MenuRepository
 from django_resaas.saas.models.app import App
-from django_resaas.saas.models.menu import Menu, MenuItem, MenuItemModule, MenuModule
+from django_resaas.menu.models.menu import Menu, MenuItem, MenuItemModule, MenuModule
 
 pytestmark = pytest.mark.django_db
 

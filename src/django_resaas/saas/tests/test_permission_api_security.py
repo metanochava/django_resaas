@@ -15,13 +15,13 @@ from django.contrib.contenttypes.models import ContentType
 from rest_framework.test import APIClient
 
 from django_resaas.saas.core.tenant.context import ResaasContextService
-from django_resaas.saas.models.branch_user import BranchUser
-from django_resaas.saas.models.branch_user_group import BranchUserGroup
-from django_resaas.saas.models.entity_group import EntityGroup
-from django_resaas.saas.models.entity_type_group import EntityTypeGroup
-from django_resaas.saas.models.entity_user import EntityUser
+from django_resaas.organizations.models.branch_user import BranchUser
+from django_resaas.organizations.models.branch_user_group import BranchUserGroup
+from django_resaas.organizations.models.entity_group import EntityGroup
+from django_resaas.organizations.models.entity_type_group import EntityTypeGroup
+from django_resaas.organizations.models.entity_user import EntityUser
 from django_resaas.saas.models.group import Group
-from django_resaas.saas.models.user import User
+from django_resaas.useraccess.models.user import User
 
 pytestmark = pytest.mark.django_db
 

@@ -340,7 +340,7 @@ class NotificationEngine:
 
     @classmethod
     def _module_active(cls, rule):
-        from django_resaas.saas.models.entity_app import EntityApp
+        from django_resaas.organizations.models.entity_app import EntityApp
 
         from django_resaas.saas.core.entitlements import EntitlementContext, has_module
 
@@ -413,7 +413,7 @@ class NotificationEngine:
         if not user_id:
             return None
 
-        from django_resaas.saas.models.user import User
+        from django_resaas.useraccess.models.user import User
 
         return User.objects.filter(id=user_id).first()
 

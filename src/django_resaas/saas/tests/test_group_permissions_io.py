@@ -8,7 +8,7 @@ from django.contrib.auth.models import Permission
 from django.contrib.contenttypes.models import ContentType
 from django.core.files.uploadedfile import SimpleUploadedFile
 
-from django_resaas.saas.models.entity_group import EntityGroup
+from django_resaas.organizations.models.entity_group import EntityGroup
 from django_resaas.saas.models.group import Group
 from django_resaas.saas.tests.test_permission_api_security import _actor, _entity_group, _perms
 

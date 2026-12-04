@@ -5,8 +5,8 @@ import pytest
 
 from django_resaas.saas.core.base.registry import VIEW_REGISTRY
 from django_resaas.saas.core.schema import ResaasSchemaBuilder
-from django_resaas.saas.models.branch import Branch
-from django_resaas.saas.models.printer import Printer
+from django_resaas.organizations.models.branch import Branch
+from django_resaas.reports.models.printer import Printer
 
 pytestmark = pytest.mark.django_db
 
@@ -32,7 +32,7 @@ def test_a_read_only_endpoint_says_so(monkeypatch):
 def test_the_schema_endpoint_carries_operations(bootstrap_tenant):
     tenant = bootstrap_tenant("schema-ops")
 
-    response = tenant["client"].get("/api/django_resaas/resaasapps/django_resaas/branch/schema/")
+    response = tenant["client"].get("/api/django_resaas/resaasapps/organizations/branch/schema/")
 
     data = response.data.get("data", response.data)
     assert response.status_code == 200

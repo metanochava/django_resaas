@@ -47,7 +47,7 @@ class TestRetrieveResolvesDottedAppPath:
         response = client.get("/api/django_resaas/resaasapps/django_resaas/")
 
         assert response.status_code == 200, response.data
-        assert "Entity" in response.data["models"]
+        assert "Group" in response.data["models"]
 
 
 class TestLookupResolvesDottedAppPath:
@@ -59,8 +59,8 @@ class TestLookupResolvesDottedAppPath:
         response = client.get("/api/django_resaas/resaasapps/lookup/?app=django_resaas.saas")
 
         assert response.status_code == 200, response.data
-        assert "Entity" in response.data["models"]
-        assert "EntityType" in response.data["models"]
+        assert "Group" in response.data["models"]
+        assert "App" in response.data["models"]
 
     def test_lookup_with_another_dotted_path_lists_real_models(self, bootstrap_tenant):
         # dev.demo's app_label is "demo": the dotted path must resolve to it
@@ -79,7 +79,7 @@ class TestLookupResolvesDottedAppPath:
         response = client.get("/api/django_resaas/resaasapps/lookup/?app=django_resaas")
 
         assert response.status_code == 200, response.data
-        assert "Entity" in response.data["models"]
+        assert "Group" in response.data["models"]
 
     def test_lookup_with_unknown_app_returns_empty_models(self, bootstrap_tenant):
         tenant = bootstrap_tenant("app-schema-lookup-unknown")

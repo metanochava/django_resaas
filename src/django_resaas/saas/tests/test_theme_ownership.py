@@ -6,15 +6,15 @@ from unittest import mock
 import pytest
 from rest_framework.test import APIClient
 
-from django_resaas.saas.models.entity import Entity
-from django_resaas.saas.models.entity_type import EntityType
-from django_resaas.saas.models.theme import Theme
-from django_resaas.saas.models.theme_surface import ThemeSurface
-from django_resaas.saas.models.user import User
+from django_resaas.organizations.models.entity import Entity
+from django_resaas.organizations.models.entity_type import EntityType
+from django_resaas.settings.models.theme import Theme
+from django_resaas.settings.models.theme_surface import ThemeSurface
+from django_resaas.useraccess.models.user import User
 
 pytestmark = pytest.mark.django_db
 
-PERMISSION = "django_resaas.saas.data.theme.views.theme.isPermited"
+PERMISSION = "django_resaas.settings.views.theme.isPermited"
 THEMES = "/api/django_resaas/themes/"
 
 
@@ -46,7 +46,7 @@ def test_a_user_customizes_a_template_for_themselves(template):
     assert response.status_code == 201, response.content
     copy = Theme.objects.get(pk=response.json()["id"])
     assert (copy.name, copy.primary, copy.secondary) == ("Mine", "#0E7C86", "#312E81")
-    assert copy.owner_user == user and response.json()["owner_scope"] == "user"
+    assert copy.owner_user_id == user.id and response.json()["owner_scope"] == "user"
     assert ThemeSurface.objects.filter(theme=copy, area="login").exists()
     user.refresh_from_db()
     assert user.theme_id == copy.id
@@ -132,7 +132,7 @@ def test_ownership_cannot_be_set_by_the_client(template):
     mine = _customize(client, template, scope="user").json()["id"]
     other_type = EntityType.objects.create(name="Elsewhere Type", state="Active")
 
-    client.patch(f"{THEMES}{mine}/", {"owner_entity_type": str(other_type.id), "owner_user": None}, format="json")
+    client.patch(f"{THEMES}{mine}/", {"owner_entity_type_id": str(other_type.id), "owner_user_id": None}, format="json")
 
     copy = Theme.objects.get(pk=mine)
     assert copy.owner_user_id == user.id and copy.owner_entity_type_id is None

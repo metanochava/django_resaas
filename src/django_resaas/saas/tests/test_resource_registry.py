@@ -7,8 +7,8 @@ import pytest
 
 from django_resaas.saas.core.base.registry import VIEW_REGISTRY
 from django_resaas.saas.core.services.resource_registry import ResourceRegistry
-from django_resaas.saas.models.branch import Branch
-from django_resaas.saas.models.menu import Menu
+from django_resaas.organizations.models.branch import Branch
+from django_resaas.menu.models.menu import Menu
 
 pytestmark = pytest.mark.django_db
 
@@ -33,8 +33,8 @@ class TestResourceDiscovery:
     def test_declared_crud_models_are_resources(self):
         keys = {info.key for info in ResourceRegistry.resources()}
 
-        assert "django_resaas.branch" in keys
-        assert "django_resaas.entity" in keys
+        assert "organizations.branch" in keys
+        assert "organizations.entity" in keys
 
     def test_model_without_resaas_is_not_a_resource(self):
         keys = {info.key for info in ResourceRegistry.resources()}
@@ -42,13 +42,13 @@ class TestResourceDiscovery:
         assert f"{Menu._meta.app_label}.{Menu._meta.model_name}" not in keys
 
     def test_declared_routes_override_the_defaults(self):
-        info = ResourceRegistry.get("django_resaas", "branch")
+        info = ResourceRegistry.get("organizations", "branch")
 
         assert info.routes["list"] == "list_branch"
         assert info.routes["add"] == "add_branch"
 
     def test_default_permissions_follow_the_model_name(self):
-        info = ResourceRegistry.get("django_resaas", "branch")
+        info = ResourceRegistry.get("organizations", "branch")
 
         assert info.permissions["view"] == "view_branch"
         assert info.permissions["change"] == "change_branch"
@@ -65,12 +65,12 @@ class TestResourceDiscovery:
 class TestBackendEndpoints:
 
     def test_view_is_linked_to_its_model_by_queryset(self, temp_view):
-        info = ResourceRegistry.get("django_resaas", "branch")
+        info = ResourceRegistry.get("organizations", "branch")
 
         assert temp_view in info.endpoints
 
     def test_without_registered_view_the_endpoint_list_is_empty_for_that_key(self):
-        info = ResourceRegistry.get("django_resaas", "branch")
+        info = ResourceRegistry.get("organizations", "branch")
 
         assert "resource_registry_test_branches" not in info.endpoints
 

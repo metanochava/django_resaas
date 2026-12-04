@@ -21,7 +21,7 @@ from django.core.management.base import BaseCommand
 from django.db import transaction
 
 from django_resaas.saas.models.app import App
-from django_resaas.saas.models.menu import Menu, MenuItem, MenuModule
+from django_resaas.menu.models.menu import Menu, MenuItem, MenuModule
 
 
 def _sidebar_of(app_config):

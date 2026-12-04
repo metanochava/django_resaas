@@ -11,16 +11,16 @@ from unittest import mock
 import pytest
 from rest_framework.test import APIClient
 
-from django_resaas.saas.models.branch import Branch
-from django_resaas.saas.models.branch_user_group import BranchUserGroup
-from django_resaas.saas.models.entity_group import EntityGroup
-from django_resaas.saas.models.entity_user import EntityUser
+from django_resaas.organizations.models.branch import Branch
+from django_resaas.organizations.models.branch_user_group import BranchUserGroup
+from django_resaas.organizations.models.entity_group import EntityGroup
+from django_resaas.organizations.models.entity_user import EntityUser
 from django_resaas.saas.models.group import Group
-from django_resaas.saas.models.user import User
+from django_resaas.useraccess.models.user import User
 
 pytestmark = pytest.mark.django_db
 
-PERMISSION_CHECK = "django_resaas.saas.data.user.views.user.isPermited"
+PERMISSION_CHECK = "django_resaas.saas.views.user.isPermited"
 
 
 def _url(user, action):
