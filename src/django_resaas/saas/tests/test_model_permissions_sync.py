@@ -9,7 +9,7 @@ from django.db import connection
 from django.test.utils import CaptureQueriesContext
 
 from django_resaas.saas.core.signals.permissions import create_model_permissions
-from django_resaas.saas.models.entity_type import EntityType
+from django_resaas.organizations.models.entity_type import EntityType
 from django_resaas.saas.models.group import Group
 from django_resaas.saas.models.language import Language
 

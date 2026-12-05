@@ -27,7 +27,7 @@ def notifications_sidebar(monkeypatch):
             return holder["module"]
         return real(name, *args, **kwargs)
 
-    monkeypatch.setattr("django_resaas.saas.data.user.views.user.importlib.import_module", fake)
+    monkeypatch.setattr("django_resaas.saas.views.user.importlib.import_module", fake)
     return holder
 
 

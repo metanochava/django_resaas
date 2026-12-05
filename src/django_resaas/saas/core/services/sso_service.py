@@ -35,7 +35,7 @@ from django.utils.crypto import constant_time_compare, salted_hmac
 
 from django_resaas.saas.core.services import audit_service, session_service
 from django_resaas.saas.core.services.app_manifest_service import cors_allows_origin
-from django_resaas.saas.models.sso_authorization_code import SsoAuthorizationCode
+from django_resaas.useraccess.models.sso_authorization_code import SsoAuthorizationCode
 
 CODE_TTL = 60  # seconds
 HASH_SALT = "resaas.sso.code"

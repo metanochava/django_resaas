@@ -11,9 +11,9 @@ validate_group (core/tenant/context.py)."""
 import pytest
 from rest_framework.test import APIClient
 
-from django_resaas.saas.models.branch_user import BranchUser
-from django_resaas.saas.models.branch_user_group import BranchUserGroup
-from django_resaas.saas.models.entity_user import EntityUser
+from django_resaas.organizations.models.branch_user import BranchUser
+from django_resaas.organizations.models.branch_user_group import BranchUserGroup
+from django_resaas.organizations.models.entity_user import EntityUser
 
 pytestmark = pytest.mark.django_db
 

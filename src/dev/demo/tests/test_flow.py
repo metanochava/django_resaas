@@ -20,8 +20,8 @@ from django_resaas.saas.core.services.bootstrap_service import BootstrapService
 from django_resaas.saas.core.signals.permissions import create_model_permissions
 from django_resaas.saas.core.tenant.context import ResaasContextService
 from django_resaas.saas.models.app import App
-from django_resaas.saas.models.branch_user_group import BranchUserGroup
-from django_resaas.saas.models.entity_app import EntityApp
+from django_resaas.organizations.models import BranchUserGroup
+from django_resaas.organizations.models.entity_app import EntityApp
 from django_resaas.saas.models.group import Group
 
 User = get_user_model()

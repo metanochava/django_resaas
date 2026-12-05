@@ -6,8 +6,8 @@ import pytest
 from django.contrib.auth.models import Permission
 from django.core.files.uploadedfile import SimpleUploadedFile
 
-from django_resaas.saas.models.entity_type import EntityType
-from django_resaas.saas.models.entity_type_group import EntityTypeGroup
+from django_resaas.organizations.models.entity_type import EntityType
+from django_resaas.organizations.models.entity_type_group import EntityTypeGroup
 from django_resaas.saas.models.group import Group
 from django_resaas.saas.tests.test_permission_api_security import _actor
 
@@ -20,7 +20,7 @@ PLATFORM = ("view_entitytype", "change_entitytype", "change_group", "view_group"
 
 def _template(tenant, name, *perms):
     group = Group.objects.create(name=name)
-    group.permissions.set(Permission.objects.filter(codename__in=perms, content_type__app_label__in=("django_resaas", "auth")))
+    group.permissions.set(Permission.objects.filter(codename__in=perms, content_type__app_label__in=("django_resaas", "organizations", "auth")))
     EntityTypeGroup.objects.create(entity_type=tenant["entity"].entity_type, group=group)
     return group
 

@@ -13,7 +13,7 @@ from django_resaas.saas.core.utils.relation_preview import (
     preview_select_related,
 )
 from django_resaas.saas.management.apicommands.view.app_schema import _schema_fields
-from django_resaas.saas.models.person import Person
+from django_resaas.useraccess.models.person import Person
 
 pytestmark = pytest.mark.django_db
 

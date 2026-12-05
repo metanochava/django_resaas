@@ -9,7 +9,7 @@ self-service path as the personal theme.
 import pytest
 
 from django_resaas.saas.models.language import Language
-from django_resaas.saas.models.user import User
+from django_resaas.useraccess.models.user import User
 
 pytestmark = pytest.mark.django_db
 

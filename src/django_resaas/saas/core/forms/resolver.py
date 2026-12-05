@@ -12,7 +12,7 @@ class FormNotFound(LookupError):
 
 
 def _latest(key, **scope):
-    from django_resaas.saas.models.form_definition import FormDefinition
+    from django_resaas.organizations.models.form_definition import FormDefinition
 
     return (
         FormDefinition.objects.filter(key=key, status=FormDefinition.STATUS_PUBLISHED, **scope)
@@ -22,8 +22,8 @@ def _latest(key, **scope):
 
 def layers(key, *, entity_id=None, branch_id=None):
     """[(level, version or "code", definition)] that apply, most general first."""
-    from django_resaas.saas.models.entity import Entity
-    from django_resaas.saas.models.form_definition import FormDefinition as F
+    from django_resaas.organizations.models.entity import Entity
+    from django_resaas.organizations.models.form_definition import FormDefinition as F
 
     found = []
     platform = _latest(key, level=F.LEVEL_PLATFORM)

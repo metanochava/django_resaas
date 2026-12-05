@@ -18,7 +18,7 @@ import pytest
 from django.core.files.uploadedfile import SimpleUploadedFile
 
 from django_resaas.saas.models.app import App
-from django_resaas.saas.models.file import File
+from django_resaas.documents.models.file import File
 from django_resaas.saas.models.group import Group
 from django_resaas.saas.models.language import Language
 from django_resaas.saas.models.translation import Translation
@@ -85,7 +85,7 @@ def test_app_list_is_paginated(bootstrap_tenant):
 
 
 def test_branch_list_is_paginated_and_supports_page_size_zero(bootstrap_tenant):
-    from django_resaas.saas.models.branch import Branch
+    from django_resaas.organizations.models.branch import Branch
 
     tenant = bootstrap_tenant("branch-list")
 

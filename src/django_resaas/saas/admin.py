@@ -33,52 +33,51 @@ from django_resaas.saas.core.base.admin import (
 # =========================
 # Local Models
 # =========================
-from .models import (
-    Document,
-    Person,
-    PersonContact,
-)
+from django_resaas.documents.models.document import Document
+from django_resaas.useraccess.models.person import Person
+from django_resaas.useraccess.models.person_contact import PersonContact
 
-from django_resaas.saas.models.document import DocumentType
+from django_resaas.documents.models.document import DocumentType
 
 from django_resaas.saas.models.translation import Translation
 from django_resaas.saas.models.language import Language
 
-from django_resaas.saas.models.entity import Entity
-from django_resaas.saas.models.entity_user import EntityUser
-from django_resaas.saas.models.entity_app import EntityApp
-from django_resaas.saas.models.entity_group import EntityGroup
+from django_resaas.organizations.models.entity import Entity
+from django_resaas.organizations.models.entity_user import EntityUser
+from django_resaas.organizations.models.entity_app import EntityApp
+from django_resaas.organizations.models.entity_group import EntityGroup
 
-from django_resaas.saas.models.branch import Branch
-from django_resaas.saas.models.branch_user import BranchUser
-from django_resaas.saas.models.branch_user_group import BranchUserGroup
-from django_resaas.saas.models.branch_group import BranchGroup
+from django_resaas.organizations.models.branch import Branch
+from django_resaas.organizations.models.branch_user import BranchUser
+from django_resaas.organizations.models.branch_user_group import BranchUserGroup
+from django_resaas.organizations.models.branch_group import BranchGroup
 
-from django_resaas.saas.models.entity_type import EntityType
-from django_resaas.saas.models.entity_type_app import EntityTypeApp
-from django_resaas.saas.models.entity_type_model import EntityTypeModel
-from django_resaas.saas.models.entity_type_group import EntityTypeGroup
-from django_resaas.saas.models.entity_model import EntityModel
+from django_resaas.organizations.models.entity_type import EntityType
+from django_resaas.organizations.models.entity_type_app import EntityTypeApp
+from django_resaas.organizations.models.entity_type_model import EntityTypeModel
+from django_resaas.organizations.models.entity_type_group import EntityTypeGroup
+from django_resaas.organizations.models.entity_model import EntityModel
 
-from django_resaas.saas.models.file import File
-from django_resaas.saas.models.user_login import UserLogin
+from django_resaas.documents.models.file import File
+from django_resaas.useraccess.models.user_login import UserLogin
+from django_resaas.useraccess.models.sso_authorization_code import SsoAuthorizationCode
 from django_resaas.saas.models.app import App
 from django_resaas.saas.models.front_end import FrontEnd
 from django_resaas.saas.models.model_extra_action import ModelExtraAction
 
-from django_resaas.saas.models.theme import Theme
-from django_resaas.saas.models.theme_surface import ThemeSurface
-from django_resaas.saas.models.typography import Typography
-from django_resaas.saas.models.layout_setting import LayoutSetting
-from django_resaas.saas.models.animation_setting import AnimationSetting
+from django_resaas.settings.models.theme import Theme
+from django_resaas.settings.models.theme_surface import ThemeSurface
+from django_resaas.settings.models.typography import Typography
+from django_resaas.settings.models.layout_setting import LayoutSetting
+from django_resaas.settings.models.animation_setting import AnimationSetting
 from django_resaas.saas.models.cors_allowed_origin import CorsAllowedOrigin
 
 # RESAAS Group
 from django_resaas.saas.models.group import Group as ResaasGroup
 
 # Security
-from django_resaas.saas.models.audit_log import AuditLog
-from django_resaas.saas.models.user_temporary_password import (
+from django_resaas.organizations.models.audit_log import AuditLog
+from django_resaas.useraccess.models.user_temporary_password import (
     UserTemporaryPassword,
 )
 
@@ -493,13 +492,11 @@ class UserTemporaryPasswordAdmin(BaseAdmin):
     list_filter = (
         'expires_at',
         'created_at',
-        'entity',
     )
 
     search_fields = (
         'user__username',
         'user__email',
-        'entity__name',
         'created_by__username',
         'created_by__email',
     )
@@ -607,3 +604,62 @@ class PersonContactAdmin(admin.ModelAdmin):
         return all_fields(self.model)
 
     search_fields = ("__all__",)
+
+
+# Menus (database navigation): registered explicitly - the automatic registration
+# only covers the MY_APPS business apps, not the platform app. Read/edit here;
+# the Menu Manager page (/menu_manager) is the day-to-day tool.
+from django_resaas.menu.models.menu import Menu, MenuItem, MenuModule, MenuItemModule  # noqa: E402
+
+for _model in (Menu, MenuItem, MenuModule, MenuItemModule):
+    if _model not in admin.site._registry:
+        admin.site.register(_model, BaseAdmin)
+
+
+@admin.register(SsoAuthorizationCode)
+class SsoAuthorizationCodeAdmin(BaseAdmin):
+    """
+    Read-only view of SSO authorization codes.
+
+    Only the keyed hash of a code is stored, and the code is single-use and
+    lives for seconds. The hash is never displayed and the rows cannot be
+    created, changed or deleted from the admin.
+    """
+
+    actions = None
+
+    list_display = (
+        'id',
+        'user',
+        'redirect_uri',
+        'source_jti',
+        'expires_at',
+        'used_at',
+        'created_at',
+    )
+
+    fields = (
+        'id',
+        'user',
+        'redirect_uri',
+        'source_jti',
+        'expires_at',
+        'used_at',
+        'created_at',
+    )
+
+    readonly_fields = fields
+
+    search_fields = (
+        'user__username',
+        'user__email',
+    )
+
+    def has_add_permission(self, request):
+        return False
+
+    def has_change_permission(self, request, obj=None):
+        return False
+
+    def has_delete_permission(self, request, obj=None):
+        return False

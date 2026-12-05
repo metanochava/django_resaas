@@ -9,8 +9,8 @@ from django.contrib.contenttypes.models import ContentType
 
 from django_resaas.saas.core.services import admin_profile_service
 from django_resaas.saas.models.app import App
-from django_resaas.saas.models.entity_app import EntityApp
-from django_resaas.saas.models.entity_type_app import EntityTypeApp
+from django_resaas.organizations.models.entity_app import EntityApp
+from django_resaas.organizations.models.entity_type_app import EntityTypeApp
 from django_resaas.saas.models.group import Group
 
 pytestmark = pytest.mark.django_db

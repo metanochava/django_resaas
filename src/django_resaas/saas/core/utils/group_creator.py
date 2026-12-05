@@ -44,10 +44,10 @@ def group_creator(groups=None, rename_from=None):
     from django.contrib.auth.models import Permission
 
     from django_resaas.saas.models.group import Group
-    from django_resaas.saas.models.entity_type import EntityType
-    from django_resaas.saas.models.entity import Entity
-    from django_resaas.saas.models.entity_type_group import EntityTypeGroup
-    from django_resaas.saas.models.entity_group import EntityGroup
+    from django_resaas.organizations.models.entity_type import EntityType
+    from django_resaas.organizations.models.entity import Entity
+    from django_resaas.organizations.models.entity_type_group import EntityTypeGroup
+    from django_resaas.organizations.models.entity_group import EntityGroup
 
     rename_from = rename_from or {}
 

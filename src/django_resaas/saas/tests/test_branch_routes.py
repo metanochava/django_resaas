@@ -10,7 +10,7 @@ generic row-click navigation reads exactly this schema value
 import pytest
 
 from django_resaas.saas.core.schema.builder import ResaasSchemaBuilder
-from django_resaas.saas.models.branch import Branch
+from django_resaas.organizations.models.branch import Branch
 
 pytestmark = pytest.mark.django_db
 

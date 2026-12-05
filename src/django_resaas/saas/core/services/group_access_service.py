@@ -19,9 +19,9 @@ from rest_framework import status
 
 from django_resaas.saas.core.base.permissions import isPermited
 from django_resaas.saas.core.exceptions import ResaasAPIException
-from django_resaas.saas.models.branch_user_group import BranchUserGroup
-from django_resaas.saas.models.entity_group import EntityGroup
-from django_resaas.saas.models.entity_type_group import EntityTypeGroup
+from django_resaas.organizations.models.branch_user_group import BranchUserGroup
+from django_resaas.organizations.models.entity_group import EntityGroup
+from django_resaas.organizations.models.entity_type_group import EntityTypeGroup
 
 PLATFORM_PERMISSION = "change_entitytype"
 
@@ -51,7 +51,7 @@ def is_entity_admin(request):
     lesser profile) or the profile alone (an Admin profile in an Entity whose
     Admins do not list the user) is not enough."""
 
-    from django_resaas.saas.models.entity import Entity
+    from django_resaas.organizations.models.entity import Entity
 
     entity_id = getattr(request, "entity_id", None)
     user = getattr(request, "user", None)

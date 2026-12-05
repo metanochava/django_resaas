@@ -4,8 +4,8 @@ at a non-existent detail.html and never fed the template the pdf_fields
 it iterates over."""
 import pytest
 
-from django_resaas.saas.models.document import DocumentType
-from django_resaas.saas.models.person import Person
+from django_resaas.documents.models.document import DocumentType
+from django_resaas.useraccess.models.person import Person
 
 pytestmark = pytest.mark.django_db
 
@@ -24,7 +24,7 @@ def test_pdf_of_an_object_with_no_dedicated_template_renders(bootstrap_tenant):
 
 
 def test_pdf_fields_are_label_value_pairs_and_never_raw_objects(bootstrap_tenant):
-    from django_resaas.saas.data.person.views.person import PersonAPIView
+    from django_resaas.useraccess.views.person import PersonAPIView
     from rest_framework.test import APIRequestFactory
 
     tenant = bootstrap_tenant("pdf-details-fields")

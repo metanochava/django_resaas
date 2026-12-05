@@ -12,7 +12,7 @@ import pytest
 from PIL import Image
 from rest_framework.test import APIClient
 
-from django_resaas.saas.models.branch import Branch
+from django_resaas.organizations.models.branch import Branch
 
 pytestmark = pytest.mark.django_db
 

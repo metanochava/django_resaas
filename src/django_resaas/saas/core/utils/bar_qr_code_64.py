@@ -93,7 +93,7 @@ def _entity_label(request):
     from django.apps import apps
     from django_resaas.saas.core.utils.translate import Translate
 
-    Entity = apps.get_model("django_resaas", "Entity")
+    Entity = apps.get_model("organizations", "Entity")
     entity = Entity.objects.select_related("entity_type").filter(pk=entity_id).first()
     if entity is None:
         return None

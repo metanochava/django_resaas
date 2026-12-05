@@ -55,7 +55,7 @@ class Category(BaseModel):
 class Member(BaseModel):
     KIND_CHOICES = [("staff", "Staff"), ("volunteer", "Volunteer")]
 
-    person = models.ForeignKey("django_resaas.Person", on_delete=models.CASCADE, related_name="demo_members")
+    person = models.ForeignKey("useraccess.Person", on_delete=models.CASCADE, related_name="demo_members")
     manager = models.ForeignKey("demo.Member", null=True, blank=True, on_delete=models.SET_NULL, related_name="team")
     category = models.ForeignKey(Category, null=True, blank=True, on_delete=models.SET_NULL, related_name="members")
     code = models.CharField(max_length=50, blank=True, db_index=True)

@@ -18,7 +18,7 @@ from django.contrib.auth import get_user_model
 
 from django_resaas.saas.core.services.bootstrap_service import BootstrapService
 from django_resaas.saas.models.app import App
-from django_resaas.saas.models.entity_app import EntityApp
+from django_resaas.organizations.models.entity_app import EntityApp
 
 pytestmark = pytest.mark.django_db
 

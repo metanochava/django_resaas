@@ -25,8 +25,8 @@ from django.utils.html import format_html
 from django_resaas.saas.core.utils import ok, fail  # noqa
 from django_resaas.saas.core.entitlements.service import has_module
 from django_resaas.saas.core.base.registry import VIEW_REGISTRY
-from django_resaas.saas.models.entity_app import EntityApp
-from django_resaas.saas.models.entity import Entity
+from django_resaas.organizations.models.entity_app import EntityApp
+from django_resaas.organizations.models.entity import Entity
 
 from .mixins.view.select import SelectMixin
 from django_resaas.saas.core.utils import build_select_data

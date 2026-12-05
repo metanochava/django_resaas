@@ -4,16 +4,16 @@ centralised Person duplicate-detection, reusable beyond add_employee
 merges or blocks anything itself."""
 import pytest
 
-from django_resaas.saas.core.services.person_matching_service import find_candidates
-from django_resaas.saas.models.document import Document, DocumentType
-from django_resaas.saas.models.person import Person
+from django_resaas.useraccess.services.person_matching_service import find_candidates
+from django_resaas.documents.models.document import Document, DocumentType
+from django_resaas.useraccess.models.person import Person
 
 pytestmark = pytest.mark.django_db
 
 
 def _grant_match_permission(root_group):
     from django.contrib.auth.models import Permission
-    import django_resaas.saas.data.person.views.person  # noqa: F401 - populate VIEW_REGISTRY
+    import django_resaas.useraccess.views.person  # noqa: F401 - populate VIEW_REGISTRY
     from django_resaas.saas.core.base.registry import VIEW_REGISTRY
     from django_resaas.saas.core.services.action_sync_service import ActionSyncService
 

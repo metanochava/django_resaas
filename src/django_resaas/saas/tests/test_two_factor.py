@@ -10,13 +10,13 @@ from rest_framework.test import APIClient
 
 from django_resaas.saas.core.services import two_factor_service as service
 from django_resaas.saas.core.utils.secret_box import decrypt_text
-from django_resaas.saas.models.audit_log import AuditLog
-from django_resaas.saas.models.entity import Entity
-from django_resaas.saas.models.entity_type import EntityType
-from django_resaas.saas.models.entity_user import EntityUser
-from django_resaas.saas.models.two_factor import UserTwoFactor
+from django_resaas.organizations.models.audit_log import AuditLog
+from django_resaas.organizations.models.entity import Entity
+from django_resaas.organizations.models.entity_type import EntityType
+from django_resaas.organizations.models.entity_user import EntityUser
+from django_resaas.useraccess.models.two_factor import UserTwoFactor
 from django_resaas.saas.models.two_factor_policy import TwoFactorPolicy as P
-from django_resaas.saas.models.user import User
+from django_resaas.useraccess.models.user import User
 
 pytestmark = pytest.mark.django_db
 
@@ -468,7 +468,7 @@ class TestSelfServiceApi:
         _, org, user = _tree(entity=P.DISABLED)
 
         # the entity normally comes from the signed X-RESAAS-Context header
-        with mock.patch("django_resaas.saas.data.user.views.two_factor._entity", return_value=org):
+        with mock.patch("django_resaas.saas.views.two_factor._entity", return_value=org):
             response = _authed(user).post("/api/two_factor/setup/")
 
         assert response.status_code == 403 and response.data["error"]["code"] == "two_factor_disabled"

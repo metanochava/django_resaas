@@ -8,12 +8,12 @@ works on the context's Entity only (unless platform level)."""
 import pytest
 from rest_framework.test import APIClient
 
-from django_resaas.saas.models.entity_group import EntityGroup
-from django_resaas.saas.models.entity_type import EntityType
-from django_resaas.saas.models.entity_type_group import EntityTypeGroup
-from django_resaas.saas.models.entity_user import EntityUser
+from django_resaas.organizations.models.entity_group import EntityGroup
+from django_resaas.organizations.models.entity_type import EntityType
+from django_resaas.organizations.models.entity_type_group import EntityTypeGroup
+from django_resaas.organizations.models.entity_user import EntityUser
 from django_resaas.saas.models.group import Group
-from django_resaas.saas.models.user import User
+from django_resaas.useraccess.models.user import User
 from django_resaas.saas.tests.test_permission_api_security import _actor
 
 pytestmark = pytest.mark.django_db

@@ -14,7 +14,7 @@ from django_resaas.notifications.enums import Channel
 from django_resaas.notifications.providers.fake import FakeProvider
 from django_resaas.notifications.providers.registry import NotificationProviderRegistry
 from django_resaas.saas.core.services.otp_service import OTP_MAX_FAILED_ATTEMPTS, _totp_for
-from django_resaas.saas.models.user import User
+from django_resaas.useraccess.models.user import User
 
 pytestmark = pytest.mark.django_db
 

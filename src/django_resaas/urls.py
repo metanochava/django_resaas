@@ -27,36 +27,36 @@ from rest_framework import routers
 # ─────────────────────────────
 # User / Auth views
 # ─────────────────────────────
-from django_resaas.saas.data.user.views.login import LoginAPIView, TokenRefreshView
-from django_resaas.saas.data.user.views.logins import LoginsAPIView
-from django_resaas.saas.data.user.views.logout import LogoutAPIView
-from django_resaas.saas.data.user.views.sso import SsoCodeAPIView, SsoLogoutAPIView, SsoRedirectCheckAPIView, SsoTokenAPIView
-from django_resaas.saas.data.user.views.me import MeAPIView
-from django_resaas.saas.data.user.views.verify_email import VerifyEmail
-from django_resaas.saas.data.user.views.change_password_email import ChangePasswordEmailAPIView
-from django_resaas.saas.data.user.views.change_password_mobile import ChangePasswordMobileAPIView
-from django_resaas.saas.data.user.views.change_temporary_password import ChangeTemporaryPasswordAPIView
-from django_resaas.saas.data.user.views.two_factor import (
+from django_resaas.saas.views.login import LoginAPIView, TokenRefreshView
+from django_resaas.saas.views.logins import LoginsAPIView
+from django_resaas.saas.views.logout import LogoutAPIView
+from django_resaas.saas.views.sso import SsoCodeAPIView, SsoLogoutAPIView, SsoRedirectCheckAPIView, SsoTokenAPIView
+from django_resaas.saas.views.me import MeAPIView
+from django_resaas.saas.views.verify_email import VerifyEmail
+from django_resaas.saas.views.change_password_email import ChangePasswordEmailAPIView
+from django_resaas.saas.views.change_password_mobile import ChangePasswordMobileAPIView
+from django_resaas.saas.views.change_temporary_password import ChangeTemporaryPasswordAPIView
+from django_resaas.saas.views.two_factor import (
     LoginTwoFactorAPIView, LoginTwoFactorSetupAPIView, LoginTwoFactorSetupConfirmAPIView,
     TwoFactorConfirmAPIView, TwoFactorDisableAPIView, TwoFactorRecoveryAPIView,
     TwoFactorSetupAPIView, TwoFactorStatusAPIView,
 )
-from django_resaas.saas.data.user.views.account_security import (
+from django_resaas.saas.views.account_security import (
     SecurityActivityAPIView,
     SessionsAPIView,
     TerminateOtherSessionsAPIView,
     TerminateSessionAPIView,
 )
-from django_resaas.saas.data.user.views.request_password_reset_email import RequestPasswordResetEmailAPIView
-from django_resaas.saas.data.user.views.password_reset import (
+from django_resaas.saas.views.request_password_reset_email import RequestPasswordResetEmailAPIView
+from django_resaas.saas.views.password_reset import (
     CompletePasswordResetOTPAPIView, RequestPasswordResetAPIView,
 )
-from django_resaas.saas.data.user.views.password_token_check import PasswordTokenCheckAPIView
-from django_resaas.saas.data.user.views.set_new_password import SetNewPasswordAPIView
-from django_resaas.saas.data.user.views.mail import MailAPIView
-from django_resaas.saas.data.user.views.register import RegisterAPIView, UsernameAvailabilityAPIView
-from django_resaas.saas.data.user.views.register_otp import RequestRegisterOTPView
-from django_resaas.saas.data.user.views.profile_contact_otp import (
+from django_resaas.saas.views.password_token_check import PasswordTokenCheckAPIView
+from django_resaas.saas.views.set_new_password import SetNewPasswordAPIView
+from django_resaas.saas.views.mail import MailAPIView
+from django_resaas.saas.views.register import RegisterAPIView, UsernameAvailabilityAPIView
+from django_resaas.saas.views.register_otp import RequestRegisterOTPView
+from django_resaas.saas.views.profile_contact_otp import (
     RequestProfileContactOTPView,
     ConfirmProfileContactOTPView,
 )
@@ -64,38 +64,39 @@ from django_resaas.saas.data.user.views.profile_contact_otp import (
 # ─────────────────────────────
 # Data / API views
 # ─────────────────────────────
-from django_resaas.saas.data.entity.views.entity import EntityAPIView
-from django_resaas.saas.data.entity.views.site import SiteAPIView
-from django_resaas.saas.data.entity_type.views.entity_type import EntityTypeAPIView
-from django_resaas.saas.data.group.views.group import GroupAPIView
-from django_resaas.saas.data.branch.views.branch import BranchAPIView
-from django_resaas.saas.data.branch_user.views.branch_user import BranchUserAPIView
-from django_resaas.saas.data.branch_user_group.views.branch_user_group import BranchUserGroupAPIView
-from django_resaas.saas.data.document.views.document import DocumentAPIView
-from django_resaas.saas.data.document_type.views.document_type import DocumentTypeAPIView
-from django_resaas.saas.data.branch_opening_hours.views.branch_opening_hours import BranchOpeningHoursAPIView
-from django_resaas.saas.data.mobile_tab.views.mobile_tab import EntityMobileTabAPIView, EntityTypeMobileTabAPIView  # noqa: F401
-from django_resaas.saas.data.form_definition.views.form_definition import FormDefinitionAPIView, FormEngineViewSet
+from django_resaas.organizations.views.entity import EntityAPIView
+from django_resaas.organizations.views.site import SiteAPIView
+from django_resaas.organizations.views.entity_type import EntityTypeAPIView
+from django_resaas.saas.views.group import GroupAPIView
+from django_resaas.organizations.views.branch import BranchAPIView
+from django_resaas.useraccess.views.branch_user import BranchUserAPIView
+from django_resaas.useraccess.views.branch_user_group import BranchUserGroupAPIView
+from django_resaas.documents.views.document import DocumentAPIView
+from django_resaas.documents.views.document_type import DocumentTypeAPIView
+from django_resaas.organizations.views.branch_opening_hours import BranchOpeningHoursAPIView
+from django_resaas.menu.views.mobile_tab import EntityMobileTabAPIView, EntityTypeMobileTabAPIView  # noqa: F401
+from django_resaas.saas.views.form_definition import FormDefinitionAPIView, FormEngineViewSet
 
 
 
-from django_resaas.saas.data.translation.views.translation import TranslationAPIView
-from django_resaas.saas.data.language.views.language import LanguageAPIView
-from django_resaas.saas.data.file.views.file import FileAPIView
-from django_resaas.saas.data.permission.views.permission import PermissionAPIView
-from django_resaas.saas.data.model.views.model import ModelAPIView
-from django_resaas.saas.data.app.views.app import AppAPIView
-from django_resaas.saas.data.user.views.user import UserAPIView
-from django_resaas.saas.data.person.views.person import PersonAPIView
-from django_resaas.saas.data.person_contact.views.person_contact import PersonContactAPIView
-from django_resaas.saas.data.site_contact_message.views.site_contact_message import (
+from django_resaas.saas.views.translation import TranslationAPIView
+from django_resaas.saas.views.language import LanguageAPIView
+from django_resaas.documents.views.file import FileAPIView
+from django_resaas.saas.views.permission import PermissionAPIView
+from django_resaas.organizations.views.model import ModelAPIView
+from django_resaas.organizations.views.app import AppAPIView
+from django_resaas.menu.views.menu import MenuAPIView, MenuItemAPIView
+from django_resaas.saas.views.user import UserAPIView
+from django_resaas.useraccess.views.person import PersonAPIView
+from django_resaas.useraccess.views.person_contact import PersonContactAPIView
+from django_resaas.saas.views.site_contact_message import (
     SiteBranchesAPIView,
     SiteReviewsAPIView,
     SiteContactAPIView,
     SiteContactMessageAPIView,
 )
-from django_resaas.saas.data.theme.views.theme import ThemeAPIView
-from django_resaas.saas.data.layout_setting.views.layout_setting import LayoutSettingAPIView
+from django_resaas.settings.views.theme import ThemeAPIView
+from django_resaas.settings.views.layout_setting import LayoutSettingAPIView
 from django_resaas.saas.management.apicommands.view.scaffold import ScaffoldAPIView
 from django_resaas.saas.management.apicommands.view.ide import IDEWorkspaceAPIView
 from django_resaas.saas.management.apicommands.view.app_schema import AppSchemaAPIView, RelationsAPIView
@@ -106,14 +107,14 @@ from django_resaas.saas.management.apicommands.view.app_schema import AppSchemaA
 import django_resaas.notifications.views  # noqa: F401
 
 
-from django_resaas.saas.data.pdf.views.invoice import invoice_pdf
+from django_resaas.saas.views.invoice import invoice_pdf
 
 from django_resaas.view import home
 from django_resaas.saas.core.utils.autoload_urls import build_saas_urls
 
-from django_resaas.saas.data.context.views.context import ResaasBootAPIView, ResaasContextAPIView
-from django_resaas.saas.data.printing.views.printing import PrintDocumentPDFAPIView, PrintDocumentsAPIView, PrinterAPIView, PrintVerifyAPIView  # noqa: F401
-from django_resaas.saas.data.entitlement.views.entitlement import EntitlementsAPIView
+from django_resaas.saas.views.context import ResaasBootAPIView, ResaasContextAPIView
+from django_resaas.reports.views.printing import PrintDocumentPDFAPIView, PrintDocumentsAPIView, PrinterAPIView, PrintVerifyAPIView  # noqa: F401
+from django_resaas.saas.views.entitlement import EntitlementsAPIView
 
 from django_resaas.saas.core.dashboards.views import (
     DashboardDetailAPIView,
@@ -160,6 +161,8 @@ routerauth.register("permissions", PermissionAPIView, basename="permissions")
 
 routerdjango_resaas.register("models", ModelAPIView, basename="models")
 routerdjango_resaas.register("apps", AppAPIView, basename="apps")
+routerdjango_resaas.register("menus", MenuAPIView, basename="menus")
+routerdjango_resaas.register("menuitems", MenuItemAPIView, basename="menuitems")
 routerdjango_resaas.register("resaasapps", AppSchemaAPIView, basename="resaasapps")
 routerdjango_resaas.register("scaffolds", ScaffoldAPIView, basename="scaffolds")
 routerdjango_resaas.register("ide", IDEWorkspaceAPIView, basename="ide")

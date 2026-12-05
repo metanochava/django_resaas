@@ -9,10 +9,10 @@ from django.contrib.auth import get_user_model
 from django.core.management import call_command
 from rest_framework.test import APIRequestFactory, force_authenticate
 
-from django_resaas.saas.data.bootstrap.views.bootstrap import TenantAPIView
-from django_resaas.saas.models.branch import Branch
-from django_resaas.saas.models.entity import Entity
-from django_resaas.saas.models.entity_type import EntityType
+from django_resaas.saas.views.bootstrap import TenantAPIView
+from django_resaas.organizations.models.branch import Branch
+from django_resaas.organizations.models.entity import Entity
+from django_resaas.organizations.models.entity_type import EntityType
 
 pytestmark = pytest.mark.django_db
 

@@ -7,7 +7,7 @@ from django.contrib.auth import get_user_model
 from django.test import override_settings
 from rest_framework.test import APIClient
 
-from django_resaas.saas.models.entity_user import EntityUser
+from django_resaas.organizations.models.entity_user import EntityUser
 from django_resaas.saas.tests.test_permission_api_security import _actor
 
 pytestmark = pytest.mark.django_db

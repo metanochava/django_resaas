@@ -15,7 +15,7 @@ from django_resaas.saas.core.dashboards.exceptions import DashboardConfigError
 from django_resaas.saas.core.dashboards.filters import DashboardFilterService
 from django_resaas.saas.core.dashboards.validator import DashboardValidator
 from django_resaas.saas.core.tenant.context import ResaasContextService
-from django_resaas.saas.models.branch_user_group import BranchUserGroup
+from django_resaas.organizations.models.branch_user_group import BranchUserGroup
 from django_resaas.saas.models.group import Group
 
 pytestmark = pytest.mark.django_db
@@ -291,7 +291,7 @@ class TestProviderRegistry:
         # resolvido só porque o nome parece um caminho de import
         # válido.
         with pytest.raises(DashboardConfigError):
-            providers.resolve_provider("django_resaas.saas.models.user.User")
+            providers.resolve_provider("django_resaas.useraccess.models.user.User")
 
     def test_register_provider_with_aliases_resolves_both_to_same_class(self):
         # Internacionalização de identificadores (ex.: "saude.

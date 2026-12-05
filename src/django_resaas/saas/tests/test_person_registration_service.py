@@ -6,14 +6,14 @@ from types import SimpleNamespace
 
 import pytest
 
-from django_resaas.saas.core.services.person_registration_service import (
+from django_resaas.useraccess.services.person_registration_service import (
     PersonRegistrationError,
     create_contacts,
     create_documents,
     resolve_person,
 )
-from django_resaas.saas.models.document import DocumentType
-from django_resaas.saas.models.person import Person
+from django_resaas.documents.models.document import DocumentType
+from django_resaas.useraccess.models.person import Person
 
 pytestmark = pytest.mark.django_db
 

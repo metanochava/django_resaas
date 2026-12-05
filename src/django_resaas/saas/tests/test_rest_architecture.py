@@ -306,7 +306,7 @@ class TestForbiddenIsAn403:
 class TestPasswordChangeIsOwnAccount:
 
     def _user(self, name):
-        from django_resaas.saas.models.user import User
+        from django_resaas.useraccess.models.user import User
 
         user = User.objects.create_user(username=name, email=f"{name}@rest.test", password="Own-Password-1")
         User.objects.filter(pk=user.pk).update(is_verified_email=True)
@@ -380,7 +380,7 @@ class TestStateChangingLinksArePost:
         of password/reset/email/, so it needs a trusted frontend origin."""
         settings.FRONTEND_URL = "https://app.rest.test"
         sent = []
-        monkeypatch.setattr("django_resaas.saas.data.user.views.mail.EmailMultiAlternatives.send", lambda self, *a, **k: sent.append(self.to))
+        monkeypatch.setattr("django_resaas.saas.views.mail.EmailMultiAlternatives.send", lambda self, *a, **k: sent.append(self.to))
         client = APIClient()
 
         assert client.get("/api/mail/", {"email": "reset@rest.test"}).status_code == 405
@@ -394,7 +394,7 @@ class TestStateChangingLinksArePost:
     def test_verify_email_verifies_the_real_field_and_only_on_post(self):
         import jwt
         from django.conf import settings
-        from django_resaas.saas.models.user import User
+        from django_resaas.useraccess.models.user import User
 
         user = User.objects.create_user(username="verify", email="verify@rest.test", password="Own-Password-1")
         token = jwt.encode({"user_id": str(user.id)}, settings.SECRET_KEY, algorithm="HS256")

@@ -1,14 +1,14 @@
 """menu_rtl - UserAPIView.toggle_menu_rtl().
 
 menu_rtl vive exclusivamente em
-django_resaas.saas.models.layout_setting.LayoutSetting, resolvido via
+django_resaas.settings.models.layout_setting.LayoutSetting, resolvido via
 User.get_effective_layout()/get_ui_config()/get_ui_sources()
 (User > Entity > EntityType). Não existe UserThemeOverride nem outro
 campo paralelo (rtl_menu, menu_direction, is_rtl, ...).
 """
 import pytest
 
-from django_resaas.saas.models.layout_setting import LayoutSetting
+from django_resaas.settings.models.layout_setting import LayoutSetting
 
 pytestmark = pytest.mark.django_db
 

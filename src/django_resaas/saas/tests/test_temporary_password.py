@@ -18,16 +18,16 @@ from rest_framework.test import APIClient
 
 from django_resaas.saas.core.services import temporary_password_service as service
 from django_resaas.saas.core.utils.secret_box import SecretBoxError, decrypt_text, encrypt_text
-from django_resaas.saas.data.user.serializers.user import UserSerializer
-from django_resaas.saas.models.audit_log import AuditLog
-from django_resaas.saas.models.entity_user import EntityUser
-from django_resaas.saas.models.person import Person
-from django_resaas.saas.models.user import User
-from django_resaas.saas.models.user_temporary_password import UserTemporaryPassword
+from django_resaas.saas.serializers.user import UserSerializer
+from django_resaas.organizations.models.audit_log import AuditLog
+from django_resaas.organizations.models.entity_user import EntityUser
+from django_resaas.useraccess.models.person import Person
+from django_resaas.useraccess.models.user import User
+from django_resaas.useraccess.models.user_temporary_password import UserTemporaryPassword
 
 pytestmark = pytest.mark.django_db
 
-PERMISSION_CHECK = "django_resaas.saas.data.user.views.user.isPermited"
+PERMISSION_CHECK = "django_resaas.saas.views.user.isPermited"
 
 
 def _member(tenant, username="staff", email=None):
@@ -123,7 +123,7 @@ class TestStoredEncrypted:
         _client(tenant).post(_url(user, "viewTemporaryPassword"))  # writes an audit row too
 
         with connection.cursor() as cursor:
-            for table in ("django_resaas_usertemporarypassword", "django_resaas_user", "django_resaas_auditlog"):
+            for table in ("useraccess_usertemporarypassword", "useraccess_user", "useraccess_auditlog"):
                 cursor.execute(f"SELECT * FROM {table}")
                 dump = " ".join(str(value) for row in cursor.fetchall() for value in row)
                 assert password not in dump, table
@@ -494,7 +494,7 @@ def test_the_sensitive_permissions_exist_and_root_holds_them(bootstrap_tenant):
 
 
 def test_the_actions_are_protected_resaas_actions_declaring_their_permission():
-    from django_resaas.saas.data.user.views.user import UserAPIView
+    from django_resaas.saas.views.user import UserAPIView
 
     declared = {
         name: getattr(UserAPIView, name)._resaas_action["permission"]

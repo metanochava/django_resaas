@@ -2,7 +2,7 @@
 documents (free text - a parent need not be a Person in the system)."""
 import pytest
 
-from django_resaas.saas.models.person import Person
+from django_resaas.useraccess.models.person import Person
 
 pytestmark = pytest.mark.django_db
 
@@ -41,7 +41,7 @@ def test_they_are_optional_and_can_be_corrected(bootstrap_tenant):
 def test_the_schema_describes_them(bootstrap_tenant):
     tenant = bootstrap_tenant("person-filiation-schema")
 
-    schema = tenant["client"].get("/api/django_resaas/resaasapps/django_resaas/person/schema/")
+    schema = tenant["client"].get("/api/django_resaas/resaasapps/useraccess/person/schema/")
 
     assert schema.status_code == 200, schema.data
     names = {field["name"] for field in schema.data["fields"]}

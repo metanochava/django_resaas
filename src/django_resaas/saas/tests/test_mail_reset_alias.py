@@ -8,7 +8,7 @@ and failed with a 500 for every real account while unknown addresses got a
 import pytest
 from rest_framework.test import APIClient
 
-from django_resaas.saas.models.user import User
+from django_resaas.useraccess.models.user import User
 
 pytestmark = pytest.mark.django_db
 

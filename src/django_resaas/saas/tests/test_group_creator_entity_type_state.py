@@ -12,8 +12,8 @@ reported live."""
 import pytest
 
 from django_resaas.saas.core.utils.group_creator import group_creator
-from django_resaas.saas.models.entity import Entity
-from django_resaas.saas.models.entity_type import EntityType
+from django_resaas.organizations.models.entity import Entity
+from django_resaas.organizations.models.entity_type import EntityType
 
 pytestmark = pytest.mark.django_db
 
