@@ -29,11 +29,11 @@ MODULE_LAYERS = {
     "crm": OPERATIONAL,
     "accounting": OPERATIONAL,
     # sector-specific modules
-    "saude": VERTICAL,
-    "farmacia": VERTICAL,
-    "academica": VERTICAL,
-    "pedagogica": VERTICAL,
-    "laboratorio": VERTICAL,
+    "health": VERTICAL,
+    "pharmacy": VERTICAL,
+    "academic": VERTICAL,
+    "pedagogy": VERTICAL,
+    "laboratory": VERTICAL,
     "hospitality": VERTICAL,
 }
 

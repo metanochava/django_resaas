@@ -27,6 +27,30 @@ logger = logging.getLogger(__name__)
 
 ADMIN_GROUP = "Admin"
 
+# the App catalogue name of a module renamed in code (the App row keeps its
+# EntityApp links; a grant looks the module up by its AppConfig name). Same
+# idea as profiles.CORE_RENAMES: renamed in place, never duplicated.
+APP_RENAMES = {
+    "saude": "health",
+    "academica": "academic",
+    "farmacia": "pharmacy",
+    "laboratorio": "laboratory",
+    "pedagogica": "pedagogy",
+}
+
+
+def rename_app_catalogue():
+    """Rename the App catalogue rows of renamed modules (idempotent). A row
+    whose new name already exists is left alone (never merged here)."""
+    from django_resaas.saas.models.app import App
+
+    for old, new in APP_RENAMES.items():
+        if App.objects.filter(name=new).exists():
+            continue
+        renamed = App.objects.filter(name=old).update(name=new)
+        if renamed:
+            logger.info("App catalogue: %s renamed to %s", old, new)
+
 
 def _label_of(app_name):
     """The Django app label of an App catalogue name (AppConfig.name, e.g.
@@ -77,6 +101,7 @@ def on_post_migrate(sender, app_config=None, **kwargs):
     from django_resaas.saas.models.app import App
 
     try:
+        rename_app_catalogue()
         active = App.objects.filter(name=app_config.name, entityapp__state="Active").exists()
     except Exception:  # the tables may not exist yet on the very first migrate
         return
