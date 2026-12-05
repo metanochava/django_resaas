@@ -70,6 +70,12 @@ class MeSerializer(BaseSerializer):
         # the user's OWN language (often null) back in "language": keep the
         # effective one there (own_language holds the user's choice)
         data["language"] = self.get_language(instance)
+        # theme / layout_settings / typography / animation_settings are
+        # plain-id references on User (saas.core.base.plain_refs): the
+        # attribute is a model instance, not serialisable. Answer the own
+        # override id (null = inherits), as the former FK did.
+        for name in ("theme", "layout_settings", "typography", "animation_settings"):
+            data[name] = getattr(instance, f"{name}_id")
         return data
 
     class Meta:
