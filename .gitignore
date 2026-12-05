@@ -22,8 +22,10 @@ venv/
 .env
 *.env
 
-# Migrations ARE versioned: the framework ships its own (see
-# docs/deployment/upgrading.md). *.pyc are covered above.
+# Migrations are NOT versioned: every project (dev, pro, ...) generates its own
+# with makemigrations. *.pyc are covered above.
+**/migrations/*.py
+!**/migrations/__init__.py
 
 # The development/example project is part of the repository: a global
 # "dev" ignore on a developer's machine must not hide new files in it.
