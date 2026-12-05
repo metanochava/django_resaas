@@ -548,9 +548,12 @@ class UserAPIView(ResaasResponseMixin, viewsets.ModelViewSet):
         effective = user.get_effective_layout(entity)
         current_value = getattr(effective, field_name, False) if effective else False
 
-        if user.layout_settings:
-            setattr(user.layout_settings, field_name, not current_value)
-            user.layout_settings.save(update_fields=[field_name])
+        # layout_settings is a plain-id reference: each access returns a new
+        # instance, so change and save the same one
+        own_layout = user.layout_settings
+        if own_layout:
+            setattr(own_layout, field_name, not current_value)
+            own_layout.save(update_fields=[field_name])
 
         else:
             copyable_fields = [
