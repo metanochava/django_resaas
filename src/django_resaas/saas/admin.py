@@ -8,6 +8,7 @@ from django.contrib.auth import get_user_model
 # que o seu admin.site.register(Group, GroupAdmin) já correu antes do
 # unregister() abaixo.
 import django.contrib.auth.admin  # noqa: F401
+from django.utils.translation import gettext_lazy as _
 
 from django.contrib.auth.models import Group as DjangoAuthGroup
 from django.contrib.auth.models import Permission
@@ -87,8 +88,9 @@ from django_resaas.useraccess.models.user_temporary_password import (
 # =========================
 User = get_user_model()
 
-admin.site.site_title = 'Django Rest SaaS'
-admin.site.index_title = 'Django Rest SaaS'
+admin.site.site_header = _("ReSaaS | Administration")
+admin.site.site_title = _("ReSaaS Administration")
+admin.site.index_title = _("Platform Management")
 
 
 # =========================
