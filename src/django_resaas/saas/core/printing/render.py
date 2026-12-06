@@ -11,12 +11,15 @@ PX_TO_MM = 25.4 / 96
 MEASURE_HEIGHT_MM = 3000
 
 
-def oriented(document, paper_code):
+def oriented(document, paper_code, landscape=None):
     """The paper the document prints on: a sheet turned sideways when the
-    document says "landscape": True (a roll has no orientation). `short_side`
-    is what the base template sizes its text by."""
+    user asks for landscape (`landscape`), else when the document says
+    "landscape": True (a roll has no orientation). `short_side` is what the
+    base template sizes its text by."""
     paper = dict(PAPER_FORMATS[paper_code])
-    if document.get("landscape") and not paper["thermal"] and paper["height"]:
+    if landscape is None:
+        landscape = bool(document.get("landscape"))
+    if landscape and not paper["thermal"] and paper["height"]:
         paper["width"], paper["height"] = paper["height"], paper["width"]
         paper["landscape"] = True
     paper["short_side"] = min(paper["width"], paper["height"] or paper["width"])
@@ -46,10 +49,10 @@ def branding(request):
     return {"entity": entity, "branch": branch, "logo_b64": logo_b64}
 
 
-def _context(request, document, obj, paper_code):
+def _context(request, document, obj, paper_code, landscape=None):
     from django.utils import timezone
 
-    paper = oriented(document, paper_code)
+    paper = oriented(document, paper_code, landscape)
     context = branding(request)
     context.update(dict(document["context"](request, obj, paper) or {}))
     context.update({"paper": paper, "paper_code": paper_code, "document": document,
@@ -100,9 +103,9 @@ def content_height_mm(template, context):
     return root.margin_height() * PX_TO_MM
 
 
-def render_pdf(request, document, obj, paper_code, download=False):
-    paper = oriented(document, paper_code)
-    context = _context(request, document, obj, paper_code)
+def render_pdf(request, document, obj, paper_code, download=False, landscape=None):
+    paper = oriented(document, paper_code, landscape)
+    context = _context(request, document, obj, paper_code, landscape)
     context["request"] = request
     height = None
     if paper["thermal"]:

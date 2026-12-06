@@ -1878,6 +1878,9 @@ key_value = {
     "Paper": "Papel",
     "Print with this printer and paper": "Imprimir com esta impressora e papel",
     "Remember on this device": "Lembrar neste dispositivo",
+    "Orientation": "Orientação",
+    "Portrait": "Vertical",
+    "Landscape": "Horizontal",
     "The documents this printer prints by default in this branch": "Os documentos que esta impressora imprime por omissão nesta filial",
     "An error occurred. Please try again.": "Ocorreu um erro. Tente novamente.",
     # Forms page (Form Engine)
@@ -1938,4 +1941,12 @@ key_value = {
     "Add inside this group": "Adicionar dentro deste grupo",
     "Choose the colours and layout of your own workspace.": "Escolha as cores e o layout do seu espaço de trabalho.",
     "Open theme settings": "Abrir definições de tema",
+
+    # =========================================================
+    # ADMIN (site header / titles, saas/admin.py)
+    # =========================================================
+
+    "ReSaaS | Administration": "ReSaaS | Administração",
+    "ReSaaS Administration": "Administração ReSaaS",
+    "Platform Management": "Gestão da plataforma",
 }

@@ -93,7 +93,13 @@ class PrintDocumentPDFAPIView(ResaasResponseMixin, APIView):
         if obj is None:
             raise ResaasAPIException("Document not found.", code="object_not_found", status_code=404)
 
-        return render_pdf(request, document, obj, paper, download=request.query_params.get("download") == "1")
+        # the user's choice on the print dialog: "portrait" / "landscape"; none = the document's default
+        orientation = request.query_params.get("orientation")
+        if orientation not in (None, "", "portrait", "landscape"):
+            raise ResaasAPIException("Unknown orientation.", code="orientation_invalid", status_code=400)
+        landscape = None if orientation in (None, "") else orientation == "landscape"
+        return render_pdf(request, document, obj, paper, download=request.query_params.get("download") == "1",
+                          landscape=landscape)
 
 
 # a record's estado / status that means the printed document no longer counts
