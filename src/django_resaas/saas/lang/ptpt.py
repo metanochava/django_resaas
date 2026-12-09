@@ -1949,4 +1949,37 @@ key_value = {
     "ReSaaS | Administration": "ReSaaS | Administração",
     "ReSaaS Administration": "Administração ReSaaS",
     "Platform Management": "Gestão da plataforma",
+
+    # welcome page at the backend root (django_resaas/view.py)
+    "Platform status": "Estado da plataforma",
+    "Running": "Em funcionamento",
+    "Multi-tenant business platform": "Plataforma de gestão multi-tenant",
+    "Build and run your business systems on one secure, modular platform.": "Construa e opere os seus sistemas de gestão numa plataforma segura e modular.",
+    "Administration": "Administração",
+    "API": "API",
+    "Entities and branches, isolated by design": "Entidades e filiais, isoladas por desenho",
+    "Each organisation (Entity) and its branches are isolated. Nobody sees data outside their scope.": "Cada organização (Entidade) e as suas filiais estão isoladas. Ninguém vê dados fora do seu âmbito.",
+    "Permissions, not roles": "Permissões, não cargos",
+    "Access comes from the capabilities each user is granted, enforced on the server.": "O acesso vem das capacidades atribuídas a cada utilizador, aplicadas no servidor.",
+    "Modules that plug in": "Módulos que se integram",
+    "Activate only the modules each organisation needs, with their own dashboards and reports.": "Ative apenas os módulos de que cada organização precisa, com os seus próprios painéis e relatórios.",
+    "RESAAS platform. All rights reserved.": "Plataforma RESAAS. Todos os direitos reservados.",
+
+    # strong password rule (saas/core/validators/password.py)
+    "At least 8 characters": "Pelo menos 8 caracteres",
+    "One upper case letter": "Uma letra maiúscula",
+    "One lower case letter": "Uma letra minúscula",
+    "One digit": "Um número",
+    "One symbol": "Um símbolo",
+    "Not a common word": "Não pode ser uma palavra comum",
+    "Not a single repeated character": "Não pode ser um só caractere repetido",
+    "The password is not strong enough. It needs: ": "A palavra-passe não é forte o suficiente. Precisa de: ",
+    "At least 8 characters, with upper and lower case letters, a digit and a symbol.": "Pelo menos 8 caracteres, com letras maiúsculas e minúsculas, um número e um símbolo.",
+    "Enter a password": "Introduza uma palavra-passe",
+    "The password is not strong enough": "A palavra-passe não é forte o suficiente",
+    # image viewer (quasar_resaas components/engine/ImageZoomViewer.vue)
+    "Zoom out": "Reduzir zoom",
+    "Zoom in": "Aumentar zoom",
+    "Fit to the window": "Ajustar à janela",
+    "Actual size (100%)": "Tamanho real (100%)",
 }

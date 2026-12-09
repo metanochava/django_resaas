@@ -1,9 +1,11 @@
 from django.contrib import auth
+from django.core.exceptions import ValidationError
 
 from rest_framework import generics, permissions, status
 from rest_framework.response import Response
 
 from django_resaas.saas.core.utils.translate import Translate
+from django_resaas.saas.core.validators.password import StrongPasswordValidator
 from django_resaas.useraccess.models.user import User
 from django_resaas.saas.serializers.login import LoginSerializer
 from django_resaas.saas.core.base.response_mixin import ResaasResponseMixin
@@ -51,14 +53,11 @@ class ChangePasswordEmailAPIView(ResaasResponseMixin, generics.GenericAPIView):
                 status=status.HTTP_400_BAD_REQUEST
             )
 
-        if len(request.data.get('passwordNova', '')) < 8:
+        try:
+            StrongPasswordValidator().validate(request.data.get('passwordNova', ''), user=user)
+        except ValidationError as error:
             return Response(
-                {
-                    'alert_error': Translate.tdc(
-                        request,
-                        'The password must be at least 8 characters long'
-                    )
-                },
+                {'alert_error': error.messages[0]},
                 status=status.HTTP_400_BAD_REQUEST
             )
 
