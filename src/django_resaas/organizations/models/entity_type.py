@@ -119,6 +119,7 @@ class EntityType(TimeModel):
     # =========================================================
 
     class RESAAS:
+        endpoint = "django_resaas/entitytypes"
         label_field = "name"
 
         fields = {

@@ -23,6 +23,7 @@ class Printer(BaseModel):
         verbose_name_plural = "Printers"
 
     class RESAAS:
+        endpoint = "django_resaas/printers"
         label_field = "name"
         search_fields = ["name"]
         crud = True

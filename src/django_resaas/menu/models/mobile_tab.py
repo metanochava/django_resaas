@@ -34,6 +34,7 @@ class EntityTypeMobileTab(_MobileTab):
         constraints = [models.UniqueConstraint(fields=["entity_type", "route"], name="saas_et_mobile_tab_route")]
 
     class RESAAS:
+        endpoint = "django_resaas/entitytypemobiletabs"
         label_field = "label"
         search_fields = ["label", "route", "app"]
         crud = True
@@ -51,6 +52,7 @@ class EntityMobileTab(_MobileTab):
         constraints = [models.UniqueConstraint(fields=["entity", "route"], name="saas_entity_mobile_tab_route")]
 
     class RESAAS:
+        endpoint = "django_resaas/entitymobiletabs"
         label_field = "label"
         search_fields = ["label", "route", "app"]
         crud = True

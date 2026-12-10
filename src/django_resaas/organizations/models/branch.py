@@ -45,6 +45,7 @@ class Branch(AddressMixin, TimeModel):
         permissions = ()
 
     class RESAAS:
+        endpoint = "django_resaas/branchs"
         label_field = "name"
         crud = True
         routes={

@@ -4,6 +4,9 @@ from django_resaas.saas.core.base.models import TimeModel
 
 
 class File(TimeModel):
+    class RESAAS:
+        endpoint = "django_resaas/files"
+
 
     # Entity required (every file belongs to exactly one tenant),
     # Branch optional (entity-wide uploads, e.g. an Entity's own Logo,
