@@ -17,7 +17,7 @@ from django_resaas.organizations.models.entity_app import EntityApp
 
 
 # the framework's own apps, always activated for a new EntityType
-FRAMEWORK_MODULES = ("django_resaas", "notifications")
+FRAMEWORK_MODULES = ("django_resaas", "notifications", "organizations", "useraccess", "documents", "reports", "menu")
 
 
 def default_modules():
