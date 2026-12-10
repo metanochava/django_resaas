@@ -5,8 +5,8 @@ from rest_framework.test import APIClient
 
 from django_resaas.saas.core import printing
 from django_resaas.saas.core.printing.render import content_height_mm, page_css
-from django_resaas.saas.models.branch import Branch
-from django_resaas.saas.models.printer import Printer
+from django_resaas.organizations.models.branch import Branch
+from django_resaas.reports.models.printer import Printer
 
 pytestmark = pytest.mark.django_db
 
@@ -269,7 +269,7 @@ def test_an_issued_pdf_verifies_and_says_when_its_record_is_gone(bootstrap_tenan
     from rest_framework.test import APIClient
 
     from django_resaas.saas.core.printing.verify import make_issue_token
-    from django_resaas.saas.models.branch import Branch
+    from django_resaas.organizations.models.branch import Branch
 
     tenant = bootstrap_tenant("pdf-verify-issue")
     extra = Branch.objects.create(entity=tenant["entity"], name="Gone soon")

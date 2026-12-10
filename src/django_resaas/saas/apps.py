@@ -37,7 +37,7 @@ def create_core_profiles(sender, **kwargs):
     if kwargs.get("app_config").label != "django_resaas":
         return
 
-    from django_resaas.saas.models.entity_type import EntityType
+    from django_resaas.organizations.models.entity_type import EntityType
 
     if not EntityType.objects.exists():
         return
@@ -87,6 +87,17 @@ class DjangoResaasConfig(AppConfig):
         - carrega signals de permissions
         - carrega signals de actions
         """
+
+        # ==================================================
+        # VIEWS (every module of saas.views registers its routes)
+        # ==================================================
+
+        import importlib
+        import pkgutil
+
+        views = importlib.import_module("django_resaas.saas.views")
+        for _, module_name, _ in pkgutil.iter_modules(views.__path__):
+            importlib.import_module(f"django_resaas.saas.views.{module_name}")
 
         # ==================================================
         # ADMIN

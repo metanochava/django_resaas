@@ -32,7 +32,7 @@ from django_resaas.notifications.tenant_credentials import get_provider_for_enti
 from django_resaas.saas.core.services.otp_service import send_registration_otp
 from django_resaas.saas.core.utils.templates import render_email_template
 from django_resaas.saas.core.utils.translate import Translate
-from django_resaas.saas.models.user import User
+from django_resaas.useraccess.models.user import User
 
 PURPOSE = "password_reset"
 CHANNELS = ("email", "mobile")

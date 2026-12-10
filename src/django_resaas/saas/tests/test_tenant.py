@@ -135,8 +135,8 @@ def test_branch_isolation_is_enforced(bootstrap_tenant, create_product):
     actually does) and issues a second signed context for it.
     """
     from django_resaas.saas.core.tenant.context import ResaasContextService
-    from django_resaas.saas.models.branch import Branch
-    from django_resaas.saas.models.branch_user_group import BranchUserGroup
+    from django_resaas.organizations.models.branch import Branch
+    from django_resaas.organizations.models.branch_user_group import BranchUserGroup
     from rest_framework.test import APIClient
 
     tenant = bootstrap_tenant("branch-isolation-tenant", modules=("demo",))

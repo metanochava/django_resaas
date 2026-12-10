@@ -7,10 +7,10 @@ from unittest import mock
 
 import pytest
 
-from django_resaas.saas.core.services import mobile_tab_service
-from django_resaas.saas.models.branch_user_group import BranchUserGroup
-from django_resaas.saas.models.entity_type import EntityType
-from django_resaas.saas.models.mobile_tab import EntityMobileTab, EntityTypeMobileTab
+from django_resaas.menu.services import mobile_tab_service
+from django_resaas.organizations.models.branch_user_group import BranchUserGroup
+from django_resaas.organizations.models.entity_type import EntityType
+from django_resaas.menu.models.mobile_tab import EntityMobileTab, EntityTypeMobileTab
 
 pytestmark = pytest.mark.django_db
 

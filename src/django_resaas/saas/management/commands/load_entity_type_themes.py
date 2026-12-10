@@ -25,9 +25,9 @@ from django.forms.models import model_to_dict
 from django.core.management.base import BaseCommand, CommandError
 from django.db import transaction
 
-from django_resaas.saas.models.entity_type import EntityType
-from django_resaas.saas.models.theme import Theme
-from django_resaas.saas.models.theme_surface import ThemeSurface
+from django_resaas.organizations.models.entity_type import EntityType
+from django_resaas.settings.models.theme import Theme
+from django_resaas.settings.models.theme_surface import ThemeSurface
 
 
 class Command(BaseCommand):

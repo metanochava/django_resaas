@@ -30,8 +30,8 @@ def test_opting_a_action_into_cross_branch_exposes_other_branches(
     bootstrap_tenant, create_product, monkeypatch
 ):
     from django_resaas.saas.core.tenant.context import ResaasContextService
-    from django_resaas.saas.models.branch import Branch
-    from django_resaas.saas.models.branch_user_group import BranchUserGroup
+    from django_resaas.organizations.models.branch import Branch
+    from django_resaas.organizations.models.branch_user_group import BranchUserGroup
     from rest_framework.test import APIClient
 
     monkeypatch.setattr(ProductAPIView, "cross_branch_actions", ["list"])

@@ -8,8 +8,8 @@ import pytest
 
 from django.contrib.contenttypes.models import ContentType
 
-from django_resaas.saas.models.document import Document, DocumentType
-from django_resaas.saas.models.person import Person
+from django_resaas.documents.models.document import Document, DocumentType
+from django_resaas.useraccess.models.person import Person
 
 pytestmark = pytest.mark.django_db
 
@@ -77,7 +77,7 @@ def test_document_path_uses_content_type_and_object_id_not_entity_type_and_name(
     instance.name - neither exists on Document, so any file upload would
     AttributeError. Confirms the fixed path builder only touches real
     fields."""
-    from django_resaas.saas.models.document import document_path
+    from django_resaas.documents.models.document import document_path
 
     doc_type = DocumentType.objects.create(name="ID Card", detalhes="National ID")
     person = Person.objects.create(name="Nelson", surname="Utui")

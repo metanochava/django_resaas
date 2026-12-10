@@ -10,7 +10,7 @@ from django.utils import timezone
 from rest_framework.test import APIRequestFactory
 
 from django_resaas.saas.core.utils import PDF
-from django_resaas.saas.models.person import Person
+from django_resaas.useraccess.models.person import Person
 
 pytestmark = pytest.mark.django_db
 

@@ -3,7 +3,7 @@ structured details (AuditLog.details)."""
 import pytest
 
 from django_resaas.saas.core.services import audit_service
-from django_resaas.saas.models.audit_log import AuditLog
+from django_resaas.organizations.models.audit_log import AuditLog
 
 pytestmark = pytest.mark.django_db
 

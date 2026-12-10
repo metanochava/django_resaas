@@ -133,14 +133,14 @@ class TimeModel(SoftBaseModel):
 
 class BaseModel(TimeModel):
     entity = models.ForeignKey(
-        "django_resaas.Entity",
+        "organizations.Entity",
         on_delete=models.CASCADE,
         related_name="%(class)s_entity",
         editable=False,
     )
 
     branch = models.ForeignKey(
-        "django_resaas.Branch",
+        "organizations.Branch",
         on_delete=models.CASCADE,
         related_name="%(class)s_branch",
         editable=False,

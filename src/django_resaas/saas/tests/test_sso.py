@@ -13,10 +13,10 @@ from django.utils import timezone
 from rest_framework.test import APIClient
 
 from django_resaas.saas.core.services import sso_service
-from django_resaas.saas.models.audit_log import AuditLog
-from django_resaas.saas.models.sso_authorization_code import SsoAuthorizationCode
-from django_resaas.saas.models.user import User
-from django_resaas.saas.models.user_login import UserLogin
+from django_resaas.organizations.models.audit_log import AuditLog
+from django_resaas.useraccess.models.sso_authorization_code import SsoAuthorizationCode
+from django_resaas.useraccess.models.user import User
+from django_resaas.useraccess.models.user_login import UserLogin
 
 pytestmark = [
     pytest.mark.django_db,

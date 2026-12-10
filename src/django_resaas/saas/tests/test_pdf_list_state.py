@@ -4,7 +4,7 @@ import pytest
 from rest_framework.test import APIRequestFactory
 
 from django_resaas.saas.core.utils.status_tone import status_tone
-from django_resaas.saas.models.person import Person
+from django_resaas.useraccess.models.person import Person
 
 pytestmark = pytest.mark.django_db
 
@@ -25,7 +25,7 @@ def test_status_tone(value, label, tone):
 
 
 def test_the_state_column_of_a_pdf_list_is_coloured(bootstrap_tenant):
-    from django_resaas.saas.data.person.views.person import PersonAPIView
+    from django_resaas.useraccess.views.person import PersonAPIView
 
     tenant = bootstrap_tenant("pdf-list-state")
     Person.objects.create(name="Ana", surname="Active", gender="F", state="Active")

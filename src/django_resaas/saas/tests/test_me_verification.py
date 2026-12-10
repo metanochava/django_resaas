@@ -2,7 +2,7 @@
 Account Center can show "verified" as a fact instead of guessing it."""
 import pytest
 
-from django_resaas.saas.models.user import User
+from django_resaas.useraccess.models.user import User
 
 pytestmark = pytest.mark.django_db
 

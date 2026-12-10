@@ -1,14 +1,14 @@
 """AppAPIView.entityTypes/addEntityType/removeEntityType - mesma
 relação/idioma já usado do lado inverso por EntityTypeAPIView.apps/
-addApp/removeApp (django_resaas.saas.data.entity_type.views.entity_type),
+addApp/removeApp (django_resaas.organizations.views.entity_type),
 só invertido: em vez de "quais Apps tem este EntityType", "quais
 EntityTypes têm esta App" - mesmo modelo EntityTypeApp, sem nenhuma
 tabela/relação nova."""
 import pytest
 
 from django_resaas.saas.models.app import App
-from django_resaas.saas.models.entity_type import EntityType
-from django_resaas.saas.models.entity_type_app import EntityTypeApp
+from django_resaas.organizations.models.entity_type import EntityType
+from django_resaas.organizations.models.entity_type_app import EntityTypeApp
 
 pytestmark = pytest.mark.django_db
 
@@ -151,7 +151,7 @@ class TestAppEntities:
         assert response.data["active"] == []
 
     def test_links_and_unlinks_an_entity(self, bootstrap_tenant):
-        from django_resaas.saas.models.entity_app import EntityApp
+        from django_resaas.organizations.models.entity_app import EntityApp
 
         tenant = bootstrap_tenant("app-entities-link")
         client = tenant["client"]

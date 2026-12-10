@@ -8,7 +8,7 @@ GenericRelation used to leak into Branch's auto-generated form fields.
 import pytest
 
 from django_resaas.saas.management.apicommands.view.app_schema import _schema_fields
-from django_resaas.saas.models.branch import Branch
+from django_resaas.organizations.models.branch import Branch
 
 pytestmark = pytest.mark.django_db
 

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "django_resaas"
-version = "0.0.692"
+version = "0.0.693"
 description = "Django SAAS Framework"
 readme = "README.md"
 license = { file = "LICENSE" }
@@ -30,7 +30,9 @@ dependencies = [
   "PyJWT",
   "cryptography",
   "Pillow",
-  "pyotp",
+  # pyotp 2.12.0+ rejects TOTP intervals above 120 s; otp_service.py uses a
+  # 300 s window (OTP_INTERVAL_SECONDS), so stay on the last compatible line
+  "pyotp>=2.9.0,<2.12",
   "qrcode[pil]>=7.4.2",
   "python-barcode==0.15.1",
   "weasyprint",

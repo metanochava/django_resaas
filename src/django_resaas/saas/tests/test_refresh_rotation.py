@@ -16,8 +16,8 @@ from rest_framework_simplejwt.token_blacklist.models import BlacklistedToken
 from rest_framework_simplejwt.tokens import RefreshToken
 
 from django_resaas.saas.core.services import session_service
-from django_resaas.saas.models.user import User
-from django_resaas.saas.models.user_login import UserLogin
+from django_resaas.useraccess.models.user import User
+from django_resaas.useraccess.models.user_login import UserLogin
 
 pytestmark = pytest.mark.django_db
 REFRESH = "/api/refresh_token/"

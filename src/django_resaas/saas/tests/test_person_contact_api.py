@@ -4,7 +4,7 @@ exactly (same BaseSerializer/BaseAPIView pattern), registered on
 routerdjango_resaas in urls.py the same way persons/ is."""
 import pytest
 
-from django_resaas.saas.models.person import Person
+from django_resaas.useraccess.models.person import Person
 
 pytestmark = pytest.mark.django_db
 

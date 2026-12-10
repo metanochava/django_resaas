@@ -18,8 +18,8 @@ from django.db.migrations.executor import MigrationExecutor
 from django_resaas.saas.core.base.registry import VIEW_REGISTRY
 from django_resaas.saas.core.doctor.base import Check, CheckResult, register_check
 from django_resaas.saas.core.services.action_sync_service import ActionSyncService
-from django_resaas.saas.models.entity_type import EntityType
-from django_resaas.saas.models.entity_type_app import EntityTypeApp
+from django_resaas.organizations.models.entity_type import EntityType
+from django_resaas.organizations.models.entity_type_app import EntityTypeApp
 
 
 @register_check

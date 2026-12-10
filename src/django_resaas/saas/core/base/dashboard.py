@@ -4,7 +4,7 @@ from rest_framework.exceptions import PermissionDenied
 
 from django_resaas.saas.core.base.permissions import isPermited
 from django_resaas.saas.core.utils.api_response import fail
-from django_resaas.saas.models.entity_app import EntityApp
+from django_resaas.organizations.models.entity_app import EntityApp
 
 
 def is_module_active(entity_id, module_name):

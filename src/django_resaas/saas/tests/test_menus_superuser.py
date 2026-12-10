@@ -10,7 +10,7 @@ superuser.
 import pytest
 
 from django_resaas.saas.core.tenant.context import ResaasContextService
-from django_resaas.saas.models.branch_user_group import BranchUserGroup
+from django_resaas.organizations.models.branch_user_group import BranchUserGroup
 from django_resaas.saas.models.group import Group
 
 pytestmark = pytest.mark.django_db

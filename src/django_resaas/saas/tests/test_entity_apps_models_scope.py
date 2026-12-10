@@ -27,11 +27,11 @@ from rest_framework.test import APIClient
 
 from django_resaas.saas.core.tenant.context import ResaasContextService
 from django_resaas.saas.models.app import App
-from django_resaas.saas.models.branch_user_group import BranchUserGroup
-from django_resaas.saas.models.entity_app import EntityApp
-from django_resaas.saas.models.entity_model import EntityModel
-from django_resaas.saas.models.entity_type_app import EntityTypeApp
-from django_resaas.saas.models.entity_type_model import EntityTypeModel
+from django_resaas.organizations.models.branch_user_group import BranchUserGroup
+from django_resaas.organizations.models.entity_app import EntityApp
+from django_resaas.organizations.models.entity_model import EntityModel
+from django_resaas.organizations.models.entity_type_app import EntityTypeApp
+from django_resaas.organizations.models.entity_type_model import EntityTypeModel
 from django_resaas.saas.models.group import Group
 
 pytestmark = pytest.mark.django_db
@@ -53,7 +53,7 @@ def _grant_entity_action_permissions(root_group):
     _grant_outbox_action_permissions:
 
     1. The one-time post_migrate sync that built the test DB ran
-       before django_resaas.saas.data.entity.views.entity was ever
+       before django_resaas.organizations.views.entity was ever
        imported, so VIEW_REGISTRY didn't have EntityAPIView yet and
        these Permission rows were never created - re-import + re-sync
        here.
@@ -61,7 +61,7 @@ def _grant_entity_action_permissions(root_group):
        auto-grants custom-action permissions to any group - granting
        is a deliberate, separate admin step in this framework."""
 
-    import django_resaas.saas.data.entity.views.entity  # noqa: F401 - populate VIEW_REGISTRY
+    import django_resaas.organizations.views.entity  # noqa: F401 - populate VIEW_REGISTRY
     from django.contrib.auth.models import Permission
     from django_resaas.saas.core.base.registry import VIEW_REGISTRY
     from django_resaas.saas.core.services.action_sync_service import ActionSyncService

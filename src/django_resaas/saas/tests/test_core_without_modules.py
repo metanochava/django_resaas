@@ -8,7 +8,7 @@ from django.test import override_settings
 
 from django_resaas.saas.core.services.bootstrap_service import default_modules
 from django_resaas.saas.core.signals.permissions import MODULE_PERMISSIONS, ensure_module_permissions
-from django_resaas.saas.models.entity_type_app import EntityTypeApp
+from django_resaas.organizations.models.entity_type_app import EntityTypeApp
 
 pytestmark = pytest.mark.django_db
 

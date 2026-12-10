@@ -11,7 +11,7 @@ only because their name == label.
 """
 import pytest
 
-from django_resaas.saas.models.entity_app import EntityApp
+from django_resaas.organizations.models.entity_app import EntityApp
 
 pytestmark = pytest.mark.django_db
 

@@ -8,8 +8,8 @@ from rest_framework.exceptions import PermissionDenied
 from django_resaas.saas.core.utils.api_response import ok, fail, warn
 
 from django_resaas.saas.core.utils.translate import Translate
-from django_resaas.saas.models.branch_user_group import BranchUserGroup
-from django_resaas.saas.models.entity_app import EntityApp
+from django_resaas.organizations.models.branch_user_group import BranchUserGroup
+from django_resaas.organizations.models.entity_app import EntityApp
 
 
 class HasAppPermission(BasePermission):

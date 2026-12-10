@@ -9,10 +9,10 @@ from django.test import override_settings
 from rest_framework.test import APIClient
 
 from django_resaas.saas.core.services.otp_service import OTP_MAX_FAILED_ATTEMPTS, _totp_for
-from django_resaas.saas.data.user.serializers.login import authenticate
-from django_resaas.saas.models.branch_user_group import BranchUserGroup
-from django_resaas.saas.models.entity_user import EntityUser
-from django_resaas.saas.models.user import User
+from django_resaas.saas.serializers.login import authenticate
+from django_resaas.organizations.models.branch_user_group import BranchUserGroup
+from django_resaas.organizations.models.entity_user import EntityUser
+from django_resaas.useraccess.models.user import User
 from django_resaas.notifications.enums import Channel
 from django_resaas.notifications.providers.fake import FakeProvider
 from django_resaas.notifications.providers.registry import NotificationProviderRegistry
@@ -135,7 +135,7 @@ def test_a_concurrent_registration_of_the_same_username_is_a_clean_400(client):
     User.objects.create_user(username="dias.chavana", email="other@example.com", password="x")
 
     with mock.patch(
-        "django_resaas.saas.data.user.serializers.register.username_is_taken", side_effect=[False, True]
+        "django_resaas.saas.serializers.register.username_is_taken", side_effect=[False, True]
     ):
         response = _register(client)
 

@@ -15,13 +15,13 @@ class NotificationSettings(TimeModel):
     """
 
     entity = models.ForeignKey(
-        "django_resaas.Entity",
+        "organizations.Entity",
         on_delete=models.CASCADE,
         related_name="notification_settings",
     )
 
     branch = models.ForeignKey(
-        "django_resaas.Branch",
+        "organizations.Branch",
         on_delete=models.CASCADE,
         related_name="notification_settings",
         null=True,

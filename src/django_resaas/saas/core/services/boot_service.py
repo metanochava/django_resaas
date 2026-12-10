@@ -30,8 +30,8 @@ GUEST = "Guest"
 
 
 def entities_of(user, entity_type_name=None):
-    from django_resaas.saas.models.entity import Entity
-    from django_resaas.saas.models.entity_type import EntityType
+    from django_resaas.organizations.models.entity import Entity
+    from django_resaas.organizations.models.entity_type import EntityType
 
     entities = Entity.objects.filter(
         Q(admins=user) | Q(entityuser__user=user, entityuser__deleted_at__isnull=True)
@@ -46,7 +46,7 @@ def entities_of(user, entity_type_name=None):
 
 def entity_rows(request, entities):
     """The shape of users/{id}/userEntitys/ (the frontend stores it as is)."""
-    from django_resaas.saas.data.entity.serializers.entity import EntitySerializer
+    from django_resaas.organizations.serializers.entity import EntitySerializer
 
     rows = []
     for entity in entities:
@@ -67,7 +67,7 @@ def entity_rows(request, entities):
 
 
 def branch_rows(user, entity):
-    from django_resaas.saas.models.branch_user import BranchUser
+    from django_resaas.organizations.models.branch_user import BranchUser
 
     links = (BranchUser.objects
              .filter(user=user, branch__entity=entity)
@@ -76,7 +76,7 @@ def branch_rows(user, entity):
 
 
 def group_rows(user, branch_id):
-    from django_resaas.saas.models.branch_user_group import ACTIVE, BranchUserGroup
+    from django_resaas.organizations.models.branch_user_group import ACTIVE, BranchUserGroup
 
     links = (BranchUserGroup.objects
              .filter(user=user, branch_id=branch_id, state=ACTIVE)
@@ -105,7 +105,7 @@ def pick_group(rows, hint=None):
 
 def boot(request, data):
     from django_resaas.saas.core.menus import build_menus
-    from django_resaas.saas.core.services.mobile_tab_service import tabs_for
+    from django_resaas.menu.services.mobile_tab_service import tabs_for
     from django_resaas.saas.models.group import Group
 
     user = request.user

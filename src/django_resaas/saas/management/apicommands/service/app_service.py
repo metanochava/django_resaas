@@ -5,11 +5,11 @@ from pathlib import Path
 from django.conf import settings
 from django.core.management.base import CommandError
 from django_resaas.saas.core.utils import clean_name, clean_class_name, clean_file_name
-from django_resaas.saas.models.entity_type import EntityType
-from django_resaas.saas.models.entity import Entity
+from django_resaas.organizations.models.entity_type import EntityType
+from django_resaas.organizations.models.entity import Entity
 from django_resaas.saas.models.app import App
-from django_resaas.saas.models.entity_type_app import EntityTypeApp
-from django_resaas.saas.models.entity_app import EntityApp
+from django_resaas.organizations.models.entity_type_app import EntityTypeApp
+from django_resaas.organizations.models.entity_app import EntityApp
 from django.contrib.auth.models import Permission
 from django_resaas.saas.models.group import Group
 from django.contrib.contenttypes.models import ContentType

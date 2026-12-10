@@ -11,7 +11,7 @@ import pytest
 from django.test import override_settings
 from rest_framework.test import APIClient
 
-from django_resaas.saas.models.user import User
+from django_resaas.useraccess.models.user import User
 
 pytestmark = [
     pytest.mark.django_db,

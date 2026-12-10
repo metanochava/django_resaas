@@ -53,9 +53,9 @@ def _active(model, **lookup):
 @transaction.atomic
 def ensure_guest(user, branch, group=None):
     """True when something was created or restored."""
-    from django_resaas.saas.models.branch_group import BranchGroup
-    from django_resaas.saas.models.branch_user_group import BranchUserGroup
-    from django_resaas.saas.models.entity_group import EntityGroup
+    from django_resaas.organizations.models.branch_group import BranchGroup
+    from django_resaas.organizations.models.branch_user_group import BranchUserGroup
+    from django_resaas.organizations.models.entity_group import EntityGroup
 
     group = group or guest_group()
     changed = False
@@ -68,8 +68,8 @@ def ensure_guest(user, branch, group=None):
 def ensure_guest_for_user(user):
     """Gives `user` Guest in every Branch they are an active member of, where
     it is missing. Number of memberships fixed (0 almost always: one query)."""
-    from django_resaas.saas.models.branch_user import BranchUser
-    from django_resaas.saas.models.branch_user_group import BranchUserGroup
+    from django_resaas.organizations.models.branch_user import BranchUser
+    from django_resaas.organizations.models.branch_user_group import BranchUserGroup
 
     group = guest_group()
     have = set(
@@ -86,8 +86,8 @@ def ensure_guest_for_user(user):
 
 def memberships_missing_guest():
     """(user, branch) of every active membership without an active Guest assignment."""
-    from django_resaas.saas.models.branch_user import BranchUser
-    from django_resaas.saas.models.branch_user_group import BranchUserGroup
+    from django_resaas.organizations.models.branch_user import BranchUser
+    from django_resaas.organizations.models.branch_user_group import BranchUserGroup
 
     group = guest_group()
     have = set(

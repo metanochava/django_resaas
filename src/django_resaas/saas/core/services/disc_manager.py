@@ -17,7 +17,7 @@ class DiskManegarService:
         methods here - a pre-existing, separate gap)."""
         from django.db.models import Sum
 
-        from django_resaas.saas.models.file import File
+        from django_resaas.documents.models.file import File
 
         queryset = File.objects.filter(entity_id=entity_id)
 

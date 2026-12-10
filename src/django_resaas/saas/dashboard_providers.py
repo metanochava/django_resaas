@@ -15,10 +15,10 @@ from django_resaas.saas.core.dashboards.providers import (
 )
 
 from django_resaas.saas.models.app import App
-from django_resaas.saas.models.branch import Branch
-from django_resaas.saas.models.entity import Entity
-from django_resaas.saas.models.entity_type import EntityType
-from django_resaas.saas.models.user import User
+from django_resaas.organizations.models.branch import Branch
+from django_resaas.organizations.models.entity import Entity
+from django_resaas.organizations.models.entity_type import EntityType
+from django_resaas.useraccess.models.user import User
 
 
 def _stat(value):

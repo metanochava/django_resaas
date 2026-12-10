@@ -157,7 +157,7 @@ def test_field_readonly_override_and_required_interaction(bootstrap_tenant):
     enforces this server-side) must not also carry a blocking
     'required' validation rule the user has no way to satisfy."""
     tenant = bootstrap_tenant("schema-field-readonly-tenant")
-    schema = _schema(tenant["client"], "django_resaas", "User")
+    schema = _schema(tenant["client"], "useraccess", "User")
 
     email_field = _field(schema, "email")
     assert email_field["read_only"] is True
@@ -220,7 +220,7 @@ def test_file_and_image_fields_forward_multiple_and_max_size(bootstrap_tenant):
     s-upload/s-file - see boot/components.js) - every ImageField in any
     schema pointed at a component Vue could never resolve."""
     tenant = bootstrap_tenant("schema-file-multiple-tenant")
-    schema = _schema(tenant["client"], "django_resaas", "User")
+    schema = _schema(tenant["client"], "useraccess", "User")
 
     profile_field = _field(schema, "profile")
     assert profile_field["component"] == "s-file"
@@ -241,7 +241,7 @@ def test_image_field_is_detected_generically_with_no_per_model_config(bootstrap_
     fix works from field.type/isinstance() alone, not from per-model
     configuration standing in for broken detection."""
     tenant = bootstrap_tenant("schema-image-field-generic-tenant")
-    schema = _schema(tenant["client"], "django_resaas", "Person")
+    schema = _schema(tenant["client"], "useraccess", "Person")
 
     photo_field = _field(schema, "photo")
     assert photo_field["type"] == "ImageField"
@@ -257,7 +257,7 @@ def test_file_field_without_config_still_defaults_sensibly_and_is_not_confused_w
     start reporting as an image, and that a genuinely generic FileField
     still gets a usable, permissive default."""
     tenant = bootstrap_tenant("schema-file-field-generic-tenant")
-    schema = _schema(tenant["client"], "django_resaas", "Document")
+    schema = _schema(tenant["client"], "documents", "Document")
 
     arquivo_field = _field(schema, "arquivo")
     assert arquivo_field["type"] == "FileField"

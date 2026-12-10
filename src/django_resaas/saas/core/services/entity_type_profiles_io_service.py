@@ -37,7 +37,7 @@ from django_resaas.saas.core.services.group_permissions_io_service import (
     read_upload,
     resolve_permission,
 )
-from django_resaas.saas.models.entity_type_group import EntityTypeGroup
+from django_resaas.organizations.models.entity_type_group import EntityTypeGroup
 from django_resaas.saas.models.group import Group
 
 FORMAT = "resaas.entity_type_profiles"

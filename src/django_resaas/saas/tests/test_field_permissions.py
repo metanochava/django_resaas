@@ -10,7 +10,7 @@ from types import SimpleNamespace
 import pytest
 from django.contrib.auth.models import Permission
 
-from django_resaas.saas.models.person import Person
+from django_resaas.useraccess.models.person import Person
 from dev.demo.models import Agreement, Member
 from dev.demo.serializers import AgreementSerializer
 from dev.demo.views import AgreementAPIView

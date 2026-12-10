@@ -7,7 +7,7 @@ from types import SimpleNamespace
 import pytest
 
 from django_resaas.saas.core.services import qr_card_service
-from django_resaas.saas.models.branch import Branch
+from django_resaas.organizations.models.branch import Branch
 
 API = "/api/django_resaas"
 

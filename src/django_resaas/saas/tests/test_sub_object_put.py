@@ -58,7 +58,7 @@ class TestEntityThemePut:
 
         assert put_response.status_code == 200, put_response.data
 
-        from django_resaas.saas.models.entity import Entity
+        from django_resaas.organizations.models.entity import Entity
 
         entity = Entity.objects.get(id=tenant["entity"].id)
         assert entity.theme is not None
@@ -84,7 +84,7 @@ class TestEntityThemePut:
 
         assert put_response.status_code == 200, put_response.data
 
-        from django_resaas.saas.models.entity import Entity
+        from django_resaas.organizations.models.entity import Entity
 
         entity = Entity.objects.get(id=tenant["entity"].id)
         assert str(entity.theme.id) != "11111111-1111-1111-1111-111111111111"
@@ -112,7 +112,7 @@ class TestEntityTypeThemePut:
 
         assert put_response.status_code == 200, put_response.data
 
-        from django_resaas.saas.models.theme import Theme
+        from django_resaas.settings.models.theme import Theme
 
         theme = Theme.objects.get(id=get_response.data["id"])
         assert theme.state == "Active"

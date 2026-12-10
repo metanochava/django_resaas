@@ -5,9 +5,9 @@ the current Entity's documents."""
 import pytest
 from django.contrib.contenttypes.models import ContentType
 
-from django_resaas.saas.models.branch import Branch
-from django_resaas.saas.models.document import Document, DocumentType
-from django_resaas.saas.models.person import Person
+from django_resaas.organizations.models.branch import Branch
+from django_resaas.documents.models.document import Document, DocumentType
+from django_resaas.useraccess.models.person import Person
 
 pytestmark = pytest.mark.django_db
 URL = "/api/django_resaas/documents/"

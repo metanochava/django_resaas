@@ -6,11 +6,11 @@ from rest_framework.exceptions import (
     ValidationError,
 )
 
-from django_resaas.saas.models.entity import Entity
-from django_resaas.saas.models.entity_user import EntityUser
-from django_resaas.saas.models.branch import Branch
-from django_resaas.saas.models.branch_user import BranchUser
-from django_resaas.saas.models.branch_user_group import BranchUserGroup
+from django_resaas.organizations.models.entity import Entity
+from django_resaas.organizations.models.entity_user import EntityUser
+from django_resaas.organizations.models.branch import Branch
+from django_resaas.organizations.models.branch_user import BranchUser
+from django_resaas.organizations.models.branch_user_group import BranchUserGroup
 
 
 class ResaasContextService:

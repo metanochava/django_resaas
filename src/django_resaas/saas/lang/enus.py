@@ -278,4 +278,9 @@ key_value = {
     "Point your phone's camera at the code": "Point your phone's camera at the code",
     "No website or location registered: add the Entity's website or the Branch's address to show the QR code.": "No website or location registered: add the Entity's website or the Branch's address to show the QR code.",
     'Invalid icon size.': 'Invalid icon size.',
+
+    # ADMIN (site header / titles, saas/admin.py)
+    "ReSaaS | Administration": "ReSaaS | Administration",
+    "ReSaaS Administration": "ReSaaS Administration",
+    "Platform Management": "Platform Management",
 }

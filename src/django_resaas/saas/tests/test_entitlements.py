@@ -18,8 +18,8 @@ from django_resaas.saas.core.entitlements import (
     require_capacity,
     require_feature,
 )
-from django_resaas.saas.models.branch import Branch
-from django_resaas.saas.models.entity_user import EntityUser
+from django_resaas.organizations.models.branch import Branch
+from django_resaas.organizations.models.entity_user import EntityUser
 from django_resaas.saas.tests.test_permission_api_security import _actor
 
 pytestmark = pytest.mark.django_db
@@ -357,7 +357,7 @@ def test_tenant_ids_in_the_body_do_not_move_the_capacity_check(bootstrap_tenant)
 # ------------------------------------------------------------------ installation-wide capacities through the API
 
 def test_entity_types_capacity_through_the_api(bootstrap_tenant):
-    from django_resaas.saas.models.entity_type import EntityType
+    from django_resaas.organizations.models.entity_type import EntityType
 
     tenant = bootstrap_tenant("ent-types")
     used = EntityType.objects.count()
@@ -373,7 +373,7 @@ def test_entity_types_capacity_through_the_api(bootstrap_tenant):
 
 
 def test_entities_capacity_through_the_api(bootstrap_tenant):
-    from django_resaas.saas.models.entity import Entity
+    from django_resaas.organizations.models.entity import Entity
 
     tenant = bootstrap_tenant("ent-entities")
     used = Entity.objects.count()

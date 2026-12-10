@@ -13,10 +13,10 @@ ModelViewSet - the "Branch user groups" CRUD screen never sends
 `state`, so it fell back to the model default)."""
 import pytest
 
-from django_resaas.saas.models.branch_group import BranchGroup
-from django_resaas.saas.models.branch_user_group import BranchUserGroup
-from django_resaas.saas.models.entity_group import EntityGroup
-from django_resaas.saas.models.entity_type_group import EntityTypeGroup
+from django_resaas.organizations.models.branch_group import BranchGroup
+from django_resaas.organizations.models.branch_user_group import BranchUserGroup
+from django_resaas.organizations.models.entity_group import EntityGroup
+from django_resaas.organizations.models.entity_type_group import EntityTypeGroup
 from django_resaas.saas.models.group import Group
 
 pytestmark = pytest.mark.django_db

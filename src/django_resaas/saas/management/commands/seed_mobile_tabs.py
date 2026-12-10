@@ -5,8 +5,8 @@ Gives every Entity Type (or one) the phone tabs its active modules suggest
 keeps them unless --replace."""
 from django.core.management.base import BaseCommand, CommandError
 
-from django_resaas.saas.core.services import mobile_tab_service
-from django_resaas.saas.models.entity_type import EntityType
+from django_resaas.menu.services import mobile_tab_service
+from django_resaas.organizations.models.entity_type import EntityType
 
 
 class Command(BaseCommand):

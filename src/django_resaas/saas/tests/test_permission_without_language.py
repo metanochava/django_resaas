@@ -14,7 +14,7 @@ def test_lists_and_relations_answer_without_the_language_header(bootstrap_tenant
     client.credentials(HTTP_X_RESAAS_CONTEXT=context)  # no HTTP_L
 
     listing = client.get("/api/django_resaas/persons/?page=1&page_size=5")
-    picker = client.get("/api/django_resaas/relations/?model=django_resaas.Person&search=")
+    picker = client.get("/api/django_resaas/relations/?model=organizations.Person&search=")
 
     assert listing.status_code == 200, listing.content[:200]
     assert picker.status_code == 200, picker.content[:200]

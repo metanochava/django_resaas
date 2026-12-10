@@ -23,7 +23,7 @@ def activate_module(entity, name):
     """Activates a module (App + EntityApp) for an Entity - what a deployment
     does to turn on a module beyond the defaults. `state` must be "Active"."""
     from django_resaas.saas.models.app import App
-    from django_resaas.saas.models.entity_app import EntityApp
+    from django_resaas.organizations.models.entity_app import EntityApp
 
     app, _ = App.objects.get_or_create(name=name, defaults={"state": "Active"})
     EntityApp.objects.get_or_create(entity=entity, app=app, defaults={"state": "Active"})
@@ -41,7 +41,7 @@ def bootstrap_tenant(username, modules=()):
     from django_resaas.saas.core.services.bootstrap_service import BootstrapService
     from django_resaas.saas.core.signals.permissions import create_model_permissions
     from django_resaas.saas.core.tenant.context import ResaasContextService
-    from django_resaas.saas.models.branch_user_group import BranchUserGroup
+    from django_resaas.organizations.models.branch_user_group import BranchUserGroup
     from django_resaas.saas.models.group import Group
 
     user = get_user_model().objects.create_user(

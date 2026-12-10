@@ -13,9 +13,9 @@ from django.db.models import Q
 
 from django_resaas.saas.core.events import EventDispatcher
 from django_resaas.saas.models.address import Address
-from django_resaas.saas.models.branch import Branch
-from django_resaas.saas.models.entity import Entity
-from django_resaas.saas.models.site_contact_message import SiteContactMessage
+from django_resaas.organizations.models.branch import Branch
+from django_resaas.organizations.models.entity import Entity
+from django_resaas.organizations.models.site_contact_message import SiteContactMessage
 
 CONTACT_MESSAGE_RECEIVED = "site.contact_message.received"
 

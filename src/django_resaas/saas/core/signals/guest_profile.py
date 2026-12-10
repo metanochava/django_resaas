@@ -6,7 +6,7 @@ memberships are created "Inactive" by default and still count as membership."""
 from django.db.models.signals import post_save
 from django.dispatch import receiver
 
-from django_resaas.saas.models.branch_user import BranchUser
+from django_resaas.organizations.models.branch_user import BranchUser
 
 
 @receiver(post_save, sender=BranchUser, dispatch_uid="resaas_guest_profile_on_membership")

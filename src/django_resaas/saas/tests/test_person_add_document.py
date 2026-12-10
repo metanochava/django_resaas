@@ -7,14 +7,14 @@ exists, so a document added mid-edit can't ride inside that one-shot
 creation action."""
 import pytest
 
-from django_resaas.saas.models.document import Document, DocumentType
-from django_resaas.saas.models.person import Person
+from django_resaas.documents.models.document import Document, DocumentType
+from django_resaas.useraccess.models.person import Person
 
 pytestmark = pytest.mark.django_db
 
 
 def _sync_saas_actions():
-    import django_resaas.saas.data.person.views.person  # noqa: F401 - populate VIEW_REGISTRY
+    import django_resaas.useraccess.views.person  # noqa: F401 - populate VIEW_REGISTRY
     from django_resaas.saas.core.base.registry import VIEW_REGISTRY
     from django_resaas.saas.core.services.action_sync_service import ActionSyncService
 

@@ -21,7 +21,7 @@ SECRET_KEY = os.environ.get("SECRET_KEY", "django-insecure-dev-only-change-me")
 # independently overridable via env for real deployments.
 OTP_KEY = os.environ.get("OTP_KEY", SECRET_KEY)
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
-AUTH_USER_MODEL = 'django_resaas.User'
+AUTH_USER_MODEL = 'useraccess.User'
 DEBUG = int(os.environ.get("DEBUG", default=0))
 TIME_ZONE = os.environ.get("TIME_ZONE", "UTC")
 LANGUAGE_CODE = 'EN-US'
@@ -36,6 +36,13 @@ LANGUAGE_CODE = 'EN-US'
 MY_APPS = [
     'django_resaas.saas',
     'django_resaas.notifications',
+    'django_resaas.documents',
+    'django_resaas.reports',
+    'django_resaas.organizations',
+    'django_resaas.useraccess',
+    'django_resaas.settings',
+    'django_resaas.menu',
+    'django_resaas.workflow',
     "dev.demo",
 ]
 
@@ -45,7 +52,7 @@ INSTALLED_APPS = MY_APPS + [
 
     'djmoney',
 
-    'django.contrib.admin',
+    'django_resaas.saas.admin_config.ResaasAdminConfig',
     'django.contrib.auth',
     'django.contrib.contenttypes',
     'django.contrib.sessions',

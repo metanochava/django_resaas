@@ -66,7 +66,7 @@ class TestRelationsEndpoint:
         entity_type = tenant["entity"].entity_type
 
         response = tenant["client"].get(
-            "/api/django_resaas/relations/?format=json&model=django_resaas.EntityType"
+            "/api/django_resaas/relations/?format=json&model=organizations.EntityType"
         )
 
         assert response.status_code == 200, response.data
@@ -81,7 +81,7 @@ def _client_with(tenant, codenames):
     from rest_framework.test import APIClient
 
     from django_resaas.saas.core.tenant.context import ResaasContextService
-    from django_resaas.saas.models.branch_user_group import BranchUserGroup
+    from django_resaas.organizations.models.branch_user_group import BranchUserGroup
     from django_resaas.saas.models.group import Group
 
     group = Group.objects.create(name=f"Picker-{uuid.uuid4().hex[:12]}")
@@ -100,7 +100,7 @@ def _client_with(tenant, codenames):
     return client
 
 
-USERS = "/api/django_resaas/relations/?format=json&model=django_resaas.User"
+USERS = "/api/django_resaas/relations/?format=json&model=useraccess.User"
 
 
 class TestRelationPicker:
@@ -151,7 +151,7 @@ class TestRelationPicker:
         other = bootstrap_tenant("picker-entity-other")
         client = _client_with(tenant, ["add_branch"])  # Branch.entity -> Entity
 
-        response = client.get("/api/django_resaas/relations/?format=json&model=django_resaas.Entity")
+        response = client.get("/api/django_resaas/relations/?format=json&model=organizations.Entity")
 
         assert response.status_code == 200, response.data
         ids = {str(r["id"]) for r in response.data}

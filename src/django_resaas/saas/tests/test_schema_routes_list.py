@@ -10,18 +10,18 @@ value instead of `list_*`), all fixed the same way."""
 import pytest
 
 from django_resaas.saas.core.schema.builder import ResaasSchemaBuilder
-from django_resaas.saas.models.user import User
-from django_resaas.saas.models.entity import Entity
+from django_resaas.useraccess.models.user import User
+from django_resaas.organizations.models.entity import Entity
 from django_resaas.saas.models.address import Address
-from django_resaas.saas.models.audit_log import AuditLog
-from django_resaas.saas.models.animation_setting import AnimationSetting
+from django_resaas.organizations.models.audit_log import AuditLog
+from django_resaas.settings.models.animation_setting import AnimationSetting
 from django_resaas.saas.models.app import App
-from django_resaas.saas.models.layout_setting import LayoutSetting
-from django_resaas.saas.models.theme_surface import ThemeSurface
-from django_resaas.saas.models.theme import Theme
-from django_resaas.saas.models.person import Person
-from django_resaas.saas.models.typography import Typography
-from django_resaas.saas.models.document import Document, DocumentType
+from django_resaas.settings.models.layout_setting import LayoutSetting
+from django_resaas.settings.models.theme_surface import ThemeSurface
+from django_resaas.settings.models.theme import Theme
+from django_resaas.useraccess.models.person import Person
+from django_resaas.settings.models.typography import Typography
+from django_resaas.documents.models.document import Document, DocumentType
 from dev.demo.models import Member
 
 pytestmark = pytest.mark.django_db

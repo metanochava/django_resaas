@@ -107,22 +107,22 @@ def has_module(request_or_context, module):
 # ---------------------------------------------------------------- usage
 
 def _count_entities(context):
-    from django_resaas.saas.models.entity import Entity
+    from django_resaas.organizations.models.entity import Entity
     return Entity.objects.count()
 
 
 def _count_entity_types(context):
-    from django_resaas.saas.models.entity_type import EntityType
+    from django_resaas.organizations.models.entity_type import EntityType
     return EntityType.objects.count()
 
 
 def _count_branches(context):
-    from django_resaas.saas.models.branch import Branch
+    from django_resaas.organizations.models.branch import Branch
     return Branch.objects.filter(entity_id=context.entity_id).count()
 
 
 def _count_users(context):
-    from django_resaas.saas.models.entity_user import EntityUser
+    from django_resaas.organizations.models.entity_user import EntityUser
     return EntityUser.objects.filter(entity_id=context.entity_id, state="Active").count()
 
 
