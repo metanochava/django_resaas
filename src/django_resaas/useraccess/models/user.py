@@ -243,6 +243,7 @@ class User(
     # =====================================================
 
     class RESAAS:
+        endpoint = "django_resaas/users"
 
         label_field = 'username'
 

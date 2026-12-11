@@ -102,6 +102,16 @@ CORE_PROFILES = [
             "view_branchgroup", "add_branchgroup", "change_branchgroup", "list_branchgroup",
             "view_user", "add_user", "change_user", "list_user",
             "view_person", "add_person", "change_person", "list_person",
+            # Organizations of its Entity (not the platform's EntityType/EntityApp):
+            # audit log read-only; no hard delete (permanent removal) of its records
+            "view_auditlog", "list_auditlog", "pdf_auditlog", "pdf_list_auditlog", "restore_auditlog",
+            "add_formdraft", "change_formdraft", "delete_formdraft", "list_formdraft", "view_formdraft",
+            "pdf_formdraft", "pdf_list_formdraft", "restore_formdraft",
+            "view_sitecontactmessage", "list_sitecontactmessage", "change_sitecontactmessage",
+            "delete_sitecontactmessage", "add_sitecontactmessage", "pdf_sitecontactmessage",
+            "pdf_list_sitecontactmessage", "restore_sitecontactmessage",
+            "pdf_branchopeninghours", "pdf_list_branchopeninghours", "restore_branchopeninghours",
+            "pdf_formdefinition", "pdf_list_formdefinition", "restore_formdefinition",
         ],
     },
     {

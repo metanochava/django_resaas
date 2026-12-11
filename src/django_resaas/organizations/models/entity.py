@@ -183,6 +183,7 @@ class Entity(TimeModel):
     # =========================================================
 
     class RESAAS:
+        endpoint = "django_resaas/entitys"
         label_field = "name"
         crud = True
 
