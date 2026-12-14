@@ -29,6 +29,8 @@ class PersonContact(TimeModel):
         indexes=[models.Index(fields=["person","is_primary"]),models.Index(fields=["person","is_emergency"])]
 
     class RESAAS:
+        # the router mounts it under django_resaas/ (see urls.py), not under the app label
+        endpoint="django_resaas/personcontacts"
         label_field="name"
         search_fields=["name","relationship","phone","email"]
         crud=True
