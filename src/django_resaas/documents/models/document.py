@@ -70,6 +70,8 @@ class Document(TimeModel):
             models.UniqueConstraint(fields=["entity", "tipo", "numero"], name="unique_document_number_per_entity"),
         ]
     class RESAAS:
+        # the router mounts it under django_resaas/ (see urls.py), not under the app label
+        endpoint = "django_resaas/documents"
         label_field = "numero"
         crud = True
         routes={
