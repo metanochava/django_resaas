@@ -86,6 +86,8 @@ class Person(AddressMixin,TimeModel):
         indexes=[models.Index(fields=["name"]),models.Index(fields=["surname"]),models.Index(fields=["email"]),models.Index(fields=["phone"])]
 
     class RESAAS:
+        # the router mounts it under django_resaas/ (see urls.py), not under the app label
+        endpoint="django_resaas/persons"
         label_field="full_name"
         search_fields=["name","surname","full_name","preferred_name","email","phone"]
         # relation pickers show a Person as a card (see core/utils/relation_preview.py)

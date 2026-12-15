@@ -391,6 +391,12 @@ class BaseAPIView(ResaasResponseMixin, SelectMixin, ModelViewSet):
     # 🔐 RESOLVE ACTION PERMISSION
     # ============================================================
 
+    def allows_own_object(self, request):
+        """Hook: a view may let the caller act on the record that is their own
+        (e.g. their Person) without the module permission. False by default:
+        there is no implicit self-access anywhere else."""
+        return False
+
     def get_action_permission(self):
 
         action_name = getattr(
@@ -544,7 +550,7 @@ class BaseAPIView(ResaasResponseMixin, SelectMixin, ModelViewSet):
                 role=codename
             )
 
-        if not request._perm_cache[codename]:
+        if not request._perm_cache[codename] and not self.allows_own_object(request):
             # a missing permission is 403 Forbidden (the caller is known),
             # never a generic 400 Bad Request
             fail(request, "Unauthorized", status=status.HTTP_403_FORBIDDEN)

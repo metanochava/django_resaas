@@ -28,6 +28,15 @@ class  PersonAPIView(BaseAPIView):
     queryset = Person.objects.all()
     lookup_field = "id"
 
+    # A logged-in user may edit their own Person (the record linked to their
+    # User) without change_person; any other Person still needs the permission.
+    def allows_own_object(self, request):
+        if self.action not in ("update", "partial_update"):
+            return False
+        return Person.objects.filter(
+            pk=self.kwargs.get(self.lookup_field), user_id=request.user.pk
+        ).exists()
+
     # ======================================================
     # POST /api/django_resaas/persons/match/
     # Centralised duplicate-detection (person_matching_service) - see
