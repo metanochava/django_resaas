@@ -160,11 +160,9 @@ class EntityAPIView(ActionPermissionMixin, ExplicitAccessMixin, viewsets.ModelVi
             return Response(status=status.HTTP_404_NOT_FOUND)
 
     def destroy(self, request, *args, **kwargs):
-        try:
-            instance = self.get_object()
-            self.perform_destroy(instance)
-        except Http404:
-            pass
+        # a missing entity raises Http404 here: DRF answers 404 (not 204)
+        instance = self.get_object()
+        self.perform_destroy(instance)
         return Response(status=status.HTTP_204_NO_CONTENT)
 
     def list(self, request, *args, **kwargs):
@@ -617,12 +615,14 @@ class EntityAPIView(ActionPermissionMixin, ExplicitAccessMixin, viewsets.ModelVi
         
 
 
+        # an entity without a logo has nothing to remove
         try:
-            fcr = Files.objects.get(entity=entity, funcionalidade='Logo')
+            fcr = File.objects.get(entity=entity, funcionalidade='Logo')
+        except File.DoesNotExist:
+            fcr = None
+        if fcr is not None:
             fcr.delete()
             DiskManegarService.recoverSpace(entity.id, fcr)
-        except:
-            pass
 
     
 
@@ -634,7 +634,7 @@ class EntityAPIView(ActionPermissionMixin, ExplicitAccessMixin, viewsets.ModelVi
         file = FileGravarSerializer(data=request.data)
         if file.is_valid(raise_exception=True):
             file.save()
-            file = FileSerializer(Files.objects.get(id=file.data['id']))
+            file = FileSerializer(File.objects.get(id=file.data['id']))
             DiskManegarService.updateSpace(entity.id, request.FILES['file'])
             return Response(file.data, status=status.HTTP_201_CREATED)
         else:
@@ -692,7 +692,7 @@ class EntityAPIView(ActionPermissionMixin, ExplicitAccessMixin, viewsets.ModelVi
  
         entity = EntitySerializer(entity)
 
-        file  = Files.objects.get(entity = id, funcionalidade = 'Logo')
+        file  = File.objects.get(entity = id, funcionalidade = 'Logo')
 
         logo_name = file.file.path
         try:

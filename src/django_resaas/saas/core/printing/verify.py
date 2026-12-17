@@ -10,6 +10,7 @@ from urllib.parse import urlparse
 
 from django.conf import settings
 from django.core import signing
+from django.http.request import DisallowedHost
 
 SALT = "resaas.print.verify"
 
@@ -91,7 +92,7 @@ def verify_base(request):
             candidates = [request.headers.get("Referer")]
             try:
                 candidates.append(f"https://{request.get_host()}")
-            except Exception:
+            except DisallowedHost:
                 pass
         for origin in candidates:
             origin = _origin_of(origin)

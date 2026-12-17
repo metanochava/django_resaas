@@ -110,7 +110,7 @@ def _get_model(module: str, model: str):
             for m in app_config.get_models():
                 if m.__name__.lower() == model.lower():
                     return m
-        except Exception:
+        except LookupError:
             pass
         raise Http404(f"model not found: {module}.{model}")
 
@@ -280,22 +280,22 @@ def _extract_min_max_from_validators(validators) -> Tuple[Optional[float], Optio
         if cname == "MinValueValidator":
             try:
                 min_v = float(getattr(v, "limit_value", None))
-            except Exception:
+            except (TypeError, ValueError):
                 pass
         elif cname == "MaxValueValidator":
             try:
                 max_v = float(getattr(v, "limit_value", None))
-            except Exception:
+            except (TypeError, ValueError):
                 pass
         elif cname == "MinLengthValidator":
             try:
                 min_len = int(getattr(v, "limit_value", None))
-            except Exception:
+            except (TypeError, ValueError):
                 pass
         elif cname == "MaxLengthValidator":
             try:
                 max_len_v = int(getattr(v, "limit_value", None))
-            except Exception:
+            except (TypeError, ValueError):
                 pass
 
     return min_v, max_v, min_len, max_len_v

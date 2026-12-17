@@ -1,6 +1,7 @@
 import importlib
 
 from django.apps import apps
+from django_resaas.saas.core.utils.translate import invalidate_translations
 from django_resaas.saas.models.language import Language
 from django_resaas.saas.models.translation import Translation
 
@@ -43,6 +44,10 @@ class TranslationSyncService:
                     stdout,
                     style
                 )
+
+        # the lang modules may have changed: every cached dictionary is stale
+        for code in Language.objects.values_list("code", flat=True):
+            invalidate_translations(code)
 
     @staticmethod
     def _sync_module(language, traducoes, app_label, stdout=None, style=None):

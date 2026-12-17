@@ -99,6 +99,9 @@ class DjangoResaasConfig(AppConfig):
         for _, module_name, _ in pkgutil.iter_modules(views.__path__):
             importlib.import_module(f"django_resaas.saas.views.{module_name}")
 
+        # the cached translations follow the Translation and Language rows
+        import django_resaas.saas.core.signals.translation_cache  # noqa: F401
+
         # ==================================================
         # ADMIN
         # ==================================================

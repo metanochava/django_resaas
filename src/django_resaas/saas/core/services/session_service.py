@@ -13,11 +13,14 @@ lives out its few minutes). A refresh token used again after it was rotated
 is taken as stolen: its whole session family ends (refresh_reused()). Nothing about location is inferred (no IP geolocation) - only what the
 browser itself sent (its user agent).
 """
+import logging
 import re
 import uuid
 
 from django.utils import timezone
 from rest_framework_simplejwt.token_blacklist.models import BlacklistedToken, OutstandingToken
+
+logger = logging.getLogger(__name__)
 from rest_framework_simplejwt.tokens import RefreshToken
 
 from django_resaas.useraccess.models.user_login import UserLogin
@@ -189,7 +192,7 @@ def refresh_reused(refresh):
         audit_service.record(action="SESSION_TOKEN_REUSED", target=login.user, actor=login.user,
                              details={"session": sid, "ended": ended})
     except Exception:
-        pass
+        logger.exception("Could not record the reuse of the session token %s", sid)
     return True
 
 

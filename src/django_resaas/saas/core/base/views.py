@@ -1,8 +1,11 @@
+import logging
 import warnings
 from django.utils import timezone
 from django.shortcuts import get_object_or_404
 
 from django.db.models import Q, ForeignKey, OneToOneField
+
+logger = logging.getLogger(__name__)
 from django.db.models import CharField, TextField, EmailField
 from django.core.exceptions import FieldDoesNotExist
 
@@ -883,8 +886,8 @@ class BaseAPIView(ResaasResponseMixin, SelectMixin, ModelViewSet):
                         f.read()
                     )
 
-        except Exception:
-            pass
+        except (OSError, ValueError):
+            logger.warning("Could not read the logo of entity %s", entity.pk, exc_info=True)
 
         return None
 
