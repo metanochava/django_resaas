@@ -62,6 +62,7 @@ key_value = {
     "Continue": "Continuar",
     "Finish": "Concluir",
     "View": "Visualizar",
+    "List": "Lista",
     "Open": "Abrir",
     "Select": "Seleccionar",
     "Apply": "Aplicar",
