@@ -7,6 +7,7 @@ from django.db.models import Q, ForeignKey, OneToOneField
 
 logger = logging.getLogger(__name__)
 from django.db.models import CharField, TextField, EmailField
+from django.contrib.postgres.fields import ArrayField, HStoreField, RangeField
 from django.core.exceptions import FieldDoesNotExist
 
 from rest_framework.viewsets import ModelViewSet
@@ -34,7 +35,7 @@ from django_resaas.organizations.models.entity import Entity
 from .mixins.view.select import SelectMixin
 from django_resaas.saas.core.utils import build_select_data
 from django_resaas.saas.core.utils.pagination import ResaasPagination
-from django.db import models
+from django_resaas.db import models
 from django.db import transaction
 from django_resaas.saas.core.events.lifecycle import emit_lifecycle
 
@@ -251,6 +252,14 @@ class DynamicFilterBackend(DjangoFilterBackend):
                     # you'd ever want a plain `?field=value` exact-match
                     # query-string filter on anyway.
                     models.JSONField,
+                    # binary content: django-filter has no exact-match lookup
+                    # for BinaryField either (raises on FilterSet creation).
+                    models.BinaryField,
+                    # PostgreSQL array / key-value / range fields: no exact-match
+                    # lookup in django-filter either (same reasoning as above).
+                    ArrayField,
+                    HStoreField,
+                    RangeField,
                 )
             )
         ]
@@ -463,6 +472,10 @@ class BaseAPIView(ResaasResponseMixin, SelectMixin, ModelViewSet):
             raise error if isinstance(error, PermissionDenied) else PermissionDenied(str(error))
 
         if not getattr(request, "tenant_context", None):
+            # Superusers (native Django superuser) pass without a ReSaaS context.
+            # Anonymous and non-superuser requests keep the 403.
+            if request.user.is_authenticated and request.user.is_superuser:
+                return
             raise PermissionDenied("RESAAS context is required.")
 
         ResaasContextService.validate_for_user(request.user, request.tenant_context)

@@ -36,11 +36,12 @@ dependencies = [
   "qrcode[pil]>=7.4.2",
   "python-barcode==0.15.1",
   "weasyprint",
-  "django-money",
   "python-dotenv",
   "django-cors-headers",
   "psycopg[binary]",
   "django-filter",
+  # MoneyField / Money (django_resaas.money re-exports them)
+  "django-money>=3.6.1,<4",
   # django_resaas.notifications dispatches through Celery (notifications/tasks.py);
   # the app is always installed, so Celery is required, not an extra
   "celery>=5.3",

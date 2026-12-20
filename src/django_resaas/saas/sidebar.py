@@ -67,24 +67,6 @@ ALL = [
         "add_route": "add_app",
         # "crud": { "module": "django_resaas", "model": "App"  }
     },
-    {
-        "menu": "Model",
-        "icon": "data_object",  # 🔥 DEV PERFEITO
-        "role": "list_model",
-        "route": "list_model",
-        "add_role": "add_model",
-        "add_route": "add_model",
-        # 'crud': { 'module': 'django_resaas', 'model': 'Model' }
-    }, 
-    {
-        "menu": "Cometario",
-        "icon": "chat_bubble_outline",
-        "role": "list_cometario",
-        "route": "list_cometario",
-        "add_role": "add_cometario",
-        "add_route": "add_cometario",
-        # 'crud': { 'module': 'django_resaas', 'model': 'Cometario' }
-    },
 
     {
         "menu": "Crud",
@@ -98,6 +80,13 @@ ALL = [
         "icon": "developer_mode",  # 🔥 MUITO BOM
         "role": "view_scaffold",
         "route": "view_scaffold",
+    },
+    {
+        # Test model with one field of every input type (schema / forms check)
+        "menu": "Testefield",
+        "icon": "science",
+        "role": "list_testefield",
+        "route": "list_testefield",
     }
 ]
 }

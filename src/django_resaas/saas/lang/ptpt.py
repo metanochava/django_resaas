@@ -1986,4 +1986,8 @@ key_value = {
     "Zoom in": "Aumentar zoom",
     "Fit to the window": "Ajustar à janela",
     "Actual size (100%)": "Tamanho real (100%)",
+    "Invalid JSON": "JSON inválido",
+    "Percentage must be between 0 and 100": "A percentagem deve estar entre 0 e 100",
+    "Invalid duration": "Duração inválida",
+    "Format: [days] HH:MM[:SS[.ffffff]]": "Formato: [dias] HH:MM[:SS[.ffffff]]",
 }
