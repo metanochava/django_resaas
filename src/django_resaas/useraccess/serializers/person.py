@@ -6,6 +6,7 @@ from django_resaas.useraccess.models.person import Person
 from django_resaas.serializers import BaseSerializer
 from django_resaas.saas.serializers.address import AddressSerializer
 from django_resaas.saas.serializers.user import UserSerializer
+from django_resaas.organizations.models.entity_user import EntityUser
 
 class PersonSerializer(BaseSerializer):
     # NOT a nested UserSerializer(source='user'): that dumps the user's theme/
@@ -22,6 +23,27 @@ class PersonSerializer(BaseSerializer):
     class Meta:
         model = Person
         fields = "__all__"
+
+    def validate(self, attrs):
+        attrs = super().validate(attrs)
+
+        # Linking a Person to a login account exposes that account's username,
+        # email and mobile (get_user_data). Only the request's own user or a
+        # member of the current Entity may be linked; never another Entity's user.
+        user = attrs.get("user")
+        request = self.context.get("request")
+
+        if user is None or request is None or request.user.is_superuser:
+            return attrs
+
+        if user.pk == request.user.pk:
+            return attrs
+
+        entity_id = getattr(request, "entity_id", None)
+        if entity_id and EntityUser.objects.filter(entity_id=entity_id, user_id=user.pk).exists():
+            return attrs
+
+        raise serializers.ValidationError({"user": "This user is not a member of the current entity."})
 
     def get_profile(self, obj):
         if not obj.user:

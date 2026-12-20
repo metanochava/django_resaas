@@ -472,10 +472,6 @@ class BaseAPIView(ResaasResponseMixin, SelectMixin, ModelViewSet):
             raise error if isinstance(error, PermissionDenied) else PermissionDenied(str(error))
 
         if not getattr(request, "tenant_context", None):
-            # Superusers (native Django superuser) pass without a ReSaaS context.
-            # Anonymous and non-superuser requests keep the 403.
-            if request.user.is_authenticated and request.user.is_superuser:
-                return
             raise PermissionDenied("RESAAS context is required.")
 
         ResaasContextService.validate_for_user(request.user, request.tenant_context)

@@ -34,6 +34,7 @@ from django_resaas.saas.core.utils import ok, fail, warn, all, clean_name, reord
 from django_resaas.saas.models.app import App
 from django_resaas.organizations.models.branch_user_group import BranchUserGroup
 from django_resaas.organizations.models.entity_user import EntityUser
+from django_resaas.organizations.models.entity_group import EntityGroup
 from django_resaas.organizations.models.entity import Entity
 from django_resaas.saas.core.utils.translate import Translate
 from django_resaas.saas.models.model_extra_action import ModelExtraAction
@@ -41,7 +42,7 @@ from django_resaas.fields import resaas_field_type
 from django_resaas.saas.management.apicommands.service.app_service import AppScaffoldService
 
 from django_resaas.saas.core.schema import  ResaasSchemaBuilder 
-from django_resaas.saas.core.base.field_access import get_field_permissions
+from django_resaas.saas.core.base.field_access import get_field_permissions, has_permission_cached
 from django_resaas.saas.core.utils.relation_preview import get_relation_preview_config
 
 # 🔧 Logger
@@ -951,6 +952,20 @@ class AppSchemaAPIView(ActionPermissionMixin, ExplicitAccessMixin, ModelViewSet)
         except LookupError:
             return fail(request, "model_not_found")
 
+        # Session, token and two-factor models have no schema for anyone.
+        if getattr(Model, "RESAAS", None) is None and Model._meta.label not in _PICKABLE_FRAMEWORK_MODELS:
+            return fail(request, "model_not_found")
+
+        # A model's schema is for those who may work with it in this context
+        # (view / change / add of the model). The native Django superuser passes.
+        if not request.user.is_superuser:
+            model_key = Model._meta.model_name
+            if not any(
+                has_permission_cached(request, f"{action}_{model_key}")
+                for action in ("view", "change", "add")
+            ):
+                raise drf_exceptions.PermissionDenied()
+
         fields = reorder_fields(
             _schema_fields(Model),
             ["id", "nid", "codigo", "code", "nome", "name", "person"],
@@ -965,6 +980,14 @@ class AppSchemaAPIView(ActionPermissionMixin, ExplicitAccessMixin, ModelViewSet)
 # Audit columns point to User on every model; being able to write a record
 # is not a reason to list the Entity's users.
 _AUDIT_FIELDS = {"created_by", "updated_by", "deleted_by"}
+
+
+# Framework models that relations pickers may list (no credentials in their rows).
+_PICKABLE_FRAMEWORK_MODELS = {
+    "django_resaas.Group",
+    "contenttypes.ContentType",
+    "auth.Permission",
+}
 
 
 def _relation_pick_codenames(Model):
@@ -1022,6 +1045,12 @@ class RelationsAPIView(APIView):
         app_label, model_name = model_str.split(".", 1)
         Model = _get_model(app_label, model_name)
 
+        # Only RESAAS models, plus the framework models that ordinary forms pick
+        # (group, content type, permission). Sessions, API tokens, two-factor and
+        # temporary-password rows are never listed: their __str__ is a credential.
+        if getattr(Model, "RESAAS", None) is None and Model._meta.label not in _PICKABLE_FRAMEWORK_MODELS:
+            raise Http404(f"model not found: {model_str}")
+
         qs = Model.objects.all()
 
         # Tenant + permission: this endpoint used to hand ANY model's rows to
@@ -1050,6 +1079,14 @@ class RelationsAPIView(APIView):
                 qs = qs.filter(
                     id__in=EntityUser.objects.filter(entity_id=entity_id).values("user_id")
                 )
+
+        # RESAAS Group rows are shared across Entities: a picker lists only the
+        # groups this Entity owns (EntityGroup), never another Entity's groups.
+        if Model._meta.label == "django_resaas.Group":
+            entity_id = getattr(request, "entity_id", None)
+            qs = qs.filter(
+                id__in=EntityGroup.objects.filter(entity_id=entity_id).values("group_id")
+            ) if entity_id else qs.none()
 
         from django.db.models import Q, CharField, TextField, EmailField
 
