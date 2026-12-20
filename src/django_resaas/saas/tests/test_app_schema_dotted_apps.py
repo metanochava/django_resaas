@@ -1,3 +1,4 @@
+from django_resaas.db import models
 """AppSchemaAPIView.list()/.retrieve()/.lookup() used to (or, for
 retrieve/lookup, would) compare a MY_APPS entry directly against
 `model._meta.app_label` - correct for a flat entry like "saude", but

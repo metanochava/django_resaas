@@ -1,3 +1,4 @@
+from django_resaas.db import models
 from django.contrib.auth.models import Permission
 from django.core.management.base import BaseCommand
 

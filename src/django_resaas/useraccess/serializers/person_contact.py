@@ -1,5 +1,5 @@
 from django_resaas.useraccess.models.person_contact import PersonContact
-from django_resaas.saas.core.base.serializers import BaseSerializer
+from django_resaas.serializers import BaseSerializer
 
 
 class PersonContactSerializer(BaseSerializer):

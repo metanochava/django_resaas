@@ -11,12 +11,10 @@ API keeps validating each request.
 """
 from django.conf import settings
 from django.contrib.contenttypes.models import ContentType
-from django.db import models
-
-from django_resaas.saas.core.base.models import TimeModel
+from django_resaas.db import models
 
 
-class Menu(TimeModel):
+class Menu(models.TimeModel):
     code = models.CharField(max_length=80, unique=True)
     name = models.CharField(max_length=120)
     label = models.CharField(max_length=120)
@@ -44,7 +42,7 @@ class Menu(TimeModel):
         return self.label or self.name or self.code
 
 
-class MenuItem(TimeModel):
+class MenuItem(models.TimeModel):
     GROUP = "group"
     RESOURCE = "resource"
     PAGE = "page"
@@ -93,7 +91,7 @@ class MenuItem(TimeModel):
         return self.label
 
 
-class MenuModule(TimeModel):
+class MenuModule(models.TimeModel):
     """A menu presented in these modules (an App). Empty = not restricted."""
 
     menu = models.ForeignKey(Menu, on_delete=models.CASCADE, related_name="modules")
@@ -105,7 +103,7 @@ class MenuModule(TimeModel):
         verbose_name_plural = "Menu modules"
 
 
-class MenuItemModule(TimeModel):
+class MenuItemModule(models.TimeModel):
     """Restricts one item to these modules. An item with none inherits its menu's."""
 
     item = models.ForeignKey(MenuItem, on_delete=models.CASCADE, related_name="modules")

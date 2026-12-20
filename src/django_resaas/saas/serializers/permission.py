@@ -1,7 +1,7 @@
 from rest_framework import serializers
 
 from django.contrib.auth.models import Permission
-from django_resaas.saas.core.base.serializers import BaseSerializer
+from django_resaas.serializers import BaseSerializer
 
 class PermissionSerializer(BaseSerializer):
     # the module (Django app label) of the permission: the Permissions modal

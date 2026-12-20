@@ -1,3 +1,4 @@
+from django_resaas.db import models
 import pathlib
 import sys
 from django.core.management.base import BaseCommand, CommandError

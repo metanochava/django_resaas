@@ -1,11 +1,10 @@
 import uuid
 
-from django.db import models
+from django_resaas.db import models
 from django.contrib.contenttypes.models import ContentType
-from django_resaas.saas.core.base.models import TimeModel
 
 
-class EntityGroup(TimeModel):
+class EntityGroup(models.TimeModel):
     entity = models.ForeignKey('organizations.Entity', on_delete=models.CASCADE)
     group = models.ForeignKey('django_resaas.Group', on_delete=models.CASCADE)
     

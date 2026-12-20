@@ -1,10 +1,9 @@
 import uuid
-from django.db import models
+from django_resaas.db import models
 from django_resaas.saas.models.language import Language
-from django_resaas.saas.core.base.models import TimeModel
 
 
-class Translation(TimeModel):
+class Translation(models.TimeModel):
     language = models.ForeignKey(Language, on_delete=models.CASCADE)
     chave = models.TextField(null=True, blank=True)
     translation = models.TextField(null=True, blank=True)

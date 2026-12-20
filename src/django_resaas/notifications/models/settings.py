@@ -1,9 +1,7 @@
-from django.db import models
-
-from django_resaas.saas.core.base.models import TimeModel
+from django_resaas.db import models
 
 
-class NotificationSettings(TimeModel):
+class NotificationSettings(models.TimeModel):
     """The System -> Entity -> Branch(optional) channel-enable layer.
 
     One row: the entity-wide default (branch=null). An optional second

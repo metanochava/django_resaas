@@ -1,4 +1,4 @@
-from django_resaas.saas.core.base.views import BaseAPIView, register_view
+from django_resaas.views import BaseAPIView, register_view
 from rest_framework.response import Response
 from rest_framework import status
 from django.contrib.auth import get_user_model

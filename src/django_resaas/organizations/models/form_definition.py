@@ -1,9 +1,7 @@
-from django.db import models
-
-from django_resaas.saas.core.base.models import TimeModel
+from django_resaas.db import models
 
 
-class FormDefinition(TimeModel):
+class FormDefinition(models.TimeModel):
     """One layer of a form (saas/core/forms): a versioned definition of `key`
     for the platform, an entity type, an Entity or a Branch. The resolved form
     merges the latest published version of each layer, most general first

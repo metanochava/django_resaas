@@ -1,3 +1,4 @@
+from django_resaas.db import models
 import os
 import re
 from dataclasses import dataclass
@@ -26,7 +27,7 @@ from rest_framework.permissions import IsAdminUser
 from django_resaas.saas.core.decorators.action import resaas_action
 
 from django_resaas.saas.models.model_extra_action import ModelExtraAction
-from django_resaas.saas.core.base.views import registerView
+from django_resaas.views import registerView
 from django_resaas.saas.core.utils import all, ok, fail, warn, clean_class_name, clean_file_name, safe_write, clean_lower
 from django_resaas.saas.management.apicommands.service import code_validator
 
@@ -123,11 +124,10 @@ class Field:
 def build_model(module, model, fields, extra_perms):
 
     lines = [
-        "from django.db import models",
-        "from django_resaas.saas.core.base.models import BaseModel",
+        "from django_resaas.db import models",
         "from django_resaas.saas.core.utils import upload_path",
         '',
-        f"class {model}(BaseModel):",
+        f"class {model}(models.BaseModel):",
     ]
 
     for f in fields:
@@ -181,9 +181,6 @@ def build_model(module, model, fields, extra_perms):
             else:
                 opts.append(f"default_currency='MZN'")
 
-            if lines[0] != "from djmoney.models.fields import MoneyField":
-                lines.insert(0, "from djmoney.models.fields import MoneyField")
-
 
         if f.type in ["ImageField", "FileField"]:
             opts.append(f'upload_to=upload_path()')
@@ -206,14 +203,9 @@ def build_model(module, model, fields, extra_perms):
             rel = f"{f.relation}"
             opts.insert(0, f"'{rel}'")
 
-        if f.type == "MoneyField":
-            lines.append(
-                f"    {f.name.lower()} = {f.type}({', '.join(opts)})"
-            )
-        else:
-            lines.append(
-                f"    {f.name.lower()} = models.{f.type}({', '.join(opts)})"
-            )
+        lines.append(
+            f"    {f.name.lower()} = models.{f.type}({', '.join(opts)})"
+        )
 
     # META PERMS
     if extra_perms:
@@ -295,7 +287,7 @@ class {model}Serializer(BaseSerializer):
 
 def build_view(module, model):
     return f"""
-from django_resaas.saas.core.base.views import BaseAPIView, register_view
+from django_resaas.views import BaseAPIView, register_view
 from {module}.models.{clean_file_name(model)} import {clean_class_name(model)}
 from {module}.serializers.{clean_file_name(model)} import {clean_class_name(model)}Serializer
 

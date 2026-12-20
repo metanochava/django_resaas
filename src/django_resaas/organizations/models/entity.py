@@ -1,8 +1,6 @@
-from django.db import models
+from django_resaas.db import models
 
 from django_resaas.saas.models.two_factor_policy import policy_field
-
-from django_resaas.saas.core.base.models import TimeModel
 
 
 def logo_path(instance, file_name):
@@ -12,7 +10,7 @@ def logo_path(instance, file_name):
     return f'{entity_type}/{entity}/{file_name}'
 
 
-class Entity(TimeModel):
+class Entity(models.TimeModel):
 
     # two-factor rule of this level (see TwoFactorPolicy / two_factor_service)
     two_factor_policy = policy_field()

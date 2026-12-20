@@ -1,10 +1,9 @@
-from django.db import models
-from django_resaas.saas.core.base.models import BaseModel
+from django_resaas.db import models
 from django_resaas.workflow.models.workflow_instance import WorkflowInstance
 from django_resaas.workflow.models.workflow_step import WorkflowStep
 
 
-class WorkflowDecision(BaseModel):
+class WorkflowDecision(models.BaseModel):
     """An approval or rejection of one step by one user (once per step)."""
 
     DECISION_APPROVE = "approve"

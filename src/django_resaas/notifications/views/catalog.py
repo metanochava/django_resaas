@@ -2,7 +2,7 @@ from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
-from django_resaas.saas.core.base.views import register_view
+from django_resaas.views import register_view
 from django_resaas.notifications.enums import Category, Channel, Priority
 from django_resaas.notifications.models import NotificationRule
 from django_resaas.saas.core.events.lifecycle import lifecycle_event_catalogue

@@ -1,4 +1,4 @@
-from django_resaas.saas.core.base.views import BaseAPIView, registerView
+from django_resaas.views import BaseAPIView, registerView
 from django_resaas.workflow.models import WorkflowStep
 from django_resaas.workflow.serializers import WorkflowStepSerializer
 

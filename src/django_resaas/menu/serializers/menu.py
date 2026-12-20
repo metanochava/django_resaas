@@ -2,7 +2,7 @@ from rest_framework import serializers
 
 from django_resaas.saas.models.app import App
 
-from django_resaas.saas.core.base.serializers import BaseSerializer
+from django_resaas.serializers import BaseSerializer
 from django_resaas.menu.models.menu import Menu, MenuItem
 
 

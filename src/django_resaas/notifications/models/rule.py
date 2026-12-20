@@ -1,10 +1,9 @@
-from django.db import models
+from django_resaas.db import models
 
-from django_resaas.saas.core.base.models import TimeModel
 from django_resaas.notifications.enums import Category, Channel, Priority
 
 
-class NotificationRule(TimeModel):
+class NotificationRule(models.TimeModel):
     """A single (event, channel) wiring: who gets notified, under what
     conditions, through which channel, using which template.
 

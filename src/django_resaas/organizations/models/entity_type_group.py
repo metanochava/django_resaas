@@ -1,8 +1,7 @@
-from django.db import models
-from django_resaas.saas.core.base.models import TimeModel
+from django_resaas.db import models
 
 
-class EntityTypeGroup(TimeModel):
+class EntityTypeGroup(models.TimeModel):
     entity_type = models.ForeignKey(
         "organizations.EntityType",
         on_delete=models.CASCADE,

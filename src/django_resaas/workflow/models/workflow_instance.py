@@ -1,11 +1,10 @@
-from django.db import models
+from django_resaas.db import models
 from django.db.models import Q
-from django_resaas.saas.core.base.models import BaseModel
 from django_resaas.workflow.models.workflow_definition import WorkflowDefinition
 from django_resaas.workflow.models.workflow_step import WorkflowStep
 
 
-class WorkflowInstance(BaseModel):
+class WorkflowInstance(models.BaseModel):
     """One run of a definition for one object (target_model + object_id)."""
 
     STATUS_PENDING = "pending"

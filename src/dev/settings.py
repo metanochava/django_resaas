@@ -43,6 +43,7 @@ MY_APPS = [
     'django_resaas.settings',
     'django_resaas.menu',
     'django_resaas.workflow',
+    'django_resaas.money',
     "dev.demo",
 ]
 
@@ -50,7 +51,6 @@ MY_APPS = [
     
 INSTALLED_APPS = MY_APPS + [
 
-    'djmoney',
 
     'django_resaas.saas.admin_config.ResaasAdminConfig',
     'django.contrib.auth',

@@ -1,5 +1,4 @@
-from django.db import models
-from django_resaas.saas.core.base.models import TimeModel
+from django_resaas.db import models
 
 
 class ManagedBy(models.TextChoices):
@@ -7,7 +6,7 @@ class ManagedBy(models.TextChoices):
     MANUAL = "manual", "Manual"
 
 
-class ModelExtraAction(TimeModel):
+class ModelExtraAction(models.TimeModel):
 
     # IDENTIDADE - these three together are the row's logical identity
     # (see the UniqueConstraint below), so a row missing any of them

@@ -1,7 +1,7 @@
 
 from django_resaas.documents.models.document import DocumentType
 from django_resaas.documents.serializers.document_type import DocumentTypeSerializer
-from django_resaas.saas.core.base.views import BaseAPIView, registerView
+from django_resaas.views import BaseAPIView, registerView
 
 
 @registerView('documenttypes')

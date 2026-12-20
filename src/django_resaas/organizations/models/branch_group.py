@@ -1,9 +1,8 @@
 
-from django.db import models
+from django_resaas.db import models
 from django_resaas.saas.models.group import Group
-from django_resaas.saas.core.base.models import TimeModel
 
-class BranchGroup(TimeModel):
+class BranchGroup(models.TimeModel):
     branch = models.ForeignKey('organizations.Branch', on_delete=models.CASCADE)
     group = models.ForeignKey(Group, on_delete=models.CASCADE)
 

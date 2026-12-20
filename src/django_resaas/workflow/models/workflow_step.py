@@ -1,10 +1,9 @@
-from django.db import models
+from django_resaas.db import models
 from django.db.models import Q
-from django_resaas.saas.core.base.models import BaseModel
 from django_resaas.workflow.models.workflow_definition import WorkflowDefinition
 
 
-class WorkflowStep(BaseModel):
+class WorkflowStep(models.BaseModel):
     """A step of a definition: who may decide it is given by a PERMISSION
     (effective permissions of the user's active profile), never by a group
     name; required_approvals distinct users must approve it."""

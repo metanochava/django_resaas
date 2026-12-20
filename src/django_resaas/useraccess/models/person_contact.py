@@ -1,8 +1,7 @@
 import uuid
-from django.db import models
-from django_resaas.saas.core.base.models import TimeModel
+from django_resaas.db import models
 
-class PersonContact(TimeModel):
+class PersonContact(models.TimeModel):
     id=models.UUIDField(primary_key=True,default=uuid.uuid4,editable=False)
     person=models.ForeignKey("useraccess.Person",on_delete=models.CASCADE,related_name="contacts")
     name=models.CharField(max_length=200)

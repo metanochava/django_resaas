@@ -1,9 +1,8 @@
 import uuid
-from django.db import models
-from django_resaas.saas.core.base.models import TimeModel
+from django_resaas.db import models
 
 
-class File(TimeModel):
+class File(models.TimeModel):
     class RESAAS:
         endpoint = "django_resaas/files"
 
@@ -47,7 +46,6 @@ class File(TimeModel):
 
     class Meta:
         permissions = ()
-
 
 
     def __str__(self):

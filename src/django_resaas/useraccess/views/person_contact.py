@@ -1,5 +1,5 @@
 from django_resaas.useraccess.models.person_contact import PersonContact
-from django_resaas.saas.core.base.views import BaseAPIView, registerView
+from django_resaas.views import BaseAPIView, registerView
 
 from django_resaas.useraccess.serializers.person_contact import (
     PersonContactSerializer,

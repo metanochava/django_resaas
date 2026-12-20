@@ -1,9 +1,7 @@
-from django.db import models
-
-from django_resaas.saas.core.base.models import TimeModel
+from django_resaas.db import models
 
 
-class NotificationTemplate(TimeModel):
+class NotificationTemplate(models.TimeModel):
     """A rendered-per-language message template for one NotificationRule.
 
     Same structural reasoning as NotificationRule: TimeModel + explicit

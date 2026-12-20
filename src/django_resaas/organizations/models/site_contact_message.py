@@ -1,10 +1,8 @@
 from django.conf import settings
-from django.db import models
-
-from django_resaas.saas.core.base.models import TimeModel
+from django_resaas.db import models
 
 
-class SiteContactMessage(TimeModel):
+class SiteContactMessage(models.TimeModel):
     """A message sent through the contact form of an Entity's public site.
 
     The Entity comes from the site the visitor is on (the request Origin

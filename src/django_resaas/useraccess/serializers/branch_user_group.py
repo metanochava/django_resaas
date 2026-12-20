@@ -5,7 +5,7 @@ from rest_framework import serializers
 from django_resaas.organizations.models.branch_user_group import BranchUserGroup
 from django_resaas.organizations.models.entity_group import EntityGroup
 from django_resaas.organizations.models.entity_user import EntityUser
-from django_resaas.saas.core.base.serializers import BaseSerializer
+from django_resaas.serializers import BaseSerializer
 
 
 class BranchUserGroupSerializer(BaseSerializer):

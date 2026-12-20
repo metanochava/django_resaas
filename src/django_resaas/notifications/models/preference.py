@@ -1,10 +1,9 @@
-from django.db import models
+from django_resaas.db import models
 
-from django_resaas.saas.core.base.models import TimeModel
 from django_resaas.notifications.enums import Category, Channel
 
 
-class NotificationPreference(TimeModel):
+class NotificationPreference(models.TimeModel):
     """A recipient's explicit choice for one (channel, category) pair.
 
     The recipient is NOT assumed to be a User - `recipient_type` +

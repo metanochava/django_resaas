@@ -21,7 +21,7 @@ from django_resaas.saas.models.language import Language
 from django_resaas.saas.core.utils.translate import get_translations
 from django_resaas.saas.serializers.language import LanguageSerializer
 
-from django_resaas.saas.core.base.views import BaseAPIView
+from django_resaas.views import BaseAPIView
 
 class LanguageAPIView(ActionPermissionMixin, ExplicitAccessMixin, viewsets.ModelViewSet):
     # PUBLIC (explicit, READ only): needed by the login screen before there is a session

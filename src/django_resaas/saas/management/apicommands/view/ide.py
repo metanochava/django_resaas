@@ -24,7 +24,7 @@ from django_resaas.saas.core.decorators.action import resaas_action
 from rest_framework.permissions import IsAdminUser
 from rest_framework.viewsets import ViewSet
 
-from django_resaas.saas.core.base.views import registerView
+from django_resaas.views import registerView
 from django_resaas.saas.core.utils import all, fail, ok
 from django_resaas.saas.management.apicommands.service import (
     code_validator,

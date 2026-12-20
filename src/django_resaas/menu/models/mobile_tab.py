@@ -1,9 +1,7 @@
-from django.db import models
-
-from django_resaas.saas.core.base.models import TimeModel
+from django_resaas.db import models
 
 
-class _MobileTab(TimeModel):
+class _MobileTab(models.TimeModel):
     """A tab of the bottom bar shown on phone-sized screens instead of the
     footer (WhatsApp-like). Shown only to a profile whose effective
     permissions include `permission`, while `app` is active for the Entity

@@ -20,7 +20,7 @@ from rest_framework.test import APIClient
 from rest_framework.views import APIView
 
 from django_resaas.saas.core.base.response_mixin import ResaasResponseMixin
-from django_resaas.saas.core.base.views import BaseAPIView
+from django_resaas.views import BaseAPIView
 
 pytestmark = pytest.mark.django_db
 

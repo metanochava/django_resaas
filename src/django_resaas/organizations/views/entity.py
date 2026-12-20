@@ -60,7 +60,7 @@ from django_resaas.saas.core.utils import ok
 
 
 from django_resaas.saas.core.services.disc_manager import DiskManegarService
-from django_resaas.saas.core.base.views import BaseAPIView, registerView
+from django_resaas.views import BaseAPIView, registerView
 from django_resaas.saas.core.services import qr_card_service
 from django_resaas.saas.core.base.permissions import hasPermission, isPermited
 from django_resaas.saas.core.decorators.action import resaas_action

@@ -6,7 +6,7 @@ from rest_framework.response import Response
 from rest_framework.throttling import SimpleRateThrottle
 from rest_framework.views import APIView
 
-from django_resaas.saas.core.base.views import BaseAPIView, registerView
+from django_resaas.views import BaseAPIView, registerView
 from django_resaas.saas.core.exceptions import ResaasAPIException
 from django_resaas.saas.core.services import site_service
 from django_resaas.saas.serializers.site_contact_message import (

@@ -1,6 +1,6 @@
 from rest_framework import status
 
-from django_resaas.saas.core.base.views import BaseAPIView, register_view
+from django_resaas.views import BaseAPIView, register_view
 from django_resaas.saas.core.exceptions import ResaasAPIException
 from django_resaas.saas.core.services import group_access_service
 

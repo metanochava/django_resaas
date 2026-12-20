@@ -2,7 +2,7 @@ import re
 
 from rest_framework import serializers
 
-from django_resaas.saas.core.base.serializers import BaseSerializer
+from django_resaas.serializers import BaseSerializer
 from django_resaas.settings.models.theme import Theme
 from django_resaas.settings.models.theme_surface import ThemeSurface
 from django_resaas.settings.models.typography import Typography

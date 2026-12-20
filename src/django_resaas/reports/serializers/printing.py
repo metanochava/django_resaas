@@ -1,7 +1,7 @@
 from django.db import transaction
 from rest_framework import serializers
 
-from django_resaas.saas.core.base.serializers import BaseSerializer
+from django_resaas.serializers import BaseSerializer
 from django_resaas.saas.core.printing import registry
 from django_resaas.reports.models.printer import Printer
 

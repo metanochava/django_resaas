@@ -1,10 +1,9 @@
-from django.db import models
+from django_resaas.db import models
 
 from django_resaas.useraccess.models.user import User
 
-from django_resaas.saas.core.base.models import TimeModel
 
-class AuditLog(TimeModel):
+class AuditLog(models.TimeModel):
     user = models.ForeignKey(User, on_delete=models.SET_NULL, null=True)
     action = models.CharField(max_length=50)
     model = models.CharField(max_length=105)

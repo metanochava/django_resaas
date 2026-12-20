@@ -1,4 +1,4 @@
-from django_resaas.saas.core.base.views import BaseAPIView, registerView
+from django_resaas.views import BaseAPIView, registerView
 
 from dev.demo.models import Agreement, Category, Member, Product, Rate, Visit
 from dev.demo.serializers import (
