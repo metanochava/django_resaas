@@ -1,7 +1,7 @@
 import uuid
 
 from django.conf import settings
-from django.db import models
+from django_resaas.db import models
 
 from django_resaas.saas.core.base.plain_refs import plain_id_reference
 

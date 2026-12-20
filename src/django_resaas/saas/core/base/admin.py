@@ -1,5 +1,5 @@
 from django.contrib import admin
-from django.db import models
+from django_resaas.db import models
 from django.utils import timezone
 
 from django_resaas.saas.core.utils.translate import Translate

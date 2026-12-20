@@ -1,6 +1,6 @@
 import uuid
 
-from django.db import models
+from django_resaas.db import models
 from django.contrib.auth.models import Permission
 
 class Group(models.Model):

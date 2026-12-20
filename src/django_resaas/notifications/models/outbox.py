@@ -1,7 +1,6 @@
-from django.db import models
+from django_resaas.db import models
 from django.utils import timezone
 
-from django_resaas.saas.core.base.models import BaseModel
 from django_resaas.notifications.enums import (
     Category,
     Channel,
@@ -25,7 +24,7 @@ def assert_transition(old_status, new_status):
         )
 
 
-class NotificationOutbox(BaseModel):
+class NotificationOutbox(models.BaseModel):
     """A durable, at-least-once intention to send one notification.
 
     Extends BaseModel (not TimeModel like the config models) on purpose:

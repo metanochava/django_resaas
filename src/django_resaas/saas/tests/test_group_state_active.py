@@ -1,3 +1,4 @@
+from django_resaas.db import models
 """Same bug class as test_entity_apps_models_scope.py's addApp/addModel
 fix: any get_or_create()/create() on a TimeModel subclass (state
 defaults to "Inactive" - see core/base/models.py) that omits `state=`,

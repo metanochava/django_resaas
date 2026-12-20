@@ -1,11 +1,10 @@
-from django.db import models
+from django_resaas.db import models
 
-from django_resaas.saas.core.base.models import TimeModel
 from django_resaas.notifications.crypto import decrypt_config, encrypt_config
 from django_resaas.notifications.enums import Channel
 
 
-class NotificationProviderCredential(TimeModel):
+class NotificationProviderCredential(models.TimeModel):
     """A channel's provider credentials, at one of three levels:
 
     - branch override: entity + branch;

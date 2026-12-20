@@ -2,7 +2,7 @@ from django.apps import apps
 from django.contrib.auth.models import Permission
 from rest_framework import serializers
 
-from django_resaas.saas.core.base.serializers import BaseSerializer
+from django_resaas.serializers import BaseSerializer
 from django_resaas.menu.models.mobile_tab import EntityMobileTab, EntityTypeMobileTab
 
 

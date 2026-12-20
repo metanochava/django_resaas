@@ -2,14 +2,6 @@
 # Python standard library
 # =========================
 from django_resaas.saas.core.base.access import ActionPermissionMixin, ExplicitAccessMixin
-import importlib
-
-
-# =========================
-# Django
-# =========================
-from django.apps import apps
-from django.core.cache import cache
 
 
 # =========================
@@ -26,10 +18,10 @@ from rest_framework.response import Response
 # Local application
 # =========================
 from django_resaas.saas.models.language import Language
-from django_resaas.saas.models.translation import Translation
+from django_resaas.saas.core.utils.translate import get_translations
 from django_resaas.saas.serializers.language import LanguageSerializer
 
-from django_resaas.saas.core.base.views import BaseAPIView
+from django_resaas.views import BaseAPIView
 
 class LanguageAPIView(ActionPermissionMixin, ExplicitAccessMixin, viewsets.ModelViewSet):
     # PUBLIC (explicit, READ only): needed by the login screen before there is a session
@@ -99,34 +91,8 @@ class LanguageAPIView(ActionPermissionMixin, ExplicitAccessMixin, viewsets.Model
 
     @resaas_action(detail=True, methods=["GET"])
     def translations(self, request, *args, **kwargs):
-        CACHE_TIMEOUT = 1 * 20  # 1 hora
-
+        # the same dictionary Translate.tdc uses (one builder, one cache)
         language = self.get_object()
-        lang_code = str(language.code).lower().replace("-", "")
-        cache_key = f"translation:{lang_code}"
-
-        cached = cache.get(cache_key)
-        if cached is not None:
-            return Response(cached, status=status.HTTP_200_OK)
-
-        traducoes = {}
-
-        # Base de dados
-        for item in Translation.objects.filter(language_id=language.id):
-            traducoes[item.chave] = item.translation
-
-        # Módulos lang/*.py
-        for app in apps.get_app_configs():
-            module_name = f"{app.name}.lang.{lang_code}"
-
-            try:
-                app = importlib.import_module(module_name)
-            except ModuleNotFoundError:
-                continue
-
-            if hasattr(app, "key_value"):
-                traducoes.update(app.key_value)
-
-        cache.set(cache_key, traducoes, CACHE_TIMEOUT)
+        traducoes, _ = get_translations(language.id, language.code)
 
         return Response(traducoes, status=status.HTTP_200_OK)

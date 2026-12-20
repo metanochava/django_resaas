@@ -1,10 +1,8 @@
 from django.core.validators import MinValueValidator, MaxValueValidator
-from django.db import models
-
-from django_resaas.saas.core.base.models import TimeModel
+from django_resaas.db import models
 
 
-class Theme(TimeModel):
+class Theme(models.TimeModel):
     name = models.CharField(max_length=100)
 
     # =========================================================

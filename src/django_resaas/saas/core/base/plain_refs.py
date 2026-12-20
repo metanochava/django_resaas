@@ -2,7 +2,7 @@
 database column holds only its id (no foreign key).
 
 Used where a FK would create a migration cycle between apps (for example
-useraccess.User preferences, organizations.Person): the target app depends
+useraccess.User preferences, useraccess.Person): the target app depends
 on the model that declares the reference, so the FK is replaced by an id.
 """
 

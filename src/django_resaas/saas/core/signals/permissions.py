@@ -1,3 +1,4 @@
+from django_resaas.db import models
 # ==========================================================
 # IMPORTS
 # ==========================================================
@@ -133,6 +134,18 @@ def create_model_permissions(sender, **kwargs):
     if not EntityType.objects.exists():
         return
 
+    # Every content type in one query, read from the database: the content-type
+    # cache can hold ids that a rolled-back transaction (tests, failed runs) removed.
+    db_content_types = {(ct.app_label, ct.model): ct for ct in ContentType.objects.all()}
+
+    def content_type_of(model):
+        key = (model._meta.app_label, model._meta.model_name)
+        ct = db_content_types.get(key)
+        if ct is None:
+            ct, _ = ContentType.objects.get_or_create(app_label=key[0], model=key[1])
+            db_content_types[key] = ct
+        return ct
+
     # ------------------------------------------------------
     # APPS PERMITIDAS
     # ------------------------------------------------------
@@ -197,7 +210,7 @@ def create_model_permissions(sender, **kwargs):
         if model._meta.proxy:
             continue
 
-        ct = ContentType.objects.get_for_model(model)
+        ct = content_type_of(model)
 
         for codename, label in [
             ("view", "Can view"),       # Nativo

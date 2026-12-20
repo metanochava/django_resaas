@@ -1,14 +1,13 @@
 from django.core.validators import MinValueValidator, MaxValueValidator
-from django.db import models
+from django_resaas.db import models
 
-from django_resaas.saas.core.base.models import TimeModel
 
 # =========================================================
 # TYPOGRAPHY
 # =========================================================
 
 
-class Typography(TimeModel):
+class Typography(models.TimeModel):
 
     FONT_FAMILY_CHOICES = [
         ("Roboto", "Roboto"),

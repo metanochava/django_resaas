@@ -1,9 +1,7 @@
-from django.db import models
-
-from django_resaas.saas.core.base.models import TimeModel
+from django_resaas.db import models
 
 
-class LayoutSetting(TimeModel):
+class LayoutSetting(models.TimeModel):
 
     LOGIN_POSITION_CHOICES = [
         ('top-left', 'Top Left'),

@@ -1,6 +1,5 @@
-from django.db import models
+from django_resaas.db import models
 
-from django_resaas.saas.core.base.models import TimeModel
 
 # =========================================================
 # ANIMATION SETTING
@@ -25,7 +24,7 @@ from django_resaas.saas.core.base.models import TimeModel
 # com choices, não BooleanField.
 
 
-class AnimationSetting(TimeModel):
+class AnimationSetting(models.TimeModel):
 
     ANIMATION_SPEED_CHOICES = [
         ('slow', 'Slow'),

@@ -1,7 +1,7 @@
 from rest_framework import serializers
 
 from django_resaas.saas.models.group import Group
-from django_resaas.saas.core.base.serializers import BaseSerializer
+from django_resaas.serializers import BaseSerializer
 from django_resaas.saas.core.menus import menu_roles
 
 class GroupSerializer(BaseSerializer):

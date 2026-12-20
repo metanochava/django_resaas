@@ -1,9 +1,8 @@
 
 
-from django.db import models
-from django_resaas.saas.core.base.models import TimeModel
+from django_resaas.db import models
 
-class App(TimeModel):
+class App(models.TimeModel):
     name = models.CharField(max_length=100, null=True)
     # what the module is for, shown on the Modules page (list_app)
     description = models.TextField(null=True, blank=True)

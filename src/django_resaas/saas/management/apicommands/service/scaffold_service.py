@@ -68,8 +68,8 @@ class ScaffoldService:
                 parent = p.parent
                 if not any(parent.iterdir()):
                     parent.rmdir()
-            except Exception:
-                pass
+            except OSError:
+                logger.warning("Could not remove %s during the rollback", file, exc_info=True)
 
     
     def create_model(self, module_path, module, name, fields, dry_run=False):

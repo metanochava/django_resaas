@@ -1,4 +1,4 @@
-from django_resaas.saas.core.base.views import BaseAPIView, register_view
+from django_resaas.views import BaseAPIView, register_view
 
 from django_resaas.notifications.models import NotificationSettings
 from django_resaas.notifications.serializers import NotificationSettingsSerializer

@@ -1,10 +1,9 @@
-from django.db import models
+from django_resaas.db import models
 
-from django_resaas.saas.core.base.models import BaseModel
 from django_resaas.notifications.enums import ErrorType
 
 
-class NotificationDeliveryAttempt(BaseModel):
+class NotificationDeliveryAttempt(models.BaseModel):
     """One historical record per attempt to deliver a NotificationOutbox.
 
     Extends BaseModel for the same reason NotificationOutbox does - it is

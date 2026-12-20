@@ -25,7 +25,7 @@ needs model-specific knowledge.
 import logging
 
 from django.core.exceptions import FieldDoesNotExist
-from django.db import models
+from django_resaas.db import models
 
 from django_resaas.saas.core.base.mixins.serializer.file_fields import FileFieldsMixin
 

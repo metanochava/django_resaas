@@ -1,10 +1,8 @@
 from django.conf import settings
-from django.db import models
-
-from django_resaas.saas.core.base.models import TimeModel
+from django_resaas.db import models
 
 
-class FormDraft(TimeModel):
+class FormDraft(models.TimeModel):
     """What a user typed in a form before submitting it (autosave) - temporary
     state, never business data: the submission goes to the domain endpoint.
     One per user, Entity, form and context (e.g. the record being edited)."""

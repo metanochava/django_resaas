@@ -1,6 +1,6 @@
 import os
 import mimetypes
-from django.db import models
+from django_resaas.db import models
 from django_resaas.saas.core.utils.full_path import FullPath
 
 

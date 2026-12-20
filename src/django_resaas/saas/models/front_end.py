@@ -1,5 +1,5 @@
 import uuid
-from django.db import models
+from django_resaas.db import models
 
 
 class FrontEnd(models.Model):

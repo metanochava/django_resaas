@@ -14,7 +14,6 @@ pyotp
 qrcode[pil]>=7.4.2
 python-barcode==0.15.1
 weasyprint
-django-money
 python-dotenv
 django-cors-headers
 psycopg[binary]

@@ -1,7 +1,6 @@
-from django.db import models
-from django_resaas.saas.core.base.models import TimeModel
+from django_resaas.db import models
 
-class CorsAllowedOrigin(TimeModel):
+class CorsAllowedOrigin(models.TimeModel):
     origin = models.URLField(unique=True)
     def __str__(self):
         return self.origin

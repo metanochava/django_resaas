@@ -29,6 +29,7 @@ from django_resaas.saas.views.logins import LoginsAPIView
 from django_resaas.saas.views.logout import LogoutAPIView
 from django_resaas.saas.views.sso import SsoCodeAPIView, SsoLogoutAPIView, SsoRedirectCheckAPIView, SsoTokenAPIView
 from django_resaas.saas.views.me import MeAPIView
+from django_resaas.saas.views.testefield import TestefieldAPIView  # registers 'testefields' (test model)
 from django_resaas.saas.views.verify_email import VerifyEmail
 from django_resaas.saas.views.change_password_email import ChangePasswordEmailAPIView
 from django_resaas.saas.views.change_password_mobile import ChangePasswordMobileAPIView

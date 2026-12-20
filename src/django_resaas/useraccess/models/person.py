@@ -1,8 +1,7 @@
 import uuid
 from datetime import date
-from django.db import models
+from django_resaas.db import models
 from django.contrib.contenttypes.fields import GenericRelation
-from django_resaas.saas.core.base.models import TimeModel
 from django_resaas.saas.core.base.mixins.address import AddressMixin
 from django_resaas.saas.core.base.plain_refs import plain_id_reference
 
@@ -10,7 +9,7 @@ def person_photo_path(instance,file_name):
     return f"images/persons/{instance.id}/{file_name}"
 
 
-class Person(AddressMixin,TimeModel):
+class Person(AddressMixin,models.TimeModel):
     GENDER_CHOICES=[("M","Masculine"),("F","Feminine"),("O","Others")]
     MARITAL_STATUS_CHOICES=[("single","Single"),("married","Married"),("divorced","Divorced"),("widowed","Widowed"),("other","Other")]
     BLOOD_TYPE_CHOICES=[
@@ -49,8 +48,8 @@ class Person(AddressMixin,TimeModel):
 
     email=models.EmailField(null=True,blank=True,unique=True)
     secondary_email=models.EmailField(null=True,blank=True)
-    phone=models.CharField(max_length=30,null=True,blank=True)
-    alternative_phone=models.CharField(max_length=30,null=True,blank=True)
+    phone=models.PhoneNumberField(max_length=30,null=True,blank=True)
+    alternative_phone=models.PhoneNumberField(max_length=30,null=True,blank=True)
     occupation=models.CharField(max_length=150,null=True,blank=True)
     # the type of the person's identity document (e.g. BI): the first document
     # of the person intake form takes it, and it is the document the health
@@ -86,6 +85,8 @@ class Person(AddressMixin,TimeModel):
         indexes=[models.Index(fields=["name"]),models.Index(fields=["surname"]),models.Index(fields=["email"]),models.Index(fields=["phone"])]
 
     class RESAAS:
+        # the router mounts it under django_resaas/ (see urls.py), not under the app label
+        endpoint="django_resaas/persons"
         label_field="full_name"
         search_fields=["name","surname","full_name","preferred_name","email","phone"]
         # relation pickers show a Person as a card (see core/utils/relation_preview.py)

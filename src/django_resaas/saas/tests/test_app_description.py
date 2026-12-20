@@ -2,7 +2,7 @@
 from the Modules page (list_app) through AppAPIView."""
 import pytest
 
-from django.db import models
+from django_resaas.db import models
 
 from django_resaas.saas.models.app import App
 

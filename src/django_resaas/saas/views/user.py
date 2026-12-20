@@ -37,7 +37,7 @@ from django.db import transaction
 from django_resaas.saas.core.entitlements import has_module, require_capacity
 from django.core.exceptions import ValidationError as DjangoValidationError
 
-from django_resaas.saas.core.base.views import BaseAPIView
+from django_resaas.views import BaseAPIView
 from django_resaas.saas.core.base.response_mixin import ResaasResponseMixin
 from django_resaas.saas.core.services.group_access_service import require_permission
 

@@ -42,7 +42,7 @@ from django_resaas.settings.serializers.layout_setting import LayoutSettingSeria
 
 from django_resaas.organizations.models.entity_type_group import EntityTypeGroup  # 🔥 NOVO
 from django_resaas.organizations.models.entity_group import EntityGroup
-from django_resaas.saas.core.base.views import BaseAPIView
+from django_resaas.views import BaseAPIView
 from django_resaas.saas.core.utils.sub_object_put import apply_sub_object_put
 
 

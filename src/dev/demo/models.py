@@ -1,9 +1,7 @@
-from django.db import models
-
-from django_resaas.saas.core.base.models import BaseModel
+from django_resaas.db import models
 
 
-class Product(BaseModel):
+class Product(models.BaseModel):
     """
     Deliberately tiny - the point of this app is to demonstrate the
     framework's own conventions (multi-tenancy, soft delete, RESAAS schema),
@@ -13,6 +11,10 @@ class Product(BaseModel):
     name = models.CharField(max_length=150)
     sku = models.CharField(max_length=50)
     price = models.DecimalField(max_digits=10, decimal_places=2)
+    color = models.ColorField(default="#2196F3")
+    list_price = models.MoneyField(max_digits=12, decimal_places=2, default_currency="MZN", default=0)
+    discount = models.PercentageField(default=0)
+    supplier_phone = models.PhoneNumberField(blank=True, default="")
 
     class Meta:
         ordering = ["-created_at"]
@@ -35,7 +37,7 @@ class Product(BaseModel):
 # ---------------------------------------------------------------------------
 
 
-class Category(BaseModel):
+class Category(models.BaseModel):
     name = models.CharField(max_length=150)
     code = models.CharField(max_length=50, blank=True)
     description = models.TextField(null=True, blank=True)
@@ -52,7 +54,7 @@ class Category(BaseModel):
         return self.name
 
 
-class Member(BaseModel):
+class Member(models.BaseModel):
     KIND_CHOICES = [("staff", "Staff"), ("volunteer", "Volunteer")]
 
     person = models.ForeignKey("useraccess.Person", on_delete=models.CASCADE, related_name="demo_members")
@@ -83,7 +85,7 @@ class Member(BaseModel):
         return self.code or str(self.person)
 
 
-class Rate(BaseModel):
+class Rate(models.BaseModel):
     TYPE_CHOICES = [("earning", "Earning"), ("deduction", "Deduction")]
     CALCULATION_CHOICES = [("fixed", "Fixed"), ("percentage", "Percentage")]
 
@@ -105,7 +107,7 @@ class Rate(BaseModel):
         return self.name
 
 
-class Visit(BaseModel):
+class Visit(models.BaseModel):
     SOURCE_CHOICES = [("manual", "Manual"), ("device", "Device")]
     STATUS_CHOICES = [("present", "Present"), ("late", "Late"), ("absent", "Absent")]
 
@@ -125,7 +127,7 @@ class Visit(BaseModel):
         return f"{self.member} {self.date}"
 
 
-class Agreement(BaseModel):
+class Agreement(models.BaseModel):
     """A record with a field that needs its own permission: seeing an
     agreement (view_agreement) does not reveal its amount
     (view_agreement_amount / change_agreement_amount) - field-level

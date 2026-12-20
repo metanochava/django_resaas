@@ -1,9 +1,13 @@
+import logging
 import warnings
 from django.utils import timezone
 from django.shortcuts import get_object_or_404
 
 from django.db.models import Q, ForeignKey, OneToOneField
+
+logger = logging.getLogger(__name__)
 from django.db.models import CharField, TextField, EmailField
+from django.contrib.postgres.fields import ArrayField, HStoreField, RangeField
 from django.core.exceptions import FieldDoesNotExist
 
 from rest_framework.viewsets import ModelViewSet
@@ -31,7 +35,7 @@ from django_resaas.organizations.models.entity import Entity
 from .mixins.view.select import SelectMixin
 from django_resaas.saas.core.utils import build_select_data
 from django_resaas.saas.core.utils.pagination import ResaasPagination
-from django.db import models
+from django_resaas.db import models
 from django.db import transaction
 from django_resaas.saas.core.events.lifecycle import emit_lifecycle
 
@@ -248,6 +252,14 @@ class DynamicFilterBackend(DjangoFilterBackend):
                     # you'd ever want a plain `?field=value` exact-match
                     # query-string filter on anyway.
                     models.JSONField,
+                    # binary content: django-filter has no exact-match lookup
+                    # for BinaryField either (raises on FilterSet creation).
+                    models.BinaryField,
+                    # PostgreSQL array / key-value / range fields: no exact-match
+                    # lookup in django-filter either (same reasoning as above).
+                    ArrayField,
+                    HStoreField,
+                    RangeField,
                 )
             )
         ]
@@ -391,6 +403,12 @@ class BaseAPIView(ResaasResponseMixin, SelectMixin, ModelViewSet):
     # 🔐 RESOLVE ACTION PERMISSION
     # ============================================================
 
+    def allows_own_object(self, request):
+        """Hook: a view may let the caller act on the record that is their own
+        (e.g. their Person) without the module permission. False by default:
+        there is no implicit self-access anywhere else."""
+        return False
+
     def get_action_permission(self):
 
         action_name = getattr(
@@ -454,6 +472,10 @@ class BaseAPIView(ResaasResponseMixin, SelectMixin, ModelViewSet):
             raise error if isinstance(error, PermissionDenied) else PermissionDenied(str(error))
 
         if not getattr(request, "tenant_context", None):
+            # Superusers (native Django superuser) pass without a ReSaaS context.
+            # Anonymous and non-superuser requests keep the 403.
+            if request.user.is_authenticated and request.user.is_superuser:
+                return
             raise PermissionDenied("RESAAS context is required.")
 
         ResaasContextService.validate_for_user(request.user, request.tenant_context)
@@ -544,7 +566,7 @@ class BaseAPIView(ResaasResponseMixin, SelectMixin, ModelViewSet):
                 role=codename
             )
 
-        if not request._perm_cache[codename]:
+        if not request._perm_cache[codename] and not self.allows_own_object(request):
             # a missing permission is 403 Forbidden (the caller is known),
             # never a generic 400 Bad Request
             fail(request, "Unauthorized", status=status.HTTP_403_FORBIDDEN)
@@ -877,8 +899,8 @@ class BaseAPIView(ResaasResponseMixin, SelectMixin, ModelViewSet):
                         f.read()
                     )
 
-        except Exception:
-            pass
+        except (OSError, ValueError):
+            logger.warning("Could not read the logo of entity %s", entity.pk, exc_info=True)
 
         return None
 

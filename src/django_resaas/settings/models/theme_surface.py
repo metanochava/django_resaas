@@ -1,7 +1,6 @@
 from django.core.validators import MinValueValidator, MaxValueValidator
-from django.db import models
+from django_resaas.db import models
 
-from django_resaas.saas.core.base.models import TimeModel
 from django_resaas.settings.models.theme import Theme
 
 
@@ -14,7 +13,7 @@ def theme_background_path(instance, file_name):
     return f'themes/{instance.theme_id}/{instance.area}/{file_name}'
 
 
-class ThemeSurface(TimeModel):
+class ThemeSurface(models.TimeModel):
 
     AREA_CHOICES = [
         ('login', 'Login'),

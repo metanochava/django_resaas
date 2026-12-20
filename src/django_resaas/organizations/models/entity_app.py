@@ -1,12 +1,11 @@
 import uuid
 
-from django.db import models
+from django_resaas.db import models
 
 from django_resaas.saas.models.app import App
 from django_resaas.organizations.models.entity import Entity
-from django_resaas.saas.core.base.models import TimeModel
 
-class EntityApp(TimeModel):
+class EntityApp(models.TimeModel):
     entity = models.ForeignKey(Entity, on_delete=models.CASCADE)
     app = models.ForeignKey(App, on_delete=models.CASCADE)
 

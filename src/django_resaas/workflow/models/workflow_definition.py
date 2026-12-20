@@ -1,8 +1,7 @@
-from django.db import models
-from django_resaas.saas.core.base.models import BaseModel
+from django_resaas.db import models
 
 
-class WorkflowDefinition(BaseModel):
+class WorkflowDefinition(models.BaseModel):
     """
     An approval process of the Entity for one kind of object (target_model,
     "app_label.ModelName"). It runs its steps in order; when the last one is

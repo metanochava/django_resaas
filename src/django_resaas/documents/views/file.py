@@ -68,12 +68,10 @@ class FileAPIView(ExplicitAccessMixin, viewsets.ModelViewSet):
             )
 
     def destroy(self, request, *args, **kwargs):
-        try:
-            instance = self.get_object()
-            DiskManegarService.recoverSpace(instance.entity_id, instance)
-            self.perform_destroy(instance)
-        except Http404:
-            pass
+        # a missing file raises Http404 here: DRF answers 404 (no success alert)
+        instance = self.get_object()
+        DiskManegarService.recoverSpace(instance.entity_id, instance)
+        self.perform_destroy(instance)
 
         return Response(
             {

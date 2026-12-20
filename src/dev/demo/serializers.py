@@ -1,4 +1,4 @@
-from django_resaas.saas.core.base.serializers import BaseSerializer
+from django_resaas.serializers import BaseSerializer
 
 from dev.demo.models import Agreement, Category, Member, Product, Rate, Visit
 

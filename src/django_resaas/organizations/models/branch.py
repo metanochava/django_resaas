@@ -1,11 +1,9 @@
 import uuid
 
-from django.db import models
+from django_resaas.db import models
 from django_resaas.saas.models.group import Group
 
-from django_resaas.saas.core.base.models import BaseModel
 from django_resaas.saas.models.address import Address
-from django_resaas.saas.core.base.models import TimeModel
 
 
 from django_resaas.saas.core.base.mixins.address import AddressMixin
@@ -15,7 +13,7 @@ def branch_photo_path(instance, file_name):
     return f'images/branches/{instance.id}/{file_name}'
 
 
-class Branch(AddressMixin, TimeModel):
+class Branch(AddressMixin, models.TimeModel):
     name = models.CharField(max_length=100, null=True)
     entity = models.ForeignKey('organizations.Entity', on_delete=models.CASCADE)
     rodape = models.CharField(max_length=600, default='.', null=True)

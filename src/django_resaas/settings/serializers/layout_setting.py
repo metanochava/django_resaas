@@ -1,4 +1,4 @@
-from django_resaas.saas.core.base.serializers import BaseSerializer
+from django_resaas.serializers import BaseSerializer
 from django_resaas.settings.models.layout_setting import LayoutSetting
 from django_resaas.settings.models.animation_setting import AnimationSetting
 

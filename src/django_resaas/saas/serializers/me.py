@@ -1,4 +1,4 @@
-from django_resaas.saas.core.base.serializers import BaseSerializer
+from django_resaas.serializers import BaseSerializer
 from django_resaas.organizations.models.entity import Entity
 from django_resaas.organizations.models.entity_type import EntityType
 from django_resaas.useraccess.models.user import User

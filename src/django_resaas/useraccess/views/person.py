@@ -12,7 +12,7 @@ from rest_framework.response import Response
 from django_resaas.useraccess.models.person import Person
 from django_resaas.documents.models.document import Document
 from django_resaas.documents.models.document import DocumentType
-from django_resaas.saas.core.base.views import BaseAPIView, registerView
+from django_resaas.views import BaseAPIView, registerView
 from django_resaas.saas.core.decorators.action import resaas_action
 from django_resaas.saas.core.base.permissions import isPermited
 from django_resaas.saas.core.utils.translate import Translate
@@ -27,6 +27,15 @@ class  PersonAPIView(BaseAPIView):
     serializer_class = PersonSerializer
     queryset = Person.objects.all()
     lookup_field = "id"
+
+    # A logged-in user may edit their own Person (the record linked to their
+    # User) without change_person; any other Person still needs the permission.
+    def allows_own_object(self, request):
+        if self.action not in ("update", "partial_update"):
+            return False
+        return Person.objects.filter(
+            pk=self.kwargs.get(self.lookup_field), user_id=request.user.pk
+        ).exists()
 
     # ======================================================
     # POST /api/django_resaas/persons/match/

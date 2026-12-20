@@ -1,10 +1,8 @@
 from django.core.exceptions import ValidationError
-from django.db import models
-
-from django_resaas.saas.core.base.models import TimeModel
+from django_resaas.db import models
 
 
-class BranchOpeningHours(TimeModel):
+class BranchOpeningHours(models.TimeModel):
     """When a Branch is open: one row per interval of a weekday, so a day may
     have several (08:00-12:00 and 14:00-17:00) and a day with no row is
     closed. Generic: any business sets its units' hours; the health module's

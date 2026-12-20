@@ -1,6 +1,6 @@
 from rest_framework.response import Response
 
-from django_resaas.saas.core.base.views import BaseAPIView, registerView
+from django_resaas.views import BaseAPIView, registerView
 from django_resaas.saas.core.decorators.action import resaas_action
 from django_resaas.saas.core.exceptions import ResaasAPIException
 from django_resaas.menu.services import mobile_tab_service

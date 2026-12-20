@@ -1,0 +1,44 @@
+{% extends "admin/base_site.html" %}
+{% load i18n %}
+
+{% comment %}
+ReSaaS Django Admin base template (inactive).
+
+Not referenced by any setting yet: the Django Admin keeps its default
+`admin/base_site.html` until the ReSaaS admin integration is implemented in
+django_resaas and this template is switched on. It only renders what the
+view passes in `resaas_admin_context`; it never decides permissions.
+
+Expected `resaas_admin_context` (to be provided by the integration):
+  profile        "ROOT" or "ADMIN"
+  entity_name    current Entity label (ADMIN: the only Entity; ROOT: selected or None)
+  entities       ROOT only: list of {"id", "label"} for the selector
+  selector_url   ROOT only: URL that stores the selected Entity in the session
+{% endcomment %}
+
+{% block branding %}
+  <h1 id="site-name">{{ site_header|default:_("Mytech") }}</h1>
+{% endblock %}
+
+{% block usertools %}
+  {% if resaas_admin_context %}
+    <div class="resaas-admin-context" data-profile="{{ resaas_admin_context.profile }}">
+      <span class="resaas-admin-profile">{{ resaas_admin_context.profile }}</span>
+      {% if resaas_admin_context.entity_name %}
+        <span class="resaas-admin-entity">{% trans "Entity" %}: {{ resaas_admin_context.entity_name }}</span>
+      {% endif %}
+      {% if resaas_admin_context.profile == "ROOT" and resaas_admin_context.entities %}
+        <form class="resaas-admin-entity-selector" method="post" action="{{ resaas_admin_context.selector_url }}">
+          {% csrf_token %}
+          <select name="entity_id" onchange="this.form.submit()" aria-label="{% trans 'Select entity' %}">
+            <option value="">{% trans "All entities" %}</option>
+            {% for entity in resaas_admin_context.entities %}
+              <option value="{{ entity.id }}"{% if entity.id == resaas_admin_context.selected_entity_id %} selected{% endif %}>{{ entity.label }}</option>
+            {% endfor %}
+          </select>
+        </form>
+      {% endif %}
+    </div>
+  {% endif %}
+  {{ block.super }}
+{% endblock %}

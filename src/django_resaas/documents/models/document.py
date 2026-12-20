@@ -1,8 +1,7 @@
 import uuid
-from django.db import models
+from django_resaas.db import models
 from django.contrib.contenttypes.fields import GenericForeignKey
 from django.contrib.contenttypes.models import ContentType
-from django_resaas.saas.core.base.models import TimeModel
 
 
 def document_path(instance, file_name):
@@ -14,7 +13,7 @@ def document_path(instance, file_name):
     # human-readable folder per owning model (person, employee, ...).
     return f'documents/{instance.content_type.model}/{instance.object_id}/{file_name}'
 
-class DocumentType(TimeModel):
+class DocumentType(models.TimeModel):
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     name = models.CharField(max_length=200)
     detalhes = models.CharField(max_length=200)
@@ -32,7 +31,7 @@ class DocumentType(TimeModel):
     def __str__(self):
         return self.name
 
-class Document(TimeModel):
+class Document(models.TimeModel):
     tipo = models.ForeignKey(DocumentType, on_delete=models.CASCADE)
     numero = models.CharField(max_length=100)
 
@@ -89,7 +88,7 @@ def document_file_path(instance, file_name):
     return f'documents/{document.content_type.model}/{document.object_id}/{file_name}'
 
 
-class DocumentFile(TimeModel):
+class DocumentFile(models.TimeModel):
     """One of the files of a Document (a document may have several: both sides
     of an ID card, several pages). Its tenant is its Document's. Before this a
     Document had one file (Document.arquivo); migration 0014 copied each such

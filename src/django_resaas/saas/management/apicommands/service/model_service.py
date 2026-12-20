@@ -328,7 +328,7 @@ export let {clean_file_name(model)}Routes = [
     name: 'list_{clean_file_name(model)}',
     component: () => import('./{clean_class_name(model)}LPage.vue'),
     meta: {{
-      title: tdc('Vista de') + ' ' + tdc('{clean_file_name(model)}'),
+      title: tdc('List') + ' ' + '{clean_file_name(model)}',
       requiresAuth: true,
       icon: 'list',
       requiredRole: 'list_{clean_file_name(model)}',
@@ -339,7 +339,7 @@ export let {clean_file_name(model)}Routes = [
     name: 'add_{clean_file_name(model)}',
     component: () => import('./{clean_class_name(model)}SEPage.vue'),
     meta: {{
-      title: tdc('Adicionar') + ' ' + tdc('{clean_file_name(model)}'),
+      title: tdc('Add') + ' ' + '{clean_file_name(model)}',
       requiresAuth: true,
       icon: 'add',
       requiredRole: 'add_{clean_file_name(model)}',
@@ -350,7 +350,7 @@ export let {clean_file_name(model)}Routes = [
     name: 'change_{clean_file_name(model)}',
     component: () => import('./{clean_class_name(model)}SEPage.vue'),
     meta: {{
-      title: tdc('Editar') + ' ' + tdc('{clean_file_name(model)}'),
+      title: tdc('Edit') + ' ' + '{clean_file_name(model)}',
       requiresAuth: true,
       icon: 'edit',
       requiredRole: 'change_{clean_file_name(model)}',
@@ -361,7 +361,7 @@ export let {clean_file_name(model)}Routes = [
     name: 'view_{clean_file_name(model)}',
     component: () => import('./{clean_class_name(model)}VPage.vue'),
     meta: {{
-      title: tdc('Visualizar') + ' ' + tdc('{clean_file_name(model)}'),
+      title: tdc('View') + ' ' + '{clean_file_name(model)}',
       requiresAuth: true,
       icon: 'visibility',
       requiredRole: 'view_{clean_file_name(model)}',

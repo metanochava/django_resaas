@@ -1,9 +1,8 @@
 
 
-from django.db import models
-from django_resaas.saas.core.base.models import TimeModel
+from django_resaas.db import models
 
-class BranchUser(TimeModel):
+class BranchUser(models.TimeModel):
 
     branch = models.ForeignKey('organizations.Branch', on_delete=models.CASCADE)
     user = models.ForeignKey('useraccess.User', on_delete=models.CASCADE)

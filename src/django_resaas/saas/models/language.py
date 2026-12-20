@@ -1,8 +1,7 @@
 import uuid
-from django.db import models
-from django_resaas.saas.core.base.models import TimeModel
+from django_resaas.db import models
 
-class Language(TimeModel):
+class Language(models.TimeModel):
 
     name = models.CharField(max_length=100)
     code = models.CharField(max_length=10, unique=True)

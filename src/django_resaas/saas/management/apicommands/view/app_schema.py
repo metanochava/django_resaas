@@ -12,8 +12,10 @@ from django.conf import settings
 from django.contrib.auth import get_user_model
 from django.contrib.contenttypes.fields import GenericRelation
 from django.core.exceptions import PermissionDenied, FieldDoesNotExist
-from django.db import models
+from django_resaas.db import models
 from django.db.models import Q
+from djmoney.utils import get_currency_field_name
+from django_resaas.fields.phone import default_country_code
 from django.http import JsonResponse, Http404
 
 # 📦 Django REST Framework
@@ -26,7 +28,7 @@ from django_resaas.saas.core.decorators.action import resaas_action
 from django_resaas.saas.core.module_layers import module_layer
 
 # 📦 Local (django_resaas)
-from django_resaas.saas.core.base.views import registerView
+from django_resaas.views import registerView
 from django_resaas.saas.core.base.permissions import hasPermission, isPermited as hasPermissionCode
 from django_resaas.saas.core.utils import ok, fail, warn, all, clean_name, reorder_fields, clean_class_name
 from django_resaas.saas.models.app import App
@@ -35,6 +37,7 @@ from django_resaas.organizations.models.entity_user import EntityUser
 from django_resaas.organizations.models.entity import Entity
 from django_resaas.saas.core.utils.translate import Translate
 from django_resaas.saas.models.model_extra_action import ModelExtraAction
+from django_resaas.fields import resaas_field_type
 from django_resaas.saas.management.apicommands.service.app_service import AppScaffoldService
 
 from django_resaas.saas.core.schema import  ResaasSchemaBuilder 
@@ -110,7 +113,7 @@ def _get_model(module: str, model: str):
             for m in app_config.get_models():
                 if m.__name__.lower() == model.lower():
                     return m
-        except Exception:
+        except LookupError:
             pass
         raise Http404(f"model not found: {module}.{model}")
 
@@ -120,7 +123,11 @@ def _field_type(f: models.Field) -> str:
     Retorna string compatível com teu frontend rawTypes:
     CharField, TextField, ForeignKey, ManyToManyField, MoneyField, etc.
     """
-    # djmoney MoneyField costuma ter internal_type MoneyField
+    # specialised fields (django_resaas.fields) declare their RESAAS type
+    specialised = resaas_field_type(f)
+    if specialised:
+        return specialised
+
     it = None
     try:
         it = f.get_internal_type()
@@ -148,6 +155,12 @@ def _field_type(f: models.Field) -> str:
     # ImageField is never a relation field).
     if isinstance(f, models.ImageField):
         return "ImageField"
+    # EmailField / URLField report CharField as their internal type; they keep their own
+    # name so the component gets type=email / type=url
+    if isinstance(f, models.EmailField):
+        return "EmailField"
+    if isinstance(f, models.URLField):
+        return "URLField"
 
     # fallback para o internal type / classname
     return it or f.__class__.__name__
@@ -280,22 +293,22 @@ def _extract_min_max_from_validators(validators) -> Tuple[Optional[float], Optio
         if cname == "MinValueValidator":
             try:
                 min_v = float(getattr(v, "limit_value", None))
-            except Exception:
+            except (TypeError, ValueError):
                 pass
         elif cname == "MaxValueValidator":
             try:
                 max_v = float(getattr(v, "limit_value", None))
-            except Exception:
+            except (TypeError, ValueError):
                 pass
         elif cname == "MinLengthValidator":
             try:
                 min_len = int(getattr(v, "limit_value", None))
-            except Exception:
+            except (TypeError, ValueError):
                 pass
         elif cname == "MaxLengthValidator":
             try:
                 max_len_v = int(getattr(v, "limit_value", None))
-            except Exception:
+            except (TypeError, ValueError):
                 pass
 
     return min_v, max_v, min_len, max_len_v
@@ -465,16 +478,72 @@ def _resolve_ui(field_obj, ftype: str, payload: dict) -> dict:
 
 
   # ---------------- NUMBERS ----------------
-    elif ftype in ["IntegerField", "FloatField", "DecimalField"]:
+    elif ftype in ["IntegerField", "BigIntegerField", "SmallIntegerField", "PositiveBigIntegerField",
+                   "PositiveIntegerField", "PositiveSmallIntegerField", "FloatField", "DecimalField"]:
         component = "s-input"
-
-
         props["type"] = "number"
+        if ftype.startswith("Positive"):
+            props["min"] = 0
+        if "Integer" in ftype:
+            props["step"] = 1
         if payload.get("min") is not None:
             props["min"] = payload["min"]
 
         if payload.get("max") is not None:
             props["max"] = payload["max"]
+
+    # ---------------- TEXT-LIKE (own input type, same s-input) ----------------
+    elif ftype in ["EmailField", "URLField", "SlugField", "UUIDField", "GenericIPAddressField",
+                   "FilePathField"]:
+        component = "s-input"
+        props["type"] = {"EmailField": "email", "URLField": "url"}.get(ftype, "text")
+        if ftype == "UUIDField":
+            props["maxlength"] = 36
+        elif payload.get("max_length"):
+            props["maxlength"] = payload["max_length"]
+
+    # ---------------- DURATION / BINARY ----------------
+    elif ftype == "DurationField":
+        # s-duration: [D ]HH:MM[:SS[.ffffff]], the format Django stores and reads
+        component = "s-duration"
+
+    elif ftype == "BinaryField":
+        # raw bytes: shown, never typed in a form
+        component = "s-input"
+        props["type"] = "text"
+        props["readonly"] = True
+
+    # ---------------- JSON ----------------
+    elif ftype == "JSONField":
+        # text area that checks the JSON as it is typed (the rule lives in s-json)
+        component = "s-json"
+
+    # ---------------- POSTGRES (django.contrib.postgres) ----------------
+    elif ftype == "ArrayField":
+        # list of values of one base type (s-array adds/removes items)
+        component = "s-array"
+        props["baseType"] = _field_type(field_obj.base_field)
+        if getattr(field_obj, "size", None):
+            props["maxItems"] = field_obj.size
+
+    elif ftype == "HStoreField":
+        # key/value pairs of strings: edited as a JSON object (same as s-json)
+        component = "s-json"
+
+    elif ftype in (
+        "IntegerRangeField", "BigIntegerRangeField", "DecimalRangeField",
+        "DateRangeField", "DateTimeRangeField",
+    ):
+        # lower/upper bounds of one base type (s-range)
+        component = "s-range"
+        props["baseType"] = ftype
+
+    # case-insensitive text (citext): same editors as the plain types
+    elif ftype in ("CICharField", "CITextField"):
+        component = "s-input" if ftype == "CICharField" else "s-editor"
+    elif ftype == "CIEmailField":
+        component = "s-input"
+        props["type"] = "email"
 
     # ---------------- CHAR ----------------
     elif ftype == "CharField":
@@ -486,8 +555,33 @@ def _resolve_ui(field_obj, ftype: str, payload: dict) -> dict:
         if payload.get("min_length"):
             props["minlength"] = payload["min_length"]
 
-    elif ftype == "BooleanField":
-        component = "s-switch"
+    # ---------------- SPECIALISED (django_resaas.fields) ----------------
+    # Metadata only: the Quasar components are not built here.
+    elif ftype == "color":
+        # s-color-field: colour swatch with a picker, and the text box that also takes
+        # gradients or any CSS value the picker cannot hold
+        component = "s-color-field"
+        ui["isColor"] = True
+
+    elif ftype == "percentage":
+        # s-percentage: number 0-100 shown with the % sign
+        component = "s-percentage"
+        props["min"] = 0
+        props["max"] = 100
+
+    elif ftype == "phone":
+        # s-phone: country selector + national number, value in E.164 (PhoneNumberField)
+        component = "s-phone"
+        props["defaultDial"] = default_country_code()
+
+    elif ftype == "money":
+        # s-money: amount with the currency shown; the currency field itself is not
+        # editable in the model (djmoney), so the form only edits the amount
+        component = "s-money"
+        props["currency"] = getattr(field_obj, "default_currency", None)
+        ui["isMoney"] = True
+        ui["currencyField"] = get_currency_field_name(field_obj.name, field_obj)
+        ui["defaultCurrency"] = getattr(field_obj, "default_currency", None)
 
     # ---------------- DATE ----------------
     elif ftype == "DateField":
