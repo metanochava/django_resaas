@@ -158,7 +158,7 @@ def test_color_schema_uses_the_colour_field_component():
 def test_every_field_type_has_a_component():
     from django.db import models as dj
     from django_resaas.fields import ColorField, PercentageField, PhoneNumberField
-    from django_resaas.money.fields import MoneyField
+    from djmoney.models.fields import MoneyField
     from django_resaas.saas.management.apicommands.view.app_schema import _field_type, _resolve_ui
 
     fields = {

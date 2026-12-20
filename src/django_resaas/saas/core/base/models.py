@@ -1,6 +1,6 @@
 from django.conf import settings
 from django.core.exceptions import ValidationError
-from django.db import models
+from django_resaas.db import models
 import uuid
 from django.utils import timezone
 import os

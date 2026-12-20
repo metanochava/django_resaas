@@ -43,7 +43,7 @@ MY_APPS = [
     'django_resaas.settings',
     'django_resaas.menu',
     'django_resaas.workflow',
-    'django_resaas.money',
+    'djmoney',
     "dev.demo",
 ]
 

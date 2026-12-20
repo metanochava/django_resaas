@@ -1,6 +1,6 @@
 from django_resaas.db import models
 from django.contrib.contenttypes.fields import GenericRelation
-from django.db import models, transaction
+from django.db import transaction
 
 from django_resaas.saas.models.address import Address
 

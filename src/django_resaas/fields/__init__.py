@@ -6,7 +6,7 @@ Django's `get_internal_type()`, so a ColorField is `color`, not `char`.
 Subclasses are matched through the MRO.
 """
 
-from django_resaas.money.fields import MoneyField
+from djmoney.models.fields import MoneyField
 
 from django_resaas.fields.color import ColorField
 from django_resaas.fields.percentage import PercentageField
