@@ -15,7 +15,7 @@ def test_sync_populates_translations_from_lang_modules():
     TranslationSyncService.sync()
 
     # a real key from django_resaas/lang/enus.py's key_value dict
-    translation = Translation.objects.get(language=en, chave="Saúde")
+    translation = Translation.objects.get(language=en, chave="Health")
     assert translation.translation == "Health"
 
 
@@ -24,9 +24,9 @@ def test_sync_is_idempotent_and_updates_changed_values():
     en = Language.objects.get(code="en-us")
 
     TranslationSyncService.sync()
-    Translation.objects.filter(language=en, chave="Saúde").update(translation="stale")
+    Translation.objects.filter(language=en, chave="Health").update(translation="stale")
 
     TranslationSyncService.sync()
 
-    translation = Translation.objects.get(language=en, chave="Saúde")
+    translation = Translation.objects.get(language=en, chave="Health")
     assert translation.translation == "Health"

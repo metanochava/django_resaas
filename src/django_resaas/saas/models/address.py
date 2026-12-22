@@ -13,8 +13,8 @@ class Address(models.TimeModel):
     class AddressType(models.TextChoices):
         MAIN = "main", "Principal"
         HOME = "home", "Casa"
-        OFFICE = "office", "Escritório"
-        BILLING = "billing", "Facturação"
+        OFFICE = "office", "Office"
+        BILLING = "billing", "Billing"
         SHIPPING = "shipping", "Entrega"
         OTHER = "other", "Outro"
 
@@ -90,7 +90,7 @@ class Address(models.TimeModel):
         max_length=500,
         null=True,
         blank=True,
-        help_text="Endereço formatado pelo Google Maps",
+        help_text="Address formatted by Google Maps",
     )
 
     # =========================================================
@@ -201,8 +201,8 @@ class Address(models.TimeModel):
 
     class Meta:
 
-        verbose_name = "Endereço"
-        verbose_name_plural = "Endereços"
+        verbose_name = "Address"
+        verbose_name_plural = "Addresses"
 
         permissions = ()
 

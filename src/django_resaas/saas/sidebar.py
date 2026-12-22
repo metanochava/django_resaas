@@ -59,6 +59,14 @@ ALL = [
         "route": "list_formdefinition",
     },
     {
+        "menu": "Languages",
+        "icon": "translate",
+        "role": "list_language",
+        "route": "list_language",
+        "add_role": "add_language",
+        "add_route": "add_language",
+    },
+    {
         "menu": "App",
         "icon": "view_module",
         "role": "list_app",

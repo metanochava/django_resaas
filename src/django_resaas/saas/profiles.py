@@ -65,7 +65,17 @@ ENTITY_TYPE_PERMISSIONS = [
 # an Entity's Admin keeps its own Entity / Branch layers
 FORM_PLATFORM_PERMISSIONS = ["manage_platform_formdefinition"]
 
-PLATFORM_PERMISSIONS = APP_PERMISSIONS + SCAFFOLD_PERMISSIONS + ENTITY_TYPE_PERMISSIONS + FORM_PLATFORM_PERMISSIONS
+# Languages and their translation rows are global (every tenant's UI reads them):
+# managing them is Root's, the Admin group does not keep it.
+LANGUAGE_PERMISSIONS = [
+    "list_language", "view_language", "add_language", "change_language", "delete_language",
+    "list_translation", "view_translation", "add_translation", "change_translation", "delete_translation",
+]
+
+PLATFORM_PERMISSIONS = (
+    APP_PERMISSIONS + SCAFFOLD_PERMISSIONS + ENTITY_TYPE_PERMISSIONS + FORM_PLATFORM_PERMISSIONS
+    + LANGUAGE_PERMISSIONS
+)
 
 # old profile names -> current ones (group_creator renames the existing Group in
 # place: same id, members and permissions kept). Modules that add permissions to

@@ -727,9 +727,9 @@ class EntityAPIView(ActionPermissionMixin, ExplicitAccessMixin, viewsets.ModelVi
             'logo':logo,
             'titulo': Translate.tdc(lingua, 'QR'),
             'name': Translate.tdc(lingua, 'Entity'),
-            'de': Translate.tdc(lingua, 'de'),
-            'morada': Translate.tdc(lingua, 'Morada'),
-            'pagina': Translate.tdc(lingua, 'Pagina')
+            'de': Translate.tdc(lingua, 'of'),
+            'morada': Translate.tdc(lingua, 'Address'),
+            'pagina': Translate.tdc(lingua, 'Page')
         }
         
         return Response(context)

@@ -92,13 +92,14 @@ def test_module_actions_need_their_permission(bootstrap_tenant, method, path, bo
     _denied(getattr(client, method)(SCHEMA + path, body, format="json"))
 
 
-def test_model_schema_stays_open_to_authenticated_callers(bootstrap_tenant):
+def test_model_schema_needs_the_model_permission(bootstrap_tenant):
+    """The schema of a model is served to whoever may view that model (fail closed)."""
     tenant = bootstrap_tenant("appcat-schema")
-    client = _actor(tenant, "appcat-schema-actor")
+    nobody = _actor(tenant, "appcat-schema-nobody")
+    viewer = _actor(tenant, "appcat-schema-viewer", "view_app")
 
-    response = client.get(f"{SCHEMA}django_resaas/App/schema/")
-
-    assert response.status_code == 200
+    _denied(nobody.get(f"{SCHEMA}django_resaas/App/schema/"))
+    assert viewer.get(f"{SCHEMA}django_resaas/App/schema/").status_code == 200
 
 
 # ------------------------------------------------------------------ profiles

@@ -49,6 +49,42 @@ class TranslationSyncService:
         for code in Language.objects.values_list("code", flat=True):
             invalidate_translations(code)
 
+    @classmethod
+    def sync_rows(cls, languages, overwrite=False):
+        """Create the Translation rows the lang modules define, for the given languages.
+
+        A row that already exists is never changed by default: it may be an edit made on
+        the translations page. A row whose text differs is reported as "kept" and only
+        takes the module text with overwrite=True. Returns [(action, language code,
+        key, app label)] with action created, updated or kept."""
+        report = []
+        for language in languages:
+            lang_code = language.code.lower().replace("-", "")
+            for app in apps.get_app_configs():
+                try:
+                    module = importlib.import_module(f"{app.name}.lang.{lang_code}")
+                except ModuleNotFoundError:
+                    continue
+                if not hasattr(module, "key_value"):
+                    continue
+                for chave, text in module.key_value.items():
+                    row = Translation.objects.filter(language=language, chave=chave).first()
+                    if row is None:
+                        Translation.objects.create(language=language, chave=chave, translation=text)
+                        action = "created"
+                    elif row.translation == text:
+                        continue
+                    elif overwrite:
+                        row.translation = text
+                        row.save(update_fields=["translation"])
+                        action = "updated"
+                    else:
+                        action = "kept"
+                    report.append((action, language.code, chave, app.label))
+        for code in Language.objects.values_list("code", flat=True):
+            invalidate_translations(code)
+        return report
+
     @staticmethod
     def _sync_module(language, traducoes, app_label, stdout=None, style=None):
         for chave, translation in traducoes.items():

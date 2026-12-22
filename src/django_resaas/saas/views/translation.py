@@ -1,5 +1,6 @@
 
 from django_resaas.saas.core.base.access import ActionPermissionMixin, ExplicitAccessMixin
+from django.core.exceptions import ValidationError
 from rest_framework import filters
 from rest_framework import viewsets
 
@@ -33,6 +34,12 @@ class TranslationAPIView(ActionPermissionMixin, ExplicitAccessMixin, viewsets.Mo
     pagination_class = ResaasPagination
 
     def get_queryset(self):
-        return self.queryset.select_related("language").order_by(
-            "language__name", "chave"
-        )
+        queryset = self.queryset.select_related("language")
+        # ?language=<id>: the rows of one language (the language page's list)
+        language = self.request.query_params.get("language")
+        if language:
+            try:
+                queryset = queryset.filter(language_id=language)
+            except (ValueError, ValidationError):
+                return queryset.none()
+        return queryset.order_by("language__name", "chave")
